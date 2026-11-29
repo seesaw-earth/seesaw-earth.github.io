@@ -2,190 +2,190 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ziqing Shi, MD, PhD</title>
 <meta name="description" content="Ziqing Shi builds multimodal human-sensing and 3D perception systems for medicine and robotics at Yale School of Medicine.">
 <meta property="og:title" content="Ziqing Shi, MD, PhD">
 <meta property="og:description" content="Human sensing, 3D vision, and medical video at Yale School of Medicine.">
 <meta property="og:image" content="https://seesaw-earth.github.io/images/ziqing.jpg">
+<meta name="color-scheme" content="light dark">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏔️</text></svg>">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@400;600;700&family=Literata:opsz,wght@7..72,400;7..72,600&display=swap" rel="stylesheet">
+<link rel="preload" href="assets/fonts/josefin-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/literata-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
 <style>
+/* The mountain at dusk, kept from the old site: glacier-mint sky, lavender rock, periwinkle granite, a night-navy
+   forest, alpenglow on the faces and the sun. The card on the left is that landscape; the work sits beside it.
+   Fonts are served from this site (assets/fonts, SIL OFL): nothing loads from other sites. */
+@font-face{font-family:"Josefin Sans";src:url("assets/fonts/josefin-sans-latin-wght-normal.woff2") format("woff2-variations"),url("assets/fonts/josefin-sans-latin-wght-normal.woff2") format("woff2");font-weight:100 700;font-display:swap}
+@font-face{font-family:"Literata";src:url("assets/fonts/literata-latin-opsz-normal.woff2") format("woff2-variations"),url("assets/fonts/literata-latin-opsz-normal.woff2") format("woff2");font-weight:200 900;font-display:swap}
 :root{
-  --night:#1e2b48;      /* forest silhouette navy */
-  --dusk:#6773ba;       /* periwinkle granite */
-  --lavender:#b3a6d9;   /* shadowed rock */
-  --glacier:#a8d8cf;    /* mint sky */
-  --alpenglow:#f5b04a;  /* sunlit face */
-  --sun:#f2d23c;
-
-  --bg:#f2f6f7;
-  --surface:#ffffff;
-  --ink:#1e2b48;
-  --muted:#4c5878;
-  --line:#d6dbe9;
-  --tag-bg:#e7e9f6;
-  --tag-ink:#3f4a8f;
-  --link:#4b56a3;
-
-  --display:"Josefin Sans", "Avenir Next", "Century Gothic", system-ui, sans-serif;
-  --body:"Literata", Georgia, "Times New Roman", serif;
-  box-sizing:border-box;
-  padding-top:env(safe-area-inset-top,0px);
-  padding-bottom:env(safe-area-inset-bottom,0px);
+  --night:#1e2b48; --dusk:#6773ba; --lavender:#b3a6d9; --glacier:#a8d8cf; --alpenglow:#f5b04a; --sun:#f2d23c;
+  --bg:#f2f6f7; --surface:#ffffff; --ink:#1e2b48; --muted:#4c5878; --line:#d6dbe9;
+  --tag-bg:#e7e9f6; --tag-ink:#3f4a8f; --link:#4b56a3; --year:#5a65ad;
+  --shelf:#1e2b48; --tile:#26355a; --tile-line:rgba(179,166,217,.2); --tile-text:#c3c9e2;
+  --sky:linear-gradient(180deg,#a8d8cf 0%,#cfe9e3 42%,#e2dcf2 100%);
+  --display:"Josefin Sans","Avenir Next","Century Gothic",system-ui,sans-serif;
+  --body:"Literata",Georgia,"Times New Roman",serif;
 }
 @media (prefers-color-scheme:dark){
-  :root:not([data-theme="light"]){
-    --bg:#161f36; --surface:#1e2b48; --ink:#e9ecf7; --muted:#b4bbd6;
-    --line:#33406a; --tag-bg:#2c3863; --tag-ink:#cfd3f3; --link:#b3a6d9;
-  }
+  :root{--bg:#161f36;--surface:#1e2b48;--ink:#e9ecf7;--muted:#b4bbd6;--line:#33406a;--tag-bg:#2c3863;--tag-ink:#cfd3f3;--link:#c4b9ec;--year:#b3a6d9;
+        --shelf:#111a30;--tile:#1e2b48;
+        --sky:linear-gradient(180deg,#3e5f6a 0%,#3a4e6b 45%,#4a4775 100%)}
 }
-*,*::before,*::after{box-sizing:inherit}
-html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:1.5rem}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 1.0625rem/1.7 var(--body);-webkit-font-smoothing:antialiased}
-img{max-width:100%;display:block}
+h1,h2,h3,h4,p,ul,ol,dl,figure{margin:0}
+p,li,dd{text-wrap:pretty}
+img{display:block;max-width:100%}
 a{color:var(--link);text-underline-offset:3px;text-decoration-thickness:1px}
 a:hover{text-decoration-thickness:2px}
 :focus-visible{outline:3px solid var(--alpenglow);outline-offset:3px;border-radius:4px}
+.skip{position:absolute;left:1rem;top:-4rem;z-index:9;background:var(--night);color:#fff;padding:.6rem 1rem;border-radius:8px;font:600 .95rem/1 var(--display);text-decoration:none}
+.skip:focus{top:1rem}
 
-/* ---------- Hero: the one bold moment ---------- */
-.hero{position:relative;color:#fff;background:linear-gradient(180deg,var(--glacier) 0%,#cfe9e3 45%,#e2dcf2 100%);overflow:hidden}
-.hero-inner{position:relative;z-index:2;max-width:1040px;margin:0 auto;padding:clamp(3rem,8vw,6rem) 1.5rem 0;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(1.5rem,5vw,4rem);align-items:end}
-.hero h1{font:700 clamp(2.8rem,8vw,5.6rem)/0.95 var(--display);letter-spacing:-0.01em;margin:0 0 .4em;color:var(--night)}
-.hero .creds{font:600 1.05rem/1.4 var(--display);color:var(--night);opacity:.85;margin:0 0 1.2rem}
-.hero .lede{font:400 clamp(1.1rem,2vw,1.3rem)/1.55 var(--body);max-width:32ch;margin:0 0 2rem;color:var(--night)}
-.portrait{width:clamp(200px,28vw,300px);aspect-ratio:4/5;border-radius:999px 999px 18px 18px;overflow:hidden;border:6px solid var(--alpenglow);box-shadow:0 0 0 6px var(--night);background:var(--night)}
+/* ---------- Page: the card and the work ---------- */
+.layout{display:grid;grid-template-columns:minmax(300px,400px) minmax(0,1fr);min-height:100vh}
+
+/* The card: the landscape, held in place while the work scrolls */
+.card{position:sticky;top:0;height:100svh;overflow:hidden;background:var(--sky);color:var(--night);display:flex;flex-direction:column}
+.card-body{position:relative;z-index:2;padding:clamp(2rem,5vh,3.25rem) clamp(1.5rem,2.6vw,2.5rem) 0}
+.portrait{width:112px;aspect-ratio:4/5;border-radius:999px 999px 16px 16px;overflow:hidden;border:5px solid var(--alpenglow);box-shadow:0 0 0 5px var(--night);background:var(--night);margin:0 0 1.4rem 5px}
 .portrait img{width:100%;height:100%;object-fit:cover}
-.ridge{position:relative;z-index:1;display:block;width:100%;height:clamp(110px,18vw,260px);margin-top:-2px}
-.hero-links{display:flex;flex-wrap:wrap;gap:.6rem;margin-bottom:2.5rem}
-.hero-links a{font:600 .95rem/1 var(--display);color:var(--night);background:rgba(255,255,255,.7);padding:.7rem 1rem;border-radius:8px;text-decoration:none}
-.hero-links a:hover{background:#fff}
-.hero-links a.primary{background:var(--night);color:#fff}
-.hero-links a.primary:hover{background:#2a3a62}
+.card h1{font:700 2.2rem/1 var(--display);letter-spacing:-.01em;color:var(--night)}
+.creds{font:600 .98rem/1.4 var(--display);margin:.55rem 0 0;color:var(--night);opacity:.86}
+.lede{margin:.9rem 0 0;font-size:1.02rem;line-height:1.55;color:var(--night)}
+.reach{display:flex;flex-wrap:wrap;gap:.35rem;margin:1.1rem 0 0;padding:0;list-style:none}
+.reach a{display:inline-block;font:600 .86rem/1 var(--display);color:var(--night);background:rgba(255,255,255,.66);padding:.58rem .7rem .48rem;border-radius:8px;text-decoration:none}
+.reach a:hover{background:#fff}
+.reach a.primary{background:var(--night);color:#fff}
+.reach a.primary:hover{background:#2a3a62}
+.toc{margin-top:1.4rem}
+.toc ol{list-style:none;padding:0;display:grid;grid-template-columns:repeat(2,max-content);gap:.05rem 1.4rem}
+.toc a{display:flex;align-items:center;gap:.6rem;font:600 .93rem/1.9 var(--display);color:var(--night);opacity:.75;text-decoration:none}
+.toc a::before{content:"";width:12px;height:3px;border-radius:2px;background:var(--dusk);transition:width .2s ease,background-color .2s ease}
+.toc a:hover{opacity:1}
+.toc a[aria-current="true"]{opacity:1}
+.toc a[aria-current="true"]::before{width:26px;background:var(--alpenglow)}
+.ridge{position:absolute;left:0;right:0;bottom:0;z-index:1;width:100%;height:clamp(110px,21vh,210px)}
 
-/* ---------- Apps and games ---------- */
-.apps{display:grid;gap:1.5rem}
-.app{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);background:var(--surface);border-radius:14px;overflow:hidden;border:1px solid var(--line)}
-.app-media{background:var(--night);display:flex;align-items:center;justify-content:center;min-height:220px}
-.app-media img{width:100%;height:100%;object-fit:cover}
-.app-media svg{width:70%;max-width:260px;height:auto}
-.app-body{padding:1.5rem 1.6rem}
-.app-kind{font:600 .9rem/1.3 var(--display);color:var(--dusk);margin:0 0 .3rem}
-.app h3{font:700 1.5rem/1.2 var(--display);margin:0 0 .5rem}
-.app p{margin:0 0 1rem;color:var(--muted);max-width:52ch}
-.app .actions{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center}
-.btn{font:600 .95rem/1 var(--display);padding:.75rem 1.05rem .65rem;border-radius:8px;text-decoration:none;display:inline-block}
-.btn.go{background:var(--alpenglow);color:var(--night)}
-.btn.go:hover{background:var(--sun)}
-.btn.quiet{color:var(--link);padding-left:.4rem;padding-right:.4rem}
-.app .note{font-size:.85rem;margin:1rem 0 0;color:var(--muted)}
+/* Dark mode: the same landscape after sunset */
+@media (prefers-color-scheme:dark){
+  .card,.card h1,.creds,.lede,.toc a{color:#eef1fa}
+  .reach a{background:rgba(255,255,255,.14);color:#eef1fa}
+  .reach a:hover{background:rgba(255,255,255,.24)}
+  .reach a.primary{background:var(--alpenglow);color:var(--night)}
+  .portrait{box-shadow:0 0 0 5px #0d1425}
+}
 
-/* ---------- App shelf: full-width band at the foot of the ridge ---------- */
-section.shelf{display:block;position:relative;z-index:3;margin:-2px 0 0;padding:clamp(1.5rem,4vw,2.5rem) 0 clamp(3rem,7vw,5rem);border:0;background:var(--night);color:#e9ecf7}
-.shelf-inner{max-width:1040px;margin:0 auto;padding:0 1.5rem}
-.shelf h2{font:700 clamp(2rem,4.5vw,3rem)/1.05 var(--display);color:#fff;margin:0 0 .6rem}
-.shelf-lede{font:400 1.1rem/1.6 var(--body);color:#c3c9e2;max-width:56ch;margin:0 0 2.5rem}
-.shelf h3.group{font:600 1.05rem/1.3 var(--display);color:var(--glacier);margin:0 0 1rem;display:flex;align-items:center;gap:.8rem}
-.shelf h3.group::after{content:"";flex:1;height:1px;background:rgba(179,166,217,.28)}
-.shelf .group-block{margin:0 0 2.6rem}
-.shelf .group-block:last-child{margin-bottom:0}
+/* ---------- The work ---------- */
+main{padding:clamp(2rem,5vh,3.25rem) clamp(1.5rem,4.5vw,4.5rem) 3rem;max-width:940px;width:100%}
+section{padding:0 0 3rem}
+section + section{padding-top:3rem;border-top:1px solid var(--line)}
+h2{font:700 1.75rem/1.15 var(--display);color:var(--ink);margin:0 0 1.2rem;display:flex;align-items:center;gap:.7rem}
+h2::before{content:"";width:22px;height:4px;border-radius:2px;background:var(--alpenglow);flex:none}
+.intro{max-width:62ch}
+
+.focus{list-style:none;padding:0;margin:1.4rem 0 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.9rem}
+.focus li{padding:1rem 1.1rem;background:var(--surface);border-radius:12px;border-left:4px solid var(--dusk);line-height:1.55}
+.focus strong{display:block;font:700 1.02rem/1.3 var(--display);margin-bottom:.25rem}
+.focus span{color:var(--muted);font-size:.97rem}
+
+/* Apps: the navy shelf of the old site, held in the column */
+.shelf{background:var(--shelf);color:#e9ecf7;border-radius:22px;padding:clamp(1.25rem,3vw,2rem)}
+.shelf .lede-s{color:var(--tile-text);margin:0 0 1.6rem;max-width:60ch}
 .shelf a{color:var(--glacier)}
 .shelf a:hover{color:#fff}
-
-.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.25rem}
-.tile{position:relative;background:#26355a;border:1px solid rgba(179,166,217,.18);border-radius:20px;padding:1.5rem;display:flex;flex-direction:column}
+.group{font:600 1rem/1.3 var(--display);color:var(--glacier);margin:0 0 .9rem;display:flex;align-items:center;gap:.8rem}
+.group::after{content:"";flex:1;height:1px;background:var(--tile-line)}
+.group-block + .group-block{margin-top:2rem}
+.tiles{display:grid;grid-template-columns:minmax(0,1fr);gap:1rem}
+.tile{position:relative;background:var(--tile);border:1px solid var(--tile-line);border-radius:16px;padding:1.2rem 1.3rem;display:grid;grid-template-columns:64px minmax(0,1fr);column-gap:1.15rem;align-content:start}
 .tile:hover{border-color:rgba(168,216,207,.55)}
-.tile-icon{width:92px;height:92px;border-radius:22.5%;box-shadow:0 10px 24px rgba(0,0,0,.35);margin:0 0 1.2rem}
-.tile h4{font:700 1.45rem/1.15 var(--display);margin:0;color:#fff}
-.tile h4 a{color:inherit;text-decoration:none}
-.tile h4 a::after{content:"";position:absolute;inset:0;border-radius:20px}
-.tile h4 a:focus-visible{outline:none}
-.tile:has(h4 a:focus-visible){outline:3px solid var(--alpenglow);outline-offset:3px}
-.platform{font:600 .9rem/1.4 var(--display);color:var(--lavender);margin:.3rem 0 .9rem}
-.tile p.desc{font-size:1rem;line-height:1.6;color:#c3c9e2;margin:0 0 1.2rem}
-.tile-links{display:flex;flex-wrap:wrap;gap:.3rem .85rem;margin-top:auto;padding-top:.9rem;border-top:1px solid rgba(179,166,217,.18);position:relative;z-index:1}
-.tile-links a{font:600 .86rem/1.6 var(--display);text-decoration:none}
-.tile-links a:hover{text-decoration:underline}
+.tile-icon{width:64px;height:64px;border-radius:22.5%;box-shadow:0 8px 18px rgba(0,0,0,.35);grid-row:1 / span 4;align-self:start}
+.tile:not(.game) > :not(.tile-icon){grid-column:2}
+.tile > .desc{margin-top:.45rem}
+.tile h3{font:700 1.25rem/1.2 var(--display);color:#fff;align-self:end}
+.tile h3 a{color:inherit;text-decoration:none}
+.tile h3 a::after{content:"";position:absolute;inset:0;border-radius:16px}
+.tile:has(h3 a:focus-visible){outline:3px solid var(--alpenglow);outline-offset:3px}
+.tile h3 a:focus-visible{outline:none}
+.platform{font:600 .84rem/1.4 var(--display);color:var(--lavender);margin:.2rem 0 0;align-self:start}
+.tile p.desc{font-size:.95rem;line-height:1.55;color:var(--tile-text)}
+.links{display:flex;flex-wrap:wrap;gap:.15rem .7rem;margin:.75rem 0 0;padding:.65rem 0 0;border-top:1px solid var(--tile-line);list-style:none;position:relative;z-index:1}
+.links a{font:600 .8rem/1.5 var(--display);text-decoration:none}
+.links a:hover{text-decoration:underline}
+.links a.store{color:var(--alpenglow)}
+.links a.store:hover{color:var(--sun)}
+.game{grid-column:1 / -1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);padding:0;overflow:hidden}
+.game > a{display:block}
+.game img{width:100%;height:100%;object-fit:cover;min-height:200px}
+.game-body{padding:1.15rem 1.25rem}
+.game-body p{font-size:.95rem;line-height:1.55;color:var(--tile-text)}
+.game .note{font-size:.84rem;color:#9aa3c7;margin-top:.6rem}
+.go{display:inline-block;margin-top:.8rem;font:600 .92rem/1 var(--display);background:var(--alpenglow);color:var(--night) !important;padding:.68rem .95rem .58rem;border-radius:8px;text-decoration:none}
+.go:hover{background:var(--sun)}
 
-.feature{display:grid;grid-template-columns:auto minmax(0,1fr) minmax(0,.8fr);gap:1.5rem 2rem;align-items:start;background:linear-gradient(135deg,#2b3b66 0%,#26355a 60%);border:1px solid rgba(245,176,74,.35);border-radius:24px;padding:clamp(1.4rem,3vw,2.2rem)}
-.feature .tile-icon{width:120px;height:120px;margin:0}
-.feature h4{font:700 clamp(1.6rem,3vw,2.1rem)/1.1 var(--display);margin:0;color:#fff}
-.feature p.desc{color:#c3c9e2;margin:0 0 1.3rem;max-width:52ch}
-.editions{list-style:none;margin:0;padding:0;display:grid;gap:.8rem}
-.editions li{padding:.85rem 1rem;border-radius:12px;background:rgba(30,43,72,.6);border:1px solid rgba(179,166,217,.18)}
-.editions strong{display:block;font:600 1rem/1.3 var(--display);color:#fff}
-.editions span{font-size:.92rem;line-height:1.5;color:#c3c9e2}
-.feature .actions{display:flex;flex-wrap:wrap;gap:.6rem 1.1rem;align-items:center}
-.feature .actions a:not(.btn){font:600 .95rem/1 var(--display);text-decoration:none}
-.feature .actions a:not(.btn):hover{text-decoration:underline}
-.shelf .btn.go{color:var(--night)}
-.shelf .btn.go:hover{color:var(--night)}
+/* Research */
+.projects{display:grid;gap:1rem}
+.project{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:1.2rem 1.3rem}
+.project.lead{border:0;border-left:6px solid var(--alpenglow)}
+.project h3{font:700 1.18rem/1.3 var(--display);margin:0 0 .35rem}
+.project.lead h3{font-size:1.35rem}
+.project p{color:var(--muted);font-size:.98rem;line-height:1.6}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
+.tags{display:flex;flex-wrap:wrap;gap:.35rem;padding:0;margin:.8rem 0 0;list-style:none}
+.tags li{font:600 .78rem/1 var(--display);background:var(--tag-bg);color:var(--tag-ink);padding:.45rem .6rem .36rem;border-radius:6px}
 
-.game{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);background:#26355a;border:1px solid rgba(179,166,217,.18);border-radius:20px;overflow:hidden}
-.game img{width:100%;height:100%;object-fit:cover;min-height:240px}
-.game-body{padding:1.6rem 1.7rem}
-.game-body h4{font:700 1.5rem/1.15 var(--display);margin:0 0 .3rem;color:#fff}
-.game-body p{color:#c3c9e2;margin:0 0 1.1rem}
-.game-body .note{font-size:.88rem;color:#9aa3c7;margin:1rem 0 0}
+/* Dated lists */
+.dated{list-style:none;padding:0;display:grid;gap:.95rem}
+.dated li{display:grid;grid-template-columns:7rem minmax(0,1fr);gap:1rem}
+.when{font:700 .95rem/1.75 var(--display);color:var(--year);font-variant-numeric:tabular-nums}
+.venue{font-family:var(--display);font-weight:700}
+.dated small{display:block;color:var(--muted);font-size:.88rem}
+.status{display:table;font:600 .74rem/1 var(--display);background:var(--tag-bg);color:var(--tag-ink);padding:.36rem .5rem .28rem;border-radius:5px;margin-top:.35rem}
 
-@media (max-width:900px){
-  .tiles{grid-template-columns:1fr}
-  .tile{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:1.3rem;align-items:start}
-  .tile > *{grid-column:2}
-  .tile .tile-icon{grid-column:1;grid-row:1 / span 4;width:84px;height:84px;margin:0}
-  .feature{grid-template-columns:auto minmax(0,1fr)}
-  .feature .editions-wrap{grid-column:1 / -1}
+.toolkit{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
+.toolkit div{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:1rem 1.1rem}
+.toolkit dt{font:700 1rem/1.3 var(--display);margin-bottom:.3rem}
+.toolkit dd{margin:0;color:var(--muted);font-size:.95rem;line-height:1.55}
+
+.contact{background:var(--sky);border-radius:20px;padding:clamp(1.3rem,3vw,2rem);color:var(--night)}
+.contact p{max-width:52ch}
+.contact .go{background:var(--night);color:#fff !important}
+.contact .go:hover{background:#2a3a62}
+@media (prefers-color-scheme:dark){.contact{color:#eef1fa}.contact .go{background:var(--alpenglow);color:var(--night) !important}}
+footer{color:var(--muted);font-size:.88rem;margin-top:2rem}
+
+/* ---------- Narrower screens ---------- */
+@media (max-width:1080px){
+  .tiles,.pair,.focus,.toolkit{grid-template-columns:minmax(0,1fr)}
+  .game{grid-template-columns:minmax(0,1fr)}
+  .game img{min-height:0;aspect-ratio:16/9}
 }
-@media (max-width:620px){
-  .tile{column-gap:1rem;padding:1.2rem}
-  .tile .tile-icon{width:64px;height:64px}
-  .feature{grid-template-columns:1fr}
-  .feature .tile-icon{width:96px;height:96px}
-  .game{grid-template-columns:1fr}
-  .game img{min-height:0;aspect-ratio:16/10}
+@media (max-height:760px) and (min-width:861px){
+  .portrait{width:104px}
+  .card h1{font-size:2rem}
+  .lede{display:none}
 }
-
-/* ---------- Content ---------- */
-main{max-width:1040px;margin:0 auto;padding:clamp(2.5rem,6vw,4.5rem) 1.5rem 4rem}
-section{display:grid;grid-template-columns:200px minmax(0,1fr);gap:1rem 3rem;padding:2.5rem 0;border-top:1px solid var(--line)}
-section:first-child{border-top:0;padding-top:0}
-h2{font:700 1.5rem/1.2 var(--display);margin:0;color:var(--ink)}
-.col p{margin:0 0 1em;max-width:62ch}
-.focus{list-style:none;padding:0;margin:0;display:grid;gap:.9rem}
-.focus li{padding-left:1.1rem;border-left:3px solid var(--dusk)}
-.focus strong{font-family:var(--display);font-weight:600}
-
-.project{padding:0 0 1.8rem;margin:0 0 1.8rem;border-bottom:1px dashed var(--line)}
-.project:last-child{border-bottom:0;margin-bottom:0;padding-bottom:0}
-.project h3{font:600 1.25rem/1.3 var(--display);margin:0 0 .35rem}
-.project p{margin:0 0 .7rem;max-width:62ch;color:var(--muted)}
-.project.lead h3{font-size:1.5rem}
-.project.lead{padding:1.5rem;background:var(--surface);border-radius:12px;border-left:6px solid var(--alpenglow);border-bottom:0}
-.tags{display:flex;flex-wrap:wrap;gap:.4rem;padding:0;margin:0;list-style:none}
-.tags li{font:600 .8rem/1 var(--display);background:var(--tag-bg);color:var(--tag-ink);padding:.45rem .6rem .35rem;border-radius:6px}
-
-.pubs{list-style:none;padding:0;margin:0 0 1.5rem;display:grid;gap:1.1rem}
-.pubs li{max-width:68ch}
-.pubs .venue{font-family:var(--display);font-weight:700}
-.sub{font:600 1rem/1.3 var(--display);margin:0 0 .6rem;color:var(--muted)}
-.plain{margin:0;padding-left:1.2rem}
-.plain li{margin-bottom:.35rem}
-
-.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1.5rem}
-.skills h3{font:600 1rem/1.3 var(--display);margin:0 0 .5rem}
-
-.contact a{font-family:var(--display);font-weight:600}
-footer{text-align:center;padding:2rem 1.5rem 3rem;color:var(--muted);font-size:.9rem}
-
-@media (max-width:760px){
-  .hero-inner{grid-template-columns:1fr;align-items:start}
-  .portrait{order:-1;width:180px}
-  section{grid-template-columns:1fr;gap:1.2rem}
-  .project.lead{padding:1.1rem}
-  .app{grid-template-columns:1fr}
-  .app-media{min-height:180px}
+@media (max-width:860px){
+  .layout{grid-template-columns:minmax(0,1fr)}
+  .card{position:relative;height:auto;padding-bottom:min(46vw,300px)}
+  .toc{display:none}
+  .ridge{height:auto;aspect-ratio:400/230;max-height:375px}
+  main{padding-top:2rem}
+  section{padding-bottom:2.4rem}
+  section + section{padding-top:2.4rem}
+}
+@media (max-width:600px){
+  .tile{grid-template-columns:48px minmax(0,1fr);column-gap:.9rem;padding:1rem}
+  .tile-icon{width:48px;height:48px;grid-row:1 / span 2;align-self:center}
+  .tile:not(.game) > .desc,.tile:not(.game) > .links{grid-column:1 / -1}
+  .tile > .desc{margin-top:.75rem}
+}
+@media (max-width:480px){
+  .dated li{grid-template-columns:minmax(0,1fr);gap:0}
 }
 @media (prefers-reduced-motion:no-preference){
   .sun{animation:rise 1.6s ease-out both}
@@ -194,231 +194,243 @@ footer{text-align:center;padding:2rem 1.5rem 3rem;color:var(--muted);font-size:.
 </style>
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 
-<header class="hero">
-  <div class="hero-inner">
-    <div>
+<div class="layout">
+  <header class="card">
+    <div class="card-body">
+      <div class="portrait"><img src="images/ziqing.jpg" alt="Ziqing Shi in a navy bucket hat holding a soft-serve cone" width="800" height="1000"></div>
       <h1>Ziqing Shi</h1>
-      <p class="creds">MD, PhD &nbsp;/&nbsp; Associate Research Scientist, Yale School of Medicine</p>
+      <p class="creds">MD, PhD<br>Associate Research Scientist, Yale School of Medicine</p>
       <p class="lede">I build multimodal human-sensing and 3D perception systems, from cameras and sensors to GPU pipelines, for medicine and robotics.</p>
-      <nav class="hero-links" aria-label="Profiles">
-        <a class="primary" href="mailto:ziqing.shi@yale.edu">Email me</a>
-        <a href="#apps">Apps and games</a>
-        <a href="https://github.com/seesaw-earth">GitHub</a>
-        <a href="https://www.linkedin.com/in/ziqing-shi-b553a72ab">LinkedIn</a>
-        <a href="https://orcid.org/0000-0001-9151-8013">ORCID</a>
+      <ul class="reach" aria-label="Profiles">
+        <li><a class="primary" href="mailto:ziqing.shi@yale.edu">Email me</a></li>
+        <li><a href="https://github.com/seesaw-earth">GitHub</a></li>
+        <li><a href="https://www.linkedin.com/in/ziqing-shi-b553a72ab">LinkedIn</a></li>
+        <li><a href="https://orcid.org/0000-0001-9151-8013">ORCID</a></li>
+      </ul>
+      <nav class="toc" aria-label="On this page">
+        <ol>
+          <li><a href="#about">About</a></li>
+          <li><a href="#apps">Apps and games</a></li>
+          <li><a href="#research">Research</a></li>
+          <li><a href="#publications">Publications</a></li>
+          <li><a href="#recognition">Recognition</a></li>
+          <li><a href="#education">Education</a></li>
+          <li><a href="#toolkit">Toolkit</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ol>
       </nav>
     </div>
-    <div class="portrait"><img src="images/ziqing.jpg" alt="Ziqing Shi in a navy bucket hat holding a soft-serve cone" width="800" height="1000"></div>
-  </div>
+    <!-- The ridgeline from the old site, drawn for a tall, narrow card -->
+    <svg class="ridge" viewBox="0 0 400 230" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+      <circle class="sun" cx="318" cy="70" r="26" fill="#f2d23c" opacity=".92"/>
+      <path d="M0 118 L44 92 L86 108 L136 58 L176 96 L222 78 L262 112 L310 52 L352 92 L400 74 V230 H0Z" fill="#b3a6d9"/>
+      <path d="M310 52 L352 92 L334 120 L318 96 Z" fill="#f5b04a"/>
+      <path d="M136 58 L176 96 L158 112 L146 88 Z" fill="#f5b04a" opacity=".8"/>
+      <path d="M0 152 L56 124 L112 144 L168 116 L230 146 L288 122 L346 150 L400 130 V230 H0Z" fill="#6773ba"/>
+      <g fill="#1e2b48">
+        <path d="M0 180 L22 172 L46 184 L80 168 L118 186 L160 172 L200 188 L246 170 L290 186 L336 172 L372 186 L400 176 V230 H0Z"/>
+        <path d="M24 200 l14-50 14 50z M74 202 l11-38 11 38z M140 204 l16-58 16 58z M196 202 l10-36 10 36z M250 203 l15-54 15 54z M304 202 l11-40 11 40z M352 203 l15-56 15 56z"/>
+        <rect x="0" y="200" width="400" height="30"/>
+      </g>
+    </svg>
+  </header>
 
-  <!-- Original layered ridgeline -->
-  <svg class="ridge" viewBox="0 0 1440 260" preserveAspectRatio="none" aria-hidden="true">
-    <circle class="sun" cx="1150" cy="120" r="46" fill="#f2d23c" opacity=".9"/>
-    <path d="M0 150 L120 110 L230 135 L360 70 L470 120 L600 95 L720 140 L860 60 L980 115 L1100 90 L1240 130 L1360 100 L1440 120 V260 H0Z" fill="#b3a6d9"/>
-    <path d="M860 60 L980 115 L930 150 L890 120 Z" fill="#f5b04a"/>
-    <path d="M360 70 L470 120 L420 140 L390 110 Z" fill="#f5b04a" opacity=".8"/>
-    <path d="M0 190 L150 150 L300 175 L450 140 L620 180 L780 150 L940 185 L1100 155 L1280 180 L1440 160 V260 H0Z" fill="#6773ba"/>
-    <g fill="#1e2b48">
-      <path d="M0 215 L40 205 L80 220 L140 200 L210 222 L300 208 L380 224 L470 206 L560 222 L650 204 L740 220 L840 208 L930 224 L1020 205 L1110 222 L1200 207 L1300 221 L1380 206 L1440 214 V260 H0Z"/>
-      <path d="M60 230 l18-62 18 62z M130 232 l14-48 14 48z M250 234 l20-70 20 70z M330 232 l13-44 13 44z M520 232 l17-58 17 58z M600 234 l12-40 12 40z M770 233 l19-66 19 66z M850 232 l13-46 13 46z M1010 233 l18-60 18 60z M1080 232 l12-42 12 42z M1240 233 l20-68 20 68z M1320 232 l14-50 14 50z"/>
-      <rect x="0" y="230" width="1440" height="30"/>
-    </g>
-  </svg>
-</header>
+  <main id="main">
+    <section id="about" aria-labelledby="about-title">
+      <h2 id="about-title">About</h2>
+      <p class="intro">I trained as a physician and neuroscientist, and now work as a research engineer at Yale School of Medicine. My work turns raw video and sensor streams into measurements that clinicians and engineers can trust.</p>
+      <ul class="focus">
+        <li><strong>Markerless 3D human motion</strong><span>Pose, mesh, and joint kinematics from everyday mobile and clinical video.</span></li>
+        <li><strong>Multimodal sensing</strong><span>Video, IMU, motion capture, gaze, EEG/BCI, and task events on one synchronized timeline.</span></li>
+        <li><strong>Surgical video in 3D</strong><span>Camera pose, depth, and point maps from procedural video, toward robotic perception.</span></li>
+        <li><strong>Deployable GPU systems</strong><span>Taking research models from a laptop to reproducible AWS and CUDA pipelines.</span></li>
+      </ul>
+    </section>
 
-<section class="shelf" id="apps" aria-labelledby="apps-title">
-  <div class="shelf-inner">
-    <h2 id="apps-title">Apps and games</h2>
-    <p class="shelf-lede">Tools for behavior labs, and one for the climbing gym. Each runs on your device, with no account and nothing uploaded. All of them are open source.</p>
+    <section id="apps" aria-labelledby="apps-title">
+      <h2 id="apps-title">Apps and games</h2>
+      <div class="shelf">
+        <p class="lede-s">Tools for behavior labs, and a movement journal for babies. Each runs on your device, with no account and nothing uploaded. All of them are open source.</p>
 
-    <div class="group-block">
-      <h3 class="group">On the App Store</h3>
-      <div class="tiles">
-        <article class="tile">
-          <img class="tile-icon" src="images/apps/rodentflow.png" alt="" width="92" height="92">
-          <h4><a href="RodentFlow/">RodentFlow</a></h4>
-          <p class="platform">iPhone, iOS 17 or later</p>
-          <p class="desc">Track rodents in top-down video across ten assays, score or import fifteen more, and run group statistics with the animal as the unit.</p>
-          <div class="tile-links">
-            <a href="RodentFlow/">Manual</a>
-            <a href="https://github.com/seesaw-earth/RodentFlow">Source (MIT)</a>
-            <a href="RodentFlow/support.html">Support</a>
-            <a href="RodentFlow/privacy.html">Privacy</a>
+        <div class="group-block">
+          <h3 class="group">On the App Store</h3>
+          <div class="tiles">
+            <article class="tile">
+              <img class="tile-icon" src="images/apps/movegrow.png" alt="" width="60" height="60">
+              <h3><a href="MoveGrow/">MoveGrow</a></h3>
+              <p class="platform">iPhone, iOS 17 or later</p>
+              <p class="desc">A private movement journal for your baby. Film a minute of play, and the iPhone follows arms, legs and head, then shows how they change over the weeks.</p>
+              <ul class="links">
+                <li><a class="store" href="https://apps.apple.com/us/app/movegrow-baby-milestones/id6817580337">App Store</a></li>
+                <li><a href="MoveGrow/">Project</a></li>
+                <li><a href="https://github.com/seesaw-earth/MoveGrow">Source (AGPL)</a></li>
+                <li><a href="MoveGrow/support.html">Support</a></li>
+                <li><a href="MoveGrow/privacy.html">Privacy</a></li>
+              </ul>
+            </article>
+            <article class="tile">
+              <img class="tile-icon" src="images/apps/rodentflow.png" alt="" width="60" height="60">
+              <h3><a href="rodentflow2/">RodentFlow</a></h3>
+              <p class="platform">iPhone, iOS 17 or later</p>
+              <p class="desc">Track rodents in top-down video across ten assays, score or import fifteen more, and run group statistics with the animal as the unit.</p>
+              <ul class="links">
+                <li><a class="store" href="https://apps.apple.com/us/app/rodentflow/id6818278240">App Store</a></li>
+                <li><a href="rodentflow2/">Project</a></li>
+                <li><a href="RodentFlow/">Manual</a></li>
+                <li><a href="https://github.com/seesaw-earth/RodentFlow">Source (MIT)</a></li>
+                <li><a href="RodentFlow/support.html">Support</a></li>
+                <li><a href="RodentFlow/privacy.html">Privacy</a></li>
+              </ul>
+            </article>
+            <article class="tile">
+              <img class="tile-icon" src="images/apps/rodentlimb.png" alt="" width="60" height="60">
+              <h3><a href="RodentLimb/">RodentLimb</a></h3>
+              <p class="platform">iPhone and iPad, iOS 17 or later</p>
+              <p class="desc">Follow paws, nose and tail base frame by frame to score tail suspension, cylinder and gait tests. Change a parameter and the results update instantly.</p>
+              <ul class="links">
+                <li><a class="store" href="https://apps.apple.com/us/app/rodentlimb/id6822935387">App Store</a></li>
+                <li><a href="RodentLimb/">Project</a></li>
+                <li><a href="RodentLimb/guide/getting-started.html">Manual</a></li>
+                <li><a href="https://github.com/seesaw-earth/RodentLimb">Source (AGPL)</a></li>
+                <li><a href="RodentLimb/support.html">Support</a></li>
+                <li><a href="RodentLimb/privacy.html">Privacy</a></li>
+              </ul>
+            </article>
           </div>
+        </div>
+
+        <div class="group-block">
+          <h3 class="group">Play in the browser</h3>
+          <div class="tiles">
+            <article class="tile game">
+              <a href="xr-neurovascular-lab/" tabindex="-1" aria-hidden="true"><img src="images/xr-lab.jpg" alt="" width="1200" height="750" loading="lazy"></a>
+              <div class="game-body">
+                <h3><a href="xr-neurovascular-lab/">XR Neurovascular Lab</a></h3>
+                <p class="platform">Browser simulation, 3 to 5 minutes</p>
+                <p>Steer a guidewire through a 3D brain vessel tree using live fluoroscopy and a mixed-reality overlay that slowly drifts out of registration. You decide what to trust, then get a debrief on how you navigated.</p>
+                <a class="go" href="xr-neurovascular-lab/">Play in your browser</a>
+                <p class="note">Synthetic research simulation, not clinical guidance. Best on a laptop or desktop.</p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="research" aria-labelledby="research-title">
+      <h2 id="research-title">Research</h2>
+      <div class="projects">
+        <article class="project lead">
+          <h3>Markerless 3D human motion analysis</h3>
+          <p>Pipelines that turn mobile and clinical video into 3D human meshes, joint trajectories, and posture and asymmetry metrics. Applied to early neuromotor assessment in newborns and motor stereotypies in autism, and validated with two-camera agreement and joint-level correlations.</p>
+          <ul class="tags"><li>HSMR</li><li>PyTorch</li><li>OpenCV</li><li>Detectron2</li></ul>
         </article>
-        <article class="tile">
-          <img class="tile-icon" src="images/apps/rodentlimb.png" alt="" width="92" height="92">
-          <h4><a href="RodentLimb/">RodentLimb</a></h4>
-          <p class="platform">iPhone and iPad, iOS 17 or later</p>
-          <p class="desc">Follow paws, nose and tail base frame by frame to score tail suspension, cylinder and gait tests. Change a parameter and the results update instantly.</p>
-          <div class="tile-links">
-            <a href="RodentLimb/">Manual</a>
-            <a href="https://github.com/seesaw-earth/RodentLimb">Source (AGPL)</a>
-            <a href="RodentLimb/support.html">Support</a>
-            <a href="RodentLimb/privacy.html">Privacy</a>
-          </div>
-        </article>
-        <article class="tile">
-          <img class="tile-icon" src="images/apps/climbcolor.png" alt="" width="92" height="92">
-          <h4><a href="https://github.com/seesaw-earth/ClimbColor">ClimbColor</a></h4>
-          <p class="platform">iPhone</p>
-          <p class="desc">Photograph a climbing wall and tap one hold. ClimbColor finds every hold of the same color, so the route stands out on a busy wall.</p>
-          <div class="tile-links">
-            <a href="https://github.com/seesaw-earth/ClimbColor">Source (AGPL)</a>
-            <a href="ClimbColor/support.html">Support</a>
-            <a href="ClimbColor/privacy.html">Privacy</a>
-          </div>
+        <div class="pair">
+          <article class="project">
+            <h3>Cloud GPU pipeline for long video</h3>
+            <p>A private S3 to GPU to S3 workflow with reproducible environments, structured outputs, logging, and automated quality checks. Handles continuous recordings up to 24 hours and more than 2.5 million frames.</p>
+            <ul class="tags"><li>AWS EC2/S3</li><li>CUDA</li><li>Linux</li><li>FFmpeg</li></ul>
+          </article>
+          <article class="project">
+            <h3>Multimodal human-state sensing</h3>
+            <p>Synchronized first- and third-person cameras with IMU, motion capture, gaze, and body and hand pose. Timestamp alignment, calibration, and cross-sensor agreement checks, with video-derived motion validated against OptiTrack.</p>
+            <ul class="tags"><li>Video</li><li>IMU</li><li>OptiTrack</li><li>Gaze</li><li>EEG/BCI</li></ul>
+          </article>
+          <article class="project">
+            <h3>Surgical video to 3D</h3>
+            <p>Recovering camera pose, intrinsics, depth, and dense point maps from procedural video, and mapping where methods break: tissue deformation, specular glare, occlusion, blur, and weak parallax.</p>
+            <ul class="tags"><li>3D reconstruction</li><li>Depth</li><li>Point maps</li></ul>
+          </article>
+          <article class="project">
+            <h3>Video understanding with vision-language models</h3>
+            <p>Turning procedural and simulation video into time-stamped actions and reviewable evidence for human-in-the-loop evaluation.</p>
+            <ul class="tags"><li>VLM</li><li>Simulation</li></ul>
+          </article>
+        </div>
+        <article class="project">
+          <h3>Interactive experiment systems</h3>
+          <p>Unity3D VR and CAVE applications with experiment state machines and synchronized logging, plus Arduino-based apparatus with sensors and real-time control.</p>
+          <ul class="tags"><li>Unity3D / C#</li><li>Arduino</li><li>VR</li></ul>
         </article>
       </div>
-    </div>
+    </section>
 
-    <div class="group-block">
-      <h3 class="group">Open source, coming soon</h3>
-      <article class="feature">
-        <img class="tile-icon" src="images/apps/rodentstudio.png" alt="" width="120" height="120">
-        <div>
-          <h4>RodentStudio</h4>
-          <p class="platform">Mac, iPhone and iPad</p>
-          <p class="desc">One place for a whole behavior study: pose, limb, gait and centroid tracking across about 30 assays, frame-by-frame review, group comparisons and CSV export.</p>
-          <div class="actions">
-            <a class="btn go" href="RodentStudio-Support/">See the app</a>
-            <a href="RodentStudio-Support/guide.html">User guide</a>
-            <a href="RodentStudio-Tutorials/">How the models were built</a>
-            <a href="https://github.com/seesaw-earth/RodentStudio-Support/tree/main/source">Source (AGPL)</a>
-            <a href="RodentStudio-Support/support.html">Support</a>
-          </div>
-        </div>
-        <div class="editions-wrap">
-          <ul class="editions">
-            <li><strong>Mac</strong><span>Tasks, groups and animals for the whole study, statistics, and multi-chamber tail-suspension scoring.</span></li>
-            <li><strong>iPhone and iPad</strong><span>Six-keypoint pose analysis for 16 assays at the bench. Replaces RodentPose.</span></li>
-          </ul>
-        </div>
-      </article>
-    </div>
-
-    <div class="group-block">
-      <h3 class="group">Play in the browser</h3>
-      <article class="game">
-        <a href="xr-neurovascular-lab/" tabindex="-1" aria-hidden="true"><img src="images/xr-lab.jpg" alt="" width="1200" height="750" loading="lazy"></a>
-        <div class="game-body">
-          <h4>XR Neurovascular Lab</h4>
-          <p class="platform">Browser simulation, 3 to 5 minutes</p>
-          <p>Steer a guidewire through a 3D brain vessel tree using live fluoroscopy and a mixed-reality overlay that slowly drifts out of registration. You decide what to trust, then get a debrief on how you navigated.</p>
-          <a class="btn go" href="xr-neurovascular-lab/">Play in your browser</a>
-          <p class="note">Synthetic research simulation, not clinical guidance. Best on a laptop or desktop.</p>
-        </div>
-      </article>
-    </div>
-  </div>
-</section>
-
-<main>
-  <section id="about">
-    <h2>About</h2>
-    <div class="col">
-      <p>I trained as a physician and neuroscientist, and now work as a research engineer at Yale School of Medicine. My work turns raw video and sensor streams into measurements that clinicians and engineers can trust.</p>
-      <ul class="focus">
-        <li><strong>Markerless 3D human motion.</strong> Pose, mesh, and joint kinematics from everyday mobile and clinical video.</li>
-        <li><strong>Multimodal sensing.</strong> Video, IMU, motion capture, gaze, EEG/BCI, and task events on one synchronized timeline.</li>
-        <li><strong>Surgical video in 3D.</strong> Camera pose, depth, and point maps from procedural video, toward robotic perception.</li>
-        <li><strong>Deployable GPU systems.</strong> Taking research models from a laptop to reproducible AWS and CUDA pipelines.</li>
-      </ul>
-    </div>
-  </section>
-
-
-  <section id="projects">
-    <h2>Projects</h2>
-    <div class="col">
-      <article class="project lead">
-        <h3>Markerless 3D human motion analysis</h3>
-        <p>Pipelines that turn mobile and clinical video into 3D human meshes, joint trajectories, and posture and asymmetry metrics. Applied to early neuromotor assessment in newborns and motor stereotypies in autism, and validated with two-camera agreement and joint-level correlations.</p>
-        <ul class="tags"><li>HSMR</li><li>PyTorch</li><li>OpenCV</li><li>Detectron2</li></ul>
-      </article>
-      <article class="project">
-        <h3>Cloud GPU pipeline for long video</h3>
-        <p>A private S3 to GPU to S3 workflow with reproducible environments, structured outputs, logging, and automated quality checks. Handles continuous recordings up to 24 hours and more than 2.5 million frames.</p>
-        <ul class="tags"><li>AWS EC2/S3</li><li>CUDA</li><li>Linux</li><li>FFmpeg</li></ul>
-      </article>
-      <article class="project">
-        <h3>Multimodal human-state sensing</h3>
-        <p>Synchronized first- and third-person cameras with IMU, motion capture, gaze, and body and hand pose. Timestamp alignment, calibration, and cross-sensor agreement checks, with video-derived motion validated against OptiTrack.</p>
-        <ul class="tags"><li>Video</li><li>IMU</li><li>OptiTrack</li><li>Gaze</li><li>EEG/BCI</li></ul>
-      </article>
-      <article class="project">
-        <h3>Surgical video to 3D</h3>
-        <p>Recovering camera pose, intrinsics, depth, and dense point maps from procedural video, and mapping where methods break: tissue deformation, specular glare, occlusion, blur, and weak parallax.</p>
-        <ul class="tags"><li>3D reconstruction</li><li>Depth</li><li>Point maps</li></ul>
-      </article>
-      <article class="project">
-        <h3>Video understanding with vision-language models</h3>
-        <p>Turning procedural and simulation video into time-stamped actions and reviewable evidence for human-in-the-loop evaluation.</p>
-        <ul class="tags"><li>VLM</li><li>Simulation</li></ul>
-      </article>
-      <article class="project">
-        <h3>Interactive experiment systems</h3>
-        <p>Unity3D VR and CAVE applications with experiment state machines and synchronized logging, plus Arduino-based apparatus with sensors and real-time control.</p>
-        <ul class="tags"><li>Unity3D / C#</li><li>Arduino</li><li>VR</li></ul>
-      </article>
-    </div>
-  </section>
-
-  <section id="skills">
-    <h2>Toolkit</h2>
-    <div class="col skills">
-      <div><h3>Code and ML</h3><p>Python, PyTorch, OpenCV, NumPy, pandas, SciPy, scikit-learn, MATLAB, C#</p></div>
-      <div><h3>Vision models</h3><p>Detectron2, DeepLabCut, HSMR, pose estimation, 3D reconstruction</p></div>
-      <div><h3>Infrastructure</h3><p>AWS EC2/S3, CUDA, Linux, Git, Bash, FFmpeg</p></div>
-      <div><h3>Hardware</h3><p>Unity3D, Arduino, OptiTrack, IMU, eye tracking, EEG/BCI</p></div>
-    </div>
-  </section>
-
-  <section id="publications">
-    <h2>Publications</h2>
-    <div class="col">
-      <ol class="pubs" reversed>
-        <li>Shi Z, Bamford IJ, McKinley JW, Devi SPS, Vahedipour A, Bamford NS. Propranolol relieves L-Dopa-induced dyskinesia in Parkinsonian mice. <span class="venue">Brain Sciences</span>, 2020. <a href="https://doi.org/10.3390/brainsci10120903">DOI</a></li>
-        <li>McKinley JW, Shi Z*, Kawikova I, et al. Dopamine deficiency reduces striatal cholinergic interneuron function in models of Parkinson's disease. <span class="venue">Neuron</span>, 2019. <a href="https://doi.org/10.1016/j.neuron.2019.06.013">DOI</a> <br><small>*Co-first author</small></li>
+    <section id="publications" aria-labelledby="pubs-title">
+      <h2 id="pubs-title">Publications</h2>
+      <ol class="dated" reversed>
+        <li><span class="when">2026</span><div>3D human skeleton analysis of motor stereotypies in autism. <span class="status">In submission</span></div></li>
+        <li><span class="when">2026</span><div>3D human skeleton analysis for early neuromotor assessment in newborns. <span class="status">In submission</span></div></li>
+        <li><span class="when">2026</span><div>Dual-color dopamine and acetylcholine fiber photometry during motor learning. <span class="status">In submission</span></div></li>
+        <li><span class="when">2020</span><div>Shi Z, Bamford IJ, McKinley JW, Devi SPS, Vahedipour A, Bamford NS. Propranolol relieves L-Dopa-induced dyskinesia in Parkinsonian mice. <span class="venue">Brain Sciences</span>. <a href="https://doi.org/10.3390/brainsci10120903">DOI</a></div></li>
+        <li><span class="when">2019</span><div>McKinley JW, Shi Z*, Kawikova I, et al. Dopamine deficiency reduces striatal cholinergic interneuron function in models of Parkinson's disease. <span class="venue">Neuron</span>. <a href="https://doi.org/10.1016/j.neuron.2019.06.013">DOI</a><small>*Co-first author</small></div></li>
       </ol>
-      <p class="sub">In submission, 2026</p>
-      <ul class="plain">
-        <li>3D human skeleton analysis of motor stereotypies in autism</li>
-        <li>3D human skeleton analysis for early neuromotor assessment in newborns</li>
-        <li>Dual-color dopamine and acetylcholine fiber photometry during motor learning</li>
+    </section>
+
+    <section id="recognition" aria-labelledby="recognition-title">
+      <h2 id="recognition-title">Recognition</h2>
+      <ul class="dated">
+        <li><span class="when">2026–2027</span><div>American Epilepsy Society Seed Grant</div></li>
+        <li><span class="when">2026</span><div>Swebilius Foundation Grant, Yale Comprehensive Epilepsy Center</div></li>
+        <li><span class="when">2026</span><div>Yale Regional NSF I-Corps</div></li>
+        <li><span class="when">2021–2022</span><div>Outstanding Young Scientists and Super Postdoctoral Researcher of Shanghai</div></li>
       </ul>
-    </div>
-  </section>
+    </section>
 
-  <section id="recognition">
-    <h2>Recognition</h2>
-    <div class="col">
-      <ul class="plain">
-        <li>American Epilepsy Society Seed Grant, 2026–2027</li>
-        <li>Swebilius Foundation Grant, Yale Comprehensive Epilepsy Center, 2026</li>
-        <li>Yale Regional NSF I-Corps, 2026</li>
-        <li>Outstanding Young Scientists and Super Postdoctoral Researcher of Shanghai, 2021–2022</li>
+    <section id="education" aria-labelledby="education-title">
+      <h2 id="education-title">Education</h2>
+      <ul class="dated">
+        <li><span class="when">2011–2020</span><div><strong>MD, PhD, Clinical Medicine</strong><small>Central South University, Xiangya Hospital</small></div></li>
+        <li><span class="when">2017–2019</span><div><strong>Visiting Student, Pediatric Neurology</strong><small>Yale School of Medicine</small></div></li>
       </ul>
-    </div>
-  </section>
+    </section>
 
-  <section id="education">
-    <h2>Education</h2>
-    <div class="col">
-      <p><strong>MD, PhD, Clinical Medicine</strong><br>Central South University, Xiangya Hospital, 2011–2020</p>
-      <p><strong>Visiting Student, Pediatric Neurology</strong><br>Yale School of Medicine, 2017–2019</p>
-    </div>
-  </section>
+    <section id="toolkit" aria-labelledby="toolkit-title">
+      <h2 id="toolkit-title">Toolkit</h2>
+      <dl class="toolkit">
+        <div><dt>Code and ML</dt><dd>Python, PyTorch, OpenCV, NumPy, pandas, SciPy, scikit-learn, MATLAB, C#</dd></div>
+        <div><dt>Vision models</dt><dd>Detectron2, DeepLabCut, HSMR, pose estimation, 3D reconstruction</dd></div>
+        <div><dt>Infrastructure</dt><dd>AWS EC2/S3, CUDA, Linux, Git, Bash, FFmpeg</dd></div>
+        <div><dt>Hardware</dt><dd>Unity3D, Arduino, OptiTrack, IMU, eye tracking, EEG/BCI</dd></div>
+      </dl>
+    </section>
 
-  <section id="contact" class="contact">
-    <h2>Contact</h2>
-    <div class="col">
-      <p>I'm always glad to talk about human sensing, medical video, and 3D perception. Reach me at <a href="mailto:ziqing.shi@yale.edu">ziqing.shi@yale.edu</a>.</p>
-    </div>
-  </section>
-</main>
+    <section id="contact" aria-labelledby="contact-title">
+      <h2 id="contact-title">Contact</h2>
+      <div class="contact">
+        <p>I'm always glad to talk about human sensing, medical video, and 3D perception. Reach me at <a href="mailto:ziqing.shi@yale.edu">ziqing.shi@yale.edu</a>.</p>
+        <a class="go" href="mailto:ziqing.shi@yale.edu">Email me</a>
+      </div>
+      <footer>© 2026 Ziqing Shi, New Haven, CT</footer>
+    </section>
+  </main>
+</div>
 
-<footer>© 2026 Ziqing Shi · New Haven, CT</footer>
+<script>
+/* Marks, in the card's list, the section that crosses a line 30% down the window; a clicked entry stays marked while
+   the page scrolls to it. Without JavaScript the list still links to each section. */
+{
+  const links = [...document.querySelectorAll('.toc a')];
+  const sections = links.map(a => document.getElementById(a.getAttribute('href').slice(1)));
+  let queued = false, chosen = -1, chosenAt = 0;
+  const show = i => links.forEach((a, k) => k === i ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'));
+  links.forEach((a, k) => a.addEventListener('click', () => { chosen = k; chosenAt = performance.now(); show(k); }));
+  const mark = () => {
+    queued = false;
+    if (chosen >= 0 && performance.now() - chosenAt < 1200) return show(chosen);
+    chosen = -1;
+    const line = window.innerHeight * 0.3;
+    let i = 0;
+    sections.forEach((s, k) => { if (s && s.getBoundingClientRect().top <= line) i = k; });
+    if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2) i = sections.length - 1;
+    show(i);
+  };
+  const ask = () => { if (!queued) { queued = true; requestAnimationFrame(mark); } };
+  addEventListener('scroll', ask, { passive: true });
+  addEventListener('resize', ask);
+  mark();
+}
+</script>
 </body>
 </html>
