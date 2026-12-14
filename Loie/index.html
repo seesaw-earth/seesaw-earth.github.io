@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Loïe: Spin &amp; Jump Analysis</title>
+<meta name="title-en" content="Loïe: Spin &amp; Jump Analysis">
+<meta name="title-zh" content="Loïe - 旋转动作分析">
+<meta name="description" content="Loïe estimates 3D body pose from a video on your iPhone and measures jumps, spins, throws, running and dance turns. Free, open source, and nothing leaves your device.">
+<meta property="og:title" content="Loïe: Spin &amp; Jump Analysis">
+<meta property="og:description" content="3D motion analysis from video, on your iPhone. Free and open source.">
+<meta property="og:image" content="https://seesaw-earth.github.io/Loie/icon.png">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="icon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preload" href="../assets/fonts/josefin-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script src="lang.js"></script>
+</head>
+<body>
+<header class="bar">
+  <a class="brand" href="./"><img src="icon.png" alt="" width="32" height="32">Loïe</a>
+  <nav aria-label="Loïe">
+    <a href="./" aria-current="page"><span lang="en">Home</span><span lang="zh-Hans">首页</span></a>
+    <a href="support.html"><span lang="en">Support</span><span lang="zh-Hans">支持</span></a>
+    <a href="privacy.html"><span lang="en">Privacy</span><span lang="zh-Hans">隐私</span></a>
+    <a href="https://github.com/seesaw-earth/Loie"><span lang="en">Source</span><span lang="zh-Hans">源码</span></a>
+    <span class="lang" role="group" aria-label="Language / 语言"><button type="button" data-l="en">EN</button><button type="button" data-l="zh">中文</button></span>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="hero-in">
+    <img class="icon" src="icon.png" alt="Loïe app icon" width="120" height="120">
+    <div>
+      <h1>Loïe</h1>
+      <p class="tag" lang="en">See every rotation clearly, from a video you already have.</p>
+      <p class="tag" lang="zh-Hans">用手机里已有的视频，看清每一次旋转。</p>
+      <p class="lede" lang="en">Import a training video from Photos. Loïe estimates a 3D body pose on your iPhone, works out the numbers coaches and athletes look at for that movement, and lets you turn a 3D replay around. Videos are never uploaded.</p>
+      <p class="lede" lang="zh-Hans">从相册导入一段训练视频，Loïe 在手机上估计出 3D 人体姿态，算出这个动作里教练和运动员关心的参数，并且可以转着看 3D 回放。视频不会上传。</p>
+      <ul class="cta">
+        <!-- After approval, replace this item with:
+             <li><a class="primary" href="https://apps.apple.com/app/idXXXXXXXXXX">App Store</a></li> -->
+        <li><a class="primary disabled" aria-disabled="true"><span lang="en">Coming soon to the App Store</span><span lang="zh-Hans">即将登陆 App Store</span></a></li>
+        <li><a href="https://github.com/seesaw-earth/Loie"><span lang="en">Source code (AGPL-3.0)</span><span lang="zh-Hans">源码（AGPL-3.0）</span></a></li>
+        <li><a href="support.html"><span lang="en">Support</span><span lang="zh-Hans">技术支持</span></a></li>
+      </ul>
+      <ul class="pills">
+        <li><span lang="en">Free</span><span lang="zh-Hans">免费</span></li>
+        <li><span lang="en">Open source</span><span lang="zh-Hans">开源</span></li>
+        <li><span lang="en">No account</span><span lang="zh-Hans">无需账号</span></li>
+        <li><span lang="en">Works offline</span><span lang="zh-Hans">不联网</span></li>
+        <li><span lang="en">iPhone &amp; iPad, iOS 17+</span><span lang="zh-Hans">iPhone 和 iPad，iOS 17 及以上</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<main>
+  <h2><span lang="en">What it measures</span><span lang="zh-Hans">能分析什么</span></h2>
+  <div class="grid">
+    <div class="card">
+      <h3><span lang="en">Figure skating</span><span lang="zh-Hans">花样滑冰</span></h3>
+      <ul lang="en">
+        <li>Finds every take-off and landing, and splits each jump into load, pull-in, air, check-out and landing.</li>
+        <li>Revolutions in the air, airtime, jump height, average and peak spin rate.</li>
+        <li>A jump library: compare jumps by date and make a comparison video aligned at take-off.</li>
+      </ul>
+      <ul lang="zh-Hans">
+        <li>自动找到每一次起跳和落冰，分出起跳、收紧、空中、打开、落冰各阶段。</li>
+        <li>空中圈数、腾空时间、跳跃高度、平均和最高转速。</li>
+        <li>跳跃库：按日期比较，生成按起跳对齐的对比视频。</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3><span lang="en">Throws</span><span lang="zh-Hans">投掷</span></h3>
+      <ul lang="en">
+        <li>Discus, javelin and standing shot put.</li>
+        <li>Release time, hip–shoulder separation at release, peak pelvis and trunk rotation speed, time in each phase.</li>
+      </ul>
+      <ul lang="zh-Hans">
+        <li>铁饼、标枪、原地铅球。</li>
+        <li>出手时刻、出手时的髋肩分离、骨盆和躯干的最高转速、各阶段用时。</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3><span lang="en">Running</span><span lang="zh-Hans">跑步</span></h3>
+      <ul lang="en">
+        <li>Ground contact time, cadence, trunk lean and pelvis bounce.</li>
+      </ul>
+      <ul lang="zh-Hans">
+        <li>触地时间、步频、躯干前倾、骨盆上下起伏。</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3><span lang="en">Dance</span><span lang="zh-Hans">舞蹈</span></h3>
+      <ul lang="en">
+        <li>Tap one person in a group video and analyze only that person.</li>
+        <li>Number of turns, total revolutions, longest turn, peak turn rate, bounce range, hand speed.</li>
+      </ul>
+      <ul lang="zh-Hans">
+        <li>多人视频里点选一个人，只分析这个人。</li>
+        <li>转圈次数、累计圈数、最长一次转圈、最高转速、律动幅度、手速。</li>
+      </ul>
+    </div>
+  </div>
+
+  <h2><span lang="en">For every sport</span><span lang="zh-Hans">通用功能</span></h2>
+  <ul lang="en">
+    <li>3D replay: look at the same movement from the side or from above.</li>
+    <li>Export a result video with the skeleton and metrics drawn on it, or export the data as JSON and CSV.</li>
+    <li>You choose which videos to analyze, and you can pause, resume or stop at any time.</li>
+    <li>In English, Simplified Chinese, Spanish and Japanese, switchable inside the app.</li>
+  </ul>
+  <ul lang="zh-Hans">
+    <li>3D 回放：从侧面、上面看同一个动作。</li>
+    <li>导出带骨架和参数标注的结果视频，或导出 JSON + CSV 数据。</li>
+    <li>导入后由你决定分析哪些视频；分析可以暂停、继续、停止。</li>
+    <li>界面语言：简体中文、English、Español、日本語，App 内切换。</li>
+  </ul>
+
+  <h2><span lang="en">Private by design</span><span lang="zh-Hans">隐私</span></h2>
+  <p lang="en">No account, no ads, no analytics, no tracking, and no network connection. Videos and results stay on your device. Read the <a href="privacy.html">privacy policy</a>.</p>
+  <p lang="zh-Hans">无需账号，没有广告，没有数据分析，不追踪，不联网。视频和结果只保存在你的设备上。详见<a href="privacy.html">隐私政策</a>。</p>
+
+  <h2><span lang="en">Free and open source</span><span lang="zh-Hans">免费、开源</span></h2>
+  <p lang="en">Loïe is completely free, with no in-app purchases. Its source code is published under the <a href="https://www.gnu.org/licenses/agpl-3.0.html">GNU AGPL-3.0</a> at <a href="https://github.com/seesaw-earth/Loie">github.com/seesaw-earth/Loie</a>. Each App Store build has a matching tag in the repository.</p>
+  <p lang="zh-Hans">Loïe 完全免费，没有内购。源码按 <a href="https://www.gnu.org/licenses/agpl-3.0.html">GNU AGPL-3.0</a> 公开在 <a href="https://github.com/seesaw-earth/Loie">github.com/seesaw-earth/Loie</a>，每个 App Store 版本在仓库里都有对应的标签。</p>
+  <p class="small muted" lang="en">The model weights and the parameters derived from research datasets are not covered by the AGPL. Each keeps its own licence, and several allow non-commercial use only. See <a href="https://github.com/seesaw-earth/Loie/blob/main/THIRD_PARTY_NOTICES.md">THIRD_PARTY_NOTICES.md</a>.</p>
+  <p class="small muted" lang="zh-Hans">模型权重和由研究数据集得到的参数不在 AGPL 之内，各按自己的许可，其中几项只允许非商业使用。详见 <a href="https://github.com/seesaw-earth/Loie/blob/main/THIRD_PARTY_NOTICES.md">THIRD_PARTY_NOTICES.md</a>。</p>
+
+  <h2><span lang="en">Acknowledgements</span><span lang="zh-Hans">致谢</span></h2>
+  <div class="tablewrap">
+  <table>
+    <thead><tr><th><span lang="en">Component</span><span lang="zh-Hans">组件</span></th><th><span lang="en">Used for</span><span lang="zh-Hans">用途</span></th><th><span lang="en">Licence</span><span lang="zh-Hans">许可</span></th></tr></thead>
+    <tbody>
+      <tr><td><a href="https://github.com/mohamdev/InstantHMR">InstantHMR</a> <code>medium</code></td><td><span lang="en">3D body pose</span><span lang="zh-Hans">3D 人体姿态</span></td><td>SAM License (<span lang="en">non-commercial</span><span lang="zh-Hans">非商业</span>); <span lang="en">code</span><span lang="zh-Hans">代码</span> Apache-2.0</td></tr>
+      <tr><td><a href="https://github.com/facebookresearch/MHR">MHR</a></td><td><span lang="en">Body model, 70 keypoints</span><span lang="zh-Hans">人体模型，70 个关键点</span></td><td>Apache-2.0, © Meta Platforms, Inc. and affiliates</td></tr>
+      <tr><td><a href="https://github.com/ultralytics/ultralytics">Ultralytics YOLO26l-pose</a></td><td><span lang="en">Person boxes and 2D keypoints</span><span lang="zh-Hans">人框和 2D 关键点</span></td><td>AGPL-3.0</td></tr>
+      <tr><td><a href="https://github.com/ryota-skating/FS-Jump3D">FS-Jump3D</a> (Tanaka, Suzuki &amp; Fujii, 2024)</td><td><span lang="en">Take-off / landing classifier</span><span lang="zh-Hans">起跳 / 落冰分类器</span></td><td>CC BY-NC-SA 4.0</td></tr>
+      <tr><td><a href="https://github.com/calvinyeungck/AthletePose3D">AthletePose3D</a> (Yeung et al., 2025)</td><td><span lang="en">Throw and running calibration constants</span><span lang="zh-Hans">投掷、跑步的校正常数</span></td><td><span lang="en">Non-commercial research</span><span lang="zh-Hans">非商业科研</span></td></tr>
+      <tr><td><a href="https://doi.org/10.15125/BATH-01341">Bath treadmill dataset</a> (Carter et al., 2024)</td><td><span lang="en">Ground-contact rule</span><span lang="zh-Hans">触地判定规则</span></td><td>CC BY 4.0</td></tr>
+      <tr><td><a href="https://doi.org/10.1016/j.dib.2024.110312">Maastricht running dataset</a> (Van Hooren &amp; Meijer, 2024)</td><td><span lang="en">Ground-contact rule</span><span lang="zh-Hans">触地判定规则</span></td><td><span lang="en">Open access</span><span lang="zh-Hans">公开数据</span></td></tr>
+      <tr><td><a href="https://skatingverse.github.io/dataset">SkatingVerse</a></td><td><span lang="en">Long-video jump screening</span><span lang="zh-Hans">长视频跳跃粗筛</span></td><td><span lang="en">Non-commercial use</span><span lang="zh-Hans">非商业使用</span></td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="small muted" lang="en">No dataset video, image or motion-capture file is included in the app.</p>
+  <p class="small muted" lang="zh-Hans">App 里不包含任何数据集的视频、图像或动作捕捉文件。</p>
+
+  <h2><span lang="en">Please note</span><span lang="zh-Hans">说明</span></h2>
+  <p class="note" lang="en">Loïe's measurements are estimated from single-camera video and are meant as a training reference. They do not replace the judgment of a coach or a judge, and they are not medical advice. Keep the whole body in frame for best results, and only import videos you have the right to use.</p>
+  <p class="note" lang="zh-Hans">Loïe 的参数是用单个摄像头的视频估计出来的，供训练参考，不能代替教练或裁判的判断，也不是医疗建议。拍摄时让整个人都在画面里效果更好；请只导入你有权使用的视频。</p>
+</main>
+
+<footer><div class="in">
+  <span>© 2026 Ziqing Shi</span>
+  <a href="support.html"><span lang="en">Support</span><span lang="zh-Hans">技术支持</span></a>
+  <a href="privacy.html"><span lang="en">Privacy Policy</span><span lang="zh-Hans">隐私政策</span></a>
+  <a href="https://github.com/seesaw-earth/Loie"><span lang="en">Source code</span><span lang="zh-Hans">源码</span></a>
+  <a href="../"><span lang="en">More apps</span><span lang="zh-Hans">更多 App</span></a>
+</div></footer>
+</body>
+</html>

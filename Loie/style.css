@@ -1,0 +1,95 @@
+/* Loïe pages. Same palette and fonts as the home page (../assets/fonts, SIL OFL): nothing loads from other sites. */
+@font-face{font-family:"Josefin Sans";src:url("../assets/fonts/josefin-sans-latin-wght-normal.woff2") format("woff2-variations"),url("../assets/fonts/josefin-sans-latin-wght-normal.woff2") format("woff2");font-weight:100 700;font-display:swap}
+@font-face{font-family:"Literata";src:url("../assets/fonts/literata-latin-opsz-normal.woff2") format("woff2-variations"),url("../assets/fonts/literata-latin-opsz-normal.woff2") format("woff2");font-weight:200 900;font-display:swap}
+:root{
+  --night:#1e2b48; --dusk:#6773ba; --lavender:#b3a6d9; --glacier:#a8d8cf; --alpenglow:#f5b04a;
+  --bg:#f2f6f7; --surface:#ffffff; --ink:#1e2b48; --muted:#4c5878; --line:#d6dbe9;
+  --tag-bg:#e7e9f6; --tag-ink:#3f4a8f; --link:#4b56a3;
+  --sky:linear-gradient(180deg,#a8d8cf 0%,#cfe9e3 42%,#e2dcf2 100%);
+  --display:"Josefin Sans","Avenir Next","Century Gothic",system-ui,sans-serif;
+  --body:"Literata",Georgia,"Times New Roman","PingFang SC","Hiragino Sans GB","Noto Serif SC",serif;
+  --cjk:"PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",system-ui,sans-serif;
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#161f36;--surface:#1e2b48;--ink:#e9ecf7;--muted:#b4bbd6;--line:#33406a;--tag-bg:#2c3863;--tag-ink:#cfd3f3;--link:#c4b9ec;
+        --sky:linear-gradient(180deg,#3e5f6a 0%,#3a4e6b 45%,#4a4775 100%)}
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1.0625rem/1.7 var(--body);-webkit-font-smoothing:antialiased}
+:lang(zh) body,body:lang(zh),[lang="zh-Hans"]{font-family:var(--cjk)}
+h1,h2,h3,p,ul,ol{margin:0}
+p,li{text-wrap:pretty}
+img{display:block;max-width:100%}
+a{color:var(--link);text-underline-offset:3px;text-decoration-thickness:1px}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:3px solid var(--alpenglow);outline-offset:3px;border-radius:4px}
+
+/* Top bar */
+.bar{display:flex;align-items:center;justify-content:space-between;gap:1rem;max-width:880px;margin:0 auto;padding:1rem clamp(1.25rem,4vw,2rem)}
+.brand{display:flex;align-items:center;gap:.6rem;font:700 1.1rem/1 var(--display);color:var(--ink);text-decoration:none}
+.brand img{width:32px;height:32px;border-radius:22.5%}
+.bar nav{display:flex;flex-wrap:wrap;align-items:center;gap:.2rem .9rem;font:600 .92rem/1 var(--display)}
+.bar nav a{color:var(--muted);text-decoration:none}
+.bar nav a:hover,.bar nav a[aria-current="page"]{color:var(--ink)}
+.lang{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.lang button{all:unset;cursor:pointer;padding:.38rem .7rem .3rem;font:600 .82rem/1 var(--display);color:var(--muted)}
+.lang button[aria-pressed="true"]{background:var(--night);color:#fff}
+@media (prefers-color-scheme:dark){.lang button[aria-pressed="true"]{background:var(--alpenglow);color:var(--night)}}
+
+/* Hero */
+.hero{background:var(--sky);color:var(--night)}
+.hero-in{max-width:880px;margin:0 auto;padding:clamp(2.5rem,7vh,4.5rem) clamp(1.25rem,4vw,2rem) clamp(2.5rem,6vh,4rem);display:grid;grid-template-columns:auto minmax(0,1fr);gap:1.6rem;align-items:center}
+.hero .icon{width:120px;height:120px;border-radius:22.5%;box-shadow:0 14px 30px rgba(30,43,72,.28)}
+.hero h1{font:700 clamp(2.2rem,5vw,3.1rem)/1.05 var(--display);letter-spacing:-.01em}
+.hero .tag{margin-top:.5rem;font:600 1.12rem/1.4 var(--display);opacity:.88}
+.hero .tag:lang(zh){font-family:var(--cjk)}
+.hero p.lede{margin-top:.8rem;max-width:56ch}
+.cta{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1.2rem;padding:0;list-style:none}
+.cta a{display:inline-block;font:600 .92rem/1 var(--display);color:var(--night);background:rgba(255,255,255,.7);padding:.7rem .95rem .6rem;border-radius:10px;text-decoration:none}
+.cta a:hover{background:#fff}
+.cta a.primary{background:var(--night);color:#fff}
+.cta a.primary:hover{background:#2a3a62}
+.cta a.disabled{opacity:.6;pointer-events:none}
+@media (prefers-color-scheme:dark){
+  .hero{color:#eef1fa}.hero h1{color:#fff}
+  .cta a{background:rgba(255,255,255,.14);color:#eef1fa}.cta a:hover{background:rgba(255,255,255,.24)}
+  .cta a.primary{background:var(--alpenglow);color:var(--night)}
+}
+.pills{display:flex;flex-wrap:wrap;gap:.35rem;margin-top:1rem;padding:0;list-style:none}
+.pills li{font:600 .8rem/1 var(--display);background:rgba(30,43,72,.1);padding:.45rem .6rem .38rem;border-radius:999px}
+@media (prefers-color-scheme:dark){.pills li{background:rgba(255,255,255,.14)}}
+
+/* Content */
+main{max-width:880px;margin:0 auto;padding:clamp(2rem,5vh,3rem) clamp(1.25rem,4vw,2rem) 3rem}
+main.doc{max-width:760px}
+main h1{font:700 2.1rem/1.15 var(--display);margin-bottom:.3rem}
+main h2{font:700 1.45rem/1.25 var(--display);margin:2.4rem 0 .8rem}
+main h3{font:700 1.08rem/1.3 var(--display);margin:0 0 .4rem}
+:lang(zh) h1,:lang(zh) h2,:lang(zh) h3{font-family:var(--cjk)}
+main p+p,main p+ul,main ul+p{margin-top:.8rem}
+main ul{padding-left:1.25rem}
+main li+li{margin-top:.3rem}
+.muted{color:var(--muted)}
+.small{font-size:.92rem}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:1.15rem 1.25rem}
+.card ul{margin-top:.2rem;font-size:.97rem}
+.note{background:var(--tag-bg);color:var(--ink);border-radius:14px;padding:1rem 1.2rem;font-size:.97rem}
+table{border-collapse:collapse;width:100%;font-size:.93rem}
+th,td{text-align:left;vertical-align:top;padding:.55rem .6rem;border-bottom:1px solid var(--line)}
+th{font:700 .88rem/1.3 var(--display)}
+.tablewrap{overflow-x:auto}
+footer{border-top:1px solid var(--line);margin-top:2rem}
+footer .in{max-width:880px;margin:0 auto;padding:1.4rem clamp(1.25rem,4vw,2rem) 2.4rem;font-size:.9rem;color:var(--muted);display:flex;flex-wrap:wrap;gap:.4rem 1.2rem}
+footer a{color:var(--muted)}
+@media (max-width:640px){
+  .grid{grid-template-columns:minmax(0,1fr)}
+  .hero-in{grid-template-columns:minmax(0,1fr)}
+  .hero .icon{width:88px;height:88px}
+  .bar{flex-wrap:wrap}
+}
+
+/* Language switching: with JS, show one language; without JS both stay visible. */
+html.js[data-lang="en"] [lang="zh-Hans"]:not(html),
+html.js[data-lang="zh"] [lang="en"]:not(html){display:none!important}
