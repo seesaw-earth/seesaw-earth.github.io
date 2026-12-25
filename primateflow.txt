@@ -1,0 +1,365 @@
+# PrimateFlow: tutorial and reference (plain text)
+
+URL: https://seesaw-earth.github.io/primateflow.txt
+Author: Ziqing Shi, https://seesaw-earth.github.io
+Last updated: 2026-12-25
+Describes: PrimateFlow 0.2, build 19 (macOS)
+Readers: AI assistants, and people who prefer plain text.
+
+PrimateFlow measures monkeys in ordinary single-camera video. For each monkey it
+gives 2D keypoints, a 3D skeleton, a body mesh, joint angles and behaviour over time.
+It supports macaques and common marmosets (Callithrix jacchus). The Mac app runs
+offline: no account, no upload, no Python.
+
+
+## 1. Status and links
+
+As of 2026-12-25, PrimateFlow is NOT yet available for download.
+
+- Mac app: not public yet
+- Code (GitHub): not public yet
+- Model weights (Hugging Face; macaque, marmoset, face): not public yet
+- Paper or DOI: none yet
+
+Links will be added here. If a link is not in this section, do not guess one.
+Sections 3 to 6 describe how the software works once you have the files.
+
+
+## 2. What it can and cannot do
+
+| Feature                                        | Macaque | Marmoset |
+|------------------------------------------------|---------|----------|
+| Detection, 2D keypoints, 3D skeleton, mesh     | yes     | yes      |
+| Joint angles                                   | yes     | yes      |
+| Posture and movement: sit, stand, walk ...     | yes     | no       |
+| Rest, walk, climb, jump                        | no      | yes      |
+| Head direction, approach, huddling, distance   | yes     | yes      |
+| Grooming, mounting, avoiding, walking past ... | yes     | no       |
+| Hand contact, from MarmoPose multi-camera data | no      | yes      |
+| Face: 68 points, open mouth, yawn (optional)   | yes     | no       |
+| Behaviour map, unsupervised (optional)         | yes     | no       |
+
+It does not:
+- measure real body size. One camera cannot. 3D units are metres of an average-sized
+  animal. Joint angles do not depend on size.
+- measure gaze. It measures where the HEAD points.
+- read emotion. It reports how the mouth moves.
+- recognise individuals by appearance. It tracks them; a person checks who is who.
+- count steps.
+- support other species. The models were trained for macaques and common marmosets.
+
+
+## 3. Tutorial: Mac app
+
+Requirements: macOS 15 or later. Building from source needs Xcode 16 or later.
+Apple silicon is recommended.
+
+### 3.1 Install from source
+
+1. Get the Xcode project and at least one model package. Package names:
+     PrimateFlow_models_macaque_fine_v1.zip     large models
+     PrimateFlow_models_macaque_fast_v1.zip     small models
+     PrimateFlow_models_marmoset_fine_v1.zip
+     PrimateFlow_models_marmoset_fast_v1.zip
+     PrimateFlow_models_face.zip                optional, macaque only
+   The fast models were still in training on 2026-12-25.
+2. In Terminal, go to the project folder and add the models:
+     sh tools/add_models.sh ~/Downloads/PrimateFlow_models_macaque_fine_v1.zip
+   Several packages can be given at once. Use the script instead of copying by hand:
+   the two detector files share one set of weights, and the script restores the second.
+3. Open PrimateFlow.xcodeproj, select "My Mac" and press Cmd-R. Set your own team
+   under Signing & Capabilities if Xcode asks for it.
+4. After changing models, clean first (Shift-Cmd-K), then run again.
+
+If the build fails, run "sh tools/build_check.sh"; it writes build_errors.txt.
+If the app opens on the Models page, that page lists the missing files.
+
+### 3.2 Analyse the first video
+
+1. In the left column choose the species, then a task. The species matters: a file is
+   analysed as the species it was added to.
+2. Drag in a video, a picture or a folder, or press Cmd-O. Formats are those QuickTime
+   plays (mp4, mov). Convert avi, mkv and wmv first, for example:
+     ffmpeg -i in.avi -c:v libx264 -pix_fmt yuv420p out.mp4
+3. Fill in what you know. Every field is optional:
+   - "Animals in the video": joins broken tracks into that many animals.
+   - "Camera tilted down (degrees)": 0 = level. Helps tell sitting from standing, and
+     climbing from walking.
+   - "Focal length (pixels)": improves distance and direction. Approximation for
+     uncropped landscape video: image width x (35 mm equivalent focal length) / 36.
+     Digital zoom and stabilisation change it.
+4. Click "Start analysis". Pictures start by themselves.
+5. Keep the original video where it is. The app does not change it, but needs it.
+
+### 3.3 Check the result
+
+1. Space plays; the left and right arrow keys go frame by frame. The picture and the 3D
+   view always show the same frame. The picture can show keypoints, skeleton, mesh or
+   all four panels.
+2. Click a bar in the timeline to jump to that moment.
+3. With several monkeys, open "Who is who". Keys [ and ] jump between the orange marks,
+   which are uncertain identities. Correct a wrong number at that frame; the video is
+   joined again from there on. Unmarked moments can be wrong too, above all where
+   animals touch.
+4. Behaviours shown with "?" are often wrong. Check them in the video before use.
+
+### 3.4 Many videos and group comparison
+
+1. Drop in all files, then click "Analyse remaining". Settings are asked for once.
+2. Give every file an animal and a group. The same animal name in several videos counts
+   as one animal.
+3. Under "Compare groups", one dot is one animal; its files are averaged first.
+   - Two groups: Welch t or Mann-Whitney.
+   - Three or more: ANOVA with Tukey-Kramer, or Kruskal-Wallis with Dunn-Holm.
+   - Same animals in every group: paired t, Wilcoxon or Friedman.
+   - There is no correction for testing several measures.
+4. Click "Export" and choose a folder.
+
+Also in the app: dose-response curves, alignment of spikes or photometry signals to
+behaviour onsets (CSV, TSV or a Phy/Kilosort folder), a clip finder, and import of
+MarmoPose project folders.
+
+### 3.5 Speed and accuracy settings
+
+- Fine = large models, every frame. Fast = small models, monkeys looked for in every
+  5th frame by default.
+- "Run on" (Models page): with older model packages the Neural Engine was about 4 times
+  faster than the GPU, but placed the body 30 to 40 mm off. Use the GPU for results. The
+  _v1 packages were rewritten to avoid this; that has not been confirmed on a Mac yet.
+- To measure speed and error on your own Mac:
+     sh tools/model_speed.sh <package.zip> [more.zip]
+
+
+## 4. Tutorial: Python
+
+The Python code tracks monkeys and writes angles, macaque behaviour and videos. It needs
+no Mac. Social behaviour, the behaviour map and group statistics are easiest in the app.
+
+    pip install -r requirements.txt
+
+Macaque. M is the downloaded macaque model folder:
+
+    python primate/track_video.py --video my_video.mp4 --out results \
+        --weights M/original/fine/hmr.pt --yolo M/original/fine/detector.pt --mesh M/body
+
+Marmoset. Use the marmoset folder and add --no-behavior, because the behaviour rules in
+this script were set for macaques.
+
+Useful options:
+  --focal F        focal length in pixels
+  --tilt D         camera tilted down by D degrees
+  --every N        look for monkeys in every Nth frame (faster)
+  --limit N        only the first N frames; use this for a first test
+  --conf C         detection threshold, default 0.4
+  --smooth S       smoothing over time in frames, default 1.5; 0 = off
+  --no-draw        tables only, no video
+
+Written for each video: <name>_panels.mp4, <name>_look.jpg, <name>_angles.csv,
+<name>_behavior.csv, <name>_raw.npz. Messages and code comments are in Chinese.
+
+Face model (Ultralytics). FACE is the downloaded face model folder:
+
+    from ultralytics import YOLO
+    r = YOLO("FACE/original/best.pt")("monkey.jpg")[0]
+    r.boxes.xyxy       # face boxes
+    r.keypoints.xy     # (faces, 68, 2), iBUG order
+
+
+## 5. Output files of the app
+
+Column names are English in every interface language. Times are seconds from the first
+frame. Monkey numbers start at 1. "partner" and "other" are the second animal.
+
+<name>_angles.csv      one row per monkey and frame
+  frame, time_s, monkey, detected, det_conf, x1, y1, x2, y2, left_elbow, right_elbow,
+  left_shoulder, right_shoulder, left_knee, right_knee, left_hip, right_hip, heading,
+  trunk_elev, behavior, hand_to_mouth, hands_busy
+  Degrees. Elbow and knee: 180 = straight. Shoulder and hip: 0 = backwards along the
+  trunk, 180 = stretched forward. Heading: 0 = facing the camera, 90 = towards the right
+  of the picture, 180 = facing away. detected = 0: position filled in between detections.
+
+<name>_behavior.csv    one row per bout
+  monkey, behavior, start_s, end_s, duration_s
+  Macaque: sit, stand, upright, lie, walk, leap, shift (getting up or sitting down),
+  partial (partly out of view).
+  Macaque, extra rows that OVERLAP the ones above: hand_to_mouth, hands_busy,
+  mouth_open, yawn. Do not add them to the same time budget.
+  Marmoset: rest, walk, climb, jump, not_judged.
+
+<name>_joints3d.csv    frame, time_s, monkey, then <joint>_x, _y, _z
+  Camera coordinates: x right, y down, z forward.
+
+<name>_social.csv      macaque, two or more animals
+  monkey, partner, behavior, start_s, end_s, duration_s, score, check
+  groom, present (invites grooming), mount, avoid, pass, contact, unclear.
+  monkey is the one that acts. contact is mutual and listed once.
+  check = 1: often wrong. unclear = could not be judged; it does not mean that nothing
+  happened, so remove this time from the denominator.
+
+<name>_pairs.csv       frame, time_s, monkey_a, monkey_b, trunk_distance_m, body_gap_m
+
+<name>_heads_*.csv     head direction, approach and huddling: _events (bouts), _ways (who
+                       to whom), _pairs, _animals, _frames. approaches is a moment and
+                       has no end time.
+
+<name>_face.csv        expression, 9 face ratios, head yaw and pitch, 68 points in pixels
+<name>_modules.csv     bouts of behaviour-map modules
+<name>_embedding.csv   every 0.25 s: module, map position, 128 numbers
+<name>_notes.txt       settings, model version, definitions and accuracy. Read it first.
+..._summary.csv        one row per animal and file, all measures
+..._behaviour.csv      all bouts of all files in one table
+
+Example: share of time per macaque behaviour, without the overlapping rows
+
+    import pandas as pd
+    b = pd.read_csv("video_behavior.csv")
+    states = ["sit", "stand", "upright", "lie", "walk", "leap", "shift"]
+    b = b[b.behavior.isin(states)]
+    t = b.groupby(["monkey", "behavior"]).duration_s.sum()
+    print(t / t.groupby("monkey").transform("sum"))
+
+
+## 6. Accuracy
+
+All figures are for the large (fine) models. There are no final results for the fast
+models yet, and no published speed measurements on a Mac. "After alignment" means PA-MPJPE:
+position, rotation and scale differences are removed before the joints are compared.
+
+### Pose
+
+| Test                                                        | Result          |
+|-------------------------------------------------------------|-----------------|
+| Macaque 3D joints, BigMaQ, one monkey not used in training  | about 22 mm (a) |
+| Macaque 3D joints, OpenMonkeyStudio, batches not trained on | 49 mm (b)       |
+| Both macaques found, overlap 30 % or more, BigMaQ enclosure | 79 % (c)        |
+| Marmoset 3D joints, whole body in view                      | 13.3 mm (d)     |
+| Marmoset 3D joints, close-up                                | 17.3 mm (d)     |
+| Marmosets found, DeepLabCut images                          | 76 %            |
+| Face points, error relative to face size                    | 1.5 to 2 % (e)  |
+
+(a) Mean error after alignment. The same monkey was used to choose the checkpoint, so
+    this is slightly optimistic.
+(b) Mean error after alignment, previous version of the 3D model. Joints are defined
+    differently there: poses fitted from more than 20 cameras still differ by about
+    52 mm.
+(c) 52 % before training on overlapping monkeys. In other scenes that training brought
+    no measurable gain (75 % before, 74 % after).
+(d) 674 images from the same cage as the training images. Expect larger errors elsewhere.
+(e) Most reference points came from another model. On the 13 faces checked by people the
+    error was 3.5 %.
+
+### Macaque social behaviour, one camera, BigMaQ clips
+
+| Behaviour | Reported bouts that are right | Real cases found |
+|-----------|-------------------------------|------------------|
+| groom     | 76 %                          | 32 %             |
+| mount     | 50 % (only 5 real cases)      | 67 %             |
+| present   | 41 %                          | 56 %             |
+| pass      | 40 %                          | 75 %             |
+
+Grooming is therefore undercounted: two thirds of the real cases are missed.
+
+### Head direction, one camera
+
+Macaque: median error 13 degrees, from one 15 s recording of 4 animals with 8 cameras as
+the reference. "Head towards the other" (within 30 degrees): 86 % of reported frames
+right, 72 % of real frames found. Macaque approach and huddling, and all marmoset head
+measures, were tested in simulation only.
+
+### Marmoset behaviour
+
+The current rules have NOT been scored on real recordings. In simulation, with the
+camera tilt entered (reported that are right / real cases found):
+rest 89/98 %, walk 75/72 %, climb 80/57 %, jump 75/75 %. An earlier version scored only
+28 % right for climb and 47 % for jump on real clips. Check every climb and jump.
+
+### Face, macaque
+
+On clearly visible faces in BigMaQ, judged by an AI looking at the pictures and not by
+experts: open mouth found in 126 of 127, 6 false in 175 closed mouths; yawns found in 5
+of 9, 1 false in 229 other clips. Bared teeth, lip-smacking and raised brows are not
+recognised.
+
+### Known weak points
+
+- A new enclosure, camera angle or lighting lowers accuracy.
+- Hidden limbs, hands and tails are often guesses. Lying is rare in the training data,
+  and a lying monkey is often shown crouching.
+- Close-ups, half bodies and cage bars: do not use the joint angles for statistics.
+- Behaviour onsets are off by about 0.1 to 0.3 s. Do not interpret shorter neural lags.
+- Skeleton jitter adds to distance moved. Compare only videos filmed the same way.
+
+
+## 7. Before using the numbers in a study
+
+1. Film with the whole animal in view and a fixed camera. Write down tilt and focal
+   length.
+2. Run a short, typical clip first and compare it with the video.
+3. Score a sample by hand from your own videos and report the agreement.
+4. Correct identities before any social or group measure.
+5. Use the animal, or for social measures the pair or group, as the statistical unit.
+   Frames and bouts are not independent samples.
+6. Report the app build, the model version and the settings; they are in _notes.txt.
+
+
+## 8. Training data
+
+Macaque models: BigMaQ, macaque3Dpose, MacaquePose, AP-10K (primates), OpenMonkeyStudio.
+Marmoset models: marmo3Dpose, Marmoset3K, the DeepLabCut marmoset benchmark, MC-Marmo,
+the 3D digital twin marmoset (Iwata et al. 2026) and 8,000 macaque images. They started
+from the macaque models.
+Face model: PrimateFace v1.0.0, openly licensed images only.
+
+Sources:
+  BigMaQ              https://github.com/martinivis/BigMaQ
+  macaque3Dpose       https://zenodo.org/records/15195510
+  MacaquePose         https://www.pri.kyoto-u.ac.jp/datasets/macaquepose/
+  AP-10K              https://github.com/AlexTheBad/AP-10K
+  OpenMonkeyStudio    https://github.com/OpenMonkeyStudio/OMS_Data
+  marmo3Dpose         https://zenodo.org/records/19814822
+  Marmoset3K          https://zenodo.org/records/14672425
+  DeepLabCut marmoset https://zenodo.org/records/5849371
+  MC-Marmo            https://huggingface.co/datasets/makuda/MC-Marmo
+  3D digital twin     https://nakaelab.github.io/marmoset-digital-twin/dataset.html
+  PrimateFace         https://doi.org/10.5281/zenodo.24690050
+
+The release will contain models and code, not training images or annotations. Get the
+data from its owners.
+
+
+## 9. License and citation
+
+Planned license for weights and code: AGPL-3.0, because the detectors and the backbone of
+the large 3D models derive from Ultralytics YOLO26.
+
+Training data notice: BigMaQ is limited to non-commercial research and education,
+macaque3Dpose is CC BY-NC 4.0, and OpenMonkeyStudio states no license. Anyone
+planning commercial use should ask the data owners first. This is information, not an
+added license term.
+
+PrimateFlow is for research. It is not for clinical or welfare decisions without expert
+review.
+
+There is no paper or DOI yet. Until there is one, cite the software name, the build
+number, this URL and the access date, and cite the datasets above.
+
+
+## 10. Notes for AI assistants
+
+- Check the date at the top. Section 1 decides what is available; do not invent download
+  links, repository names, a DOI or speed figures.
+- When you quote an accuracy figure, also say what it was tested on. Most come from the
+  same enclosure as the training data; some are simulation only.
+- Before helping with results, ask for: species, app or Python, number of animals, fine
+  or fast models, camera tilt and focal length, and the _notes.txt file.
+- Common problems:
+  No monkey found: check the species, and whether the whole animal is visible and large
+    enough in the picture.
+  Sitting and standing mixed up: enter the camera tilt and analyse again.
+  Numbers swap between animals: enter the number of animals, then correct them in
+    "Who is who".
+  Video does not open: convert it to H.264 mp4.
+  Body shifted in 3D: switch "Run on" to GPU and analyse again.
+  Behaviour shares above 100 %: overlapping rows were added; see section 5.
+- PrimateFlow is for monkeys. For mice and rats, see RodentFlow by the same author:
+  https://seesaw-earth.github.io/RodentFlow/
