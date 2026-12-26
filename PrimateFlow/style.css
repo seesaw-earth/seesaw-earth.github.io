@@ -112,6 +112,120 @@ footer a{color:inherit;padding:.4rem 0}
   .wide-only{overflow-x:auto}
   .wide-only img{max-width:none;width:860px}
 }
+/* Guide page, steps, rules and diagrams. */
+.pagehead{background:linear-gradient(180deg,var(--forest),var(--deep));color:var(--bone)}
+.pagehead .wrap{padding-block:clamp(1.8rem,4vw,3rem)}
+.pagehead h1{font-size:clamp(1.9rem,4vw,2.7rem);line-height:1.1}
+.pagehead .lede{margin-top:.9rem;font-size:1.1rem;color:#dfe5d9;max-width:40em}
+.pagehead .small{color:#c3cdbb;margin-top:.8rem}
+.toc{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1.3rem;padding:0;list-style:none}
+.toc a{display:inline-block;font:600 .93rem/1.2 var(--display);padding:.62rem .9rem .5rem;border:1px solid var(--moss);border-radius:999px;color:var(--bone);text-decoration:none}
+.toc a:hover{border-color:var(--bone)}
+section[id],div[id]{scroll-margin-top:1rem}
+section h3.sub{font-size:1.3rem;margin:2.2rem 0 .2rem}
+.more{margin-top:1.4rem}
+.more a{font:600 1rem/1.3 var(--display)}
+kbd{font:600 .84em/1 system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;border:1px solid var(--line);border-bottom-width:2px;border-radius:5px;padding:.18em .42em;background:var(--surface);color:var(--ink);white-space:nowrap}
+code{font:.9em/1.4 ui-monospace,SFMono-Regular,Menlo,monospace;background:rgba(102,122,99,.17);border-radius:4px;padding:.08em .34em;overflow-wrap:anywhere}
+pre{margin:.6rem 0 0;padding:.7rem .85rem;background:rgba(102,122,99,.17);border-radius:8px;overflow-x:auto;font:.86rem/1.5 ui-monospace,SFMono-Regular,Menlo,monospace}
+pre code{background:none;padding:0}
+
+/* Mac / iPhone and iPad switch. Without JavaScript both sets of steps stay visible. */
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--surface);margin-top:1.2rem}
+.seg button{all:unset;cursor:pointer;padding:.78rem 1.1rem .64rem;font:600 .98rem/1.2 var(--display);color:var(--muted)}
+.seg button[aria-pressed="true"]{background:var(--forest);color:var(--bone)}
+.seg button:focus-visible{outline:3px solid var(--left);outline-offset:-3px}
+html:not(.js) .seg{display:none}
+html.js[data-dev="mac"] [data-for="ios"],html.js[data-dev="ios"] [data-for="mac"]{display:none!important}
+html.js .devname{display:none}
+
+/* Numbered steps with a small drawing each */
+.how{list-style:none;padding:0;margin-top:1.3rem;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.1rem;counter-reset:how}
+.how>li{counter-increment:how;position:relative;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:1.1rem 1.15rem 1.2rem}
+.how>li::before{content:counter(how);position:absolute;top:.95rem;right:1.05rem;font:700 1.7rem/1 var(--display);color:var(--moss);opacity:.55}
+.how .ic{display:block;width:46px;height:46px;margin-bottom:.65rem;color:var(--moss)}
+.how h3{font-size:1.12rem;margin-bottom:.3rem;padding-right:1.6rem}
+.how p,.how li li{font-size:.97rem;line-height:1.55}
+.how ul{padding-left:1.1rem;margin-top:.45rem}
+.how li li+li{margin-top:.25rem}
+.ic *{fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.ic .f{fill:currentColor;stroke:none}
+.flow{display:flex;flex-wrap:wrap;align-items:center;gap:.35rem .5rem;margin-top:.6rem;padding:0;list-style:none;font:600 .92rem/1.2 var(--display)}
+.flow li{display:flex;align-items:center;gap:.45rem}
+.flow li>span{background:var(--soft);border-radius:999px;padding:.45rem .7rem .36rem}
+.how .flow li+li{margin-top:0}
+.flow li:not(:last-child)::after{content:"→";color:var(--muted)}
+
+/* Cards with a drawing: filming tips and rules */
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.1rem;margin-top:1.3rem}
+.cards.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:1.15rem 1.2rem 1.25rem;display:flex;flex-direction:column;gap:.7rem}
+.card h3{font-size:1.14rem;margin:0}
+.card h3 .no{display:inline-block;min-width:1.55em;margin-right:.45rem;padding:.2em .3em .08em;border-radius:6px;background:var(--moss);color:#fff;font-size:.8em;text-align:center;vertical-align:.08em}
+.card p,.card li{font-size:.97rem;line-height:1.55}
+.card ul{padding-left:1.1rem}
+.card li+li{margin-top:.3rem}
+.card .dg{margin-top:auto}
+.dg{display:block;width:100%;max-width:340px;height:auto;max-height:190px}
+.dg text{fill:var(--ink);font:600 12.5px/1 var(--display)}
+.dg .t2{fill:var(--muted);font-weight:400}
+.dg .s{fill:none;stroke:var(--ink);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.dg .m{fill:none;stroke:var(--muted);stroke-width:1.6;stroke-linecap:round}
+.dg .dash{stroke-dasharray:4 5}
+.dg .L{stroke:var(--left)}.dg .R{stroke:var(--right)}
+.dg .fl{fill:var(--left);stroke:none}.dg .fr{fill:var(--right);stroke:none}.dg .fi{fill:var(--ink);stroke:none}.dg .fm{fill:var(--muted);stroke:none}.dg .fs{fill:var(--soft);stroke:var(--line);stroke-width:1.2}
+
+/* Labels as they are coloured in the app's time line */
+.labels{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.1rem;margin-top:1.3rem}
+.labels .card{gap:.5rem}
+.labels table{font-size:.95rem}
+.labels th,.labels td{padding:.48rem .8rem .48rem 0}
+.labels tr:last-child :is(th,td){border-bottom:0}
+.labels code{white-space:nowrap}
+.labels td:nth-child(2){width:1%;white-space:nowrap}
+.labels .wide td:nth-child(2){width:auto;white-space:normal}
+.chip{display:inline-flex;align-items:center;gap:.45rem;font-weight:600;white-space:nowrap}
+.chip::before{content:"";width:1.5rem;height:.72rem;border-radius:4px;background:var(--c,transparent);box-shadow:inset 0 0 0 1.5px var(--b,transparent)}
+.chip.none{--b:var(--muted)}
+
+/* The result screen with numbered marks */
+.shotmap{position:relative}
+.pin,.pins li::before{display:inline-block;width:1.75rem;height:1.75rem;border-radius:50%;background:var(--left);color:#1d261d;font:700 .98rem/1.9rem var(--display);text-align:center}
+.pin{position:absolute;transform:translate(-50%,-50%);box-shadow:0 0 0 3px rgba(255,255,255,.9),0 2px 9px rgba(0,0,0,.4)}
+.pins{list-style:none;padding:0;margin-top:1.3rem;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.7rem 2rem;counter-reset:pin}
+.pins li{counter-increment:pin;position:relative;padding-left:2.5rem;font-size:.98rem;line-height:1.5}
+.pins li::before{content:counter(pin);position:absolute;left:0;top:-.1rem}
+
+/* Reported that are right, and real cases found */
+.rel{margin-top:1rem}
+.rel td.meter{width:26%;min-width:8.5rem}
+.rel tbody th{white-space:nowrap;padding-right:1.4rem;width:11.5rem}
+.rel+p{margin-top:.8rem}
+.rel .b{display:flex;align-items:center;gap:.5rem;font:700 .95rem/1 var(--display);font-variant-numeric:tabular-nums}
+.rel .b::before{content:"";height:.72rem;width:calc(var(--v)*.72%);border-radius:4px;background:var(--moss)}
+.rel .b.found::before{background:var(--right)}
+.rel caption{caption-side:top;text-align:left;font:700 1.08rem/1.3 var(--display);padding-bottom:.3rem}
+.key{display:flex;flex-wrap:wrap;gap:.3rem 1.4rem;margin-top:.9rem;font-size:.92rem;color:var(--muted)}
+.key>span::before{content:"";display:inline-block;width:1.3rem;height:.7rem;border-radius:4px;margin-right:.45rem;background:var(--moss)}
+.key>.found::before{background:var(--right)}
+.check{list-style:none;padding:0;margin-top:1.2rem;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.7rem 2rem}
+.check li{position:relative;padding-left:2rem}
+.check li::before{content:"";position:absolute;left:0;top:.28rem;width:1.15rem;height:1.15rem;border-radius:4px;border:2px solid var(--moss)}
+.check li::after{content:"";position:absolute;left:.36rem;top:.36rem;width:.38rem;height:.66rem;border:solid var(--moss);border-width:0 2.5px 2.5px 0;transform:rotate(42deg)}
+@media (max-width:860px){
+  .how,.cards.three{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:640px){
+  .how,.cards,.cards.three,.labels,.pins,.check{grid-template-columns:minmax(0,1fr)}
+  .wide-only .shotmap{width:860px}
+  .rel table,.rel tbody,.rel caption{display:block}
+  .rel tr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.25rem 1rem;padding:.7rem 0;border-bottom:1px solid var(--line)}
+  .rel tbody th,.rel td{border:0;padding:0;width:auto;font-size:.97rem}
+  .rel tbody th,.rel td:last-child{grid-column:1/-1}
+  .rel td.meter{min-width:0;width:auto}
+  .rel td:empty{display:none}
+  .rel .b::before{width:calc(var(--v)*.6%)}
+}
 /* With JavaScript one language is shown; without it both stay visible. */
 html.js[data-lang="en"] [lang="zh-Hans"]:not(html),
 html.js[data-lang="zh"] [lang="en"]:not(html){display:none!important}

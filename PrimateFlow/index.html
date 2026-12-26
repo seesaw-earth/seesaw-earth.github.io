@@ -6,22 +6,23 @@
 <title>PrimateFlow</title>
 <meta name="title-en" content="PrimateFlow">
 <meta name="title-zh" content="PrimateFlow">
-<meta name="description" content="A Mac app that measures 3D pose, joint angles and behaviour of macaques and marmosets from single-camera video, on your own computer.">
+<meta name="description" content="An app for Mac, iPhone and iPad that measures 3D pose, joint angles and behaviour of macaques and marmosets from single-camera video, on your own device.">
 <link rel="canonical" href="https://seesaw-earth.github.io/PrimateFlow/">
 <meta property="og:title" content="PrimateFlow">
-<meta property="og:description" content="A Mac app that measures 3D pose, joint angles and behaviour of macaques and marmosets from single-camera video, on your own computer.">
+<meta property="og:description" content="An app for Mac, iPhone and iPad that measures 3D pose, joint angles and behaviour of macaques and marmosets from single-camera video, on your own device.">
 <meta property="og:url" content="https://seesaw-earth.github.io/PrimateFlow/">
 <meta property="og:image" content="https://seesaw-earth.github.io/PrimateFlow/icon.png">
 <link rel="icon" href="icon.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="stylesheet" href="style.css">
 <script src="lang.js"></script>
+<script src="guide.js"></script>
 </head>
 <body>
 <header class="top"><div class="wrap bar">
   <a class="brand" href="./"><img src="icon.png" alt="" width="34" height="34">PrimateFlow</a>
   <nav aria-label="PrimateFlow">
-    <a href="../primateflow.txt"><span lang="en">Guide</span><span lang="zh-Hans">使用说明</span></a>
+    <a href="guide.html"><span lang="en">Guide</span><span lang="zh-Hans">使用与规则</span></a>
     <a href="support.html"><span lang="en">Support</span><span lang="zh-Hans">技术支持</span></a>
     <a href="privacy.html"><span lang="en">Privacy</span><span lang="zh-Hans">隐私</span></a>
     <span class="lang" role="group" aria-label="Language"><button type="button" data-l="en">EN</button><button type="button" data-l="zh">中文</button></span>
@@ -31,13 +32,14 @@
 <div class="open"><div class="wrap">
   <div>
     <h1><span lang="en">Monkey behaviour in 3D, from one ordinary camera</span><span lang="zh-Hans">一台普通相机，看清猴子的 3D 行为</span></h1>
-    <p class="lede" lang="en">PrimateFlow is a Mac app for macaques and common marmosets. Give it a video and it returns each animal’s 3D body, joint angles and behaviour over time.</p>
-<p class="lede" lang="zh-Hans">PrimateFlow 是用于猕猴和普通狨猴的 Mac App。放进一段视频，就能得到每只动物的 3D 身体、关节角和随时间变化的行为。</p>
-    <!-- When the app is live, replace this sentence and add: <a class="btn main" href="APP STORE LINK">Mac App Store</a> -->
-    <p class="state" lang="en">In preparation for the Mac App Store. Not available to download yet.</p>
-<p class="state" lang="zh-Hans">正在准备上架 Mac App Store，目前还不能下载。</p>
+    <p class="lede" lang="en">PrimateFlow is an app for Mac, iPhone and iPad, made for macaques and common marmosets. Give it a video and it returns each animal’s 3D body, joint angles and behaviour over time.</p>
+<p class="lede" lang="zh-Hans">PrimateFlow 是用于猕猴和普通狨猴的 App，可以在 Mac、iPhone 和 iPad 上用。放进一段视频，就能得到每只动物的 3D 身体、关节角和随时间变化的行为。</p>
+    <!-- When the app is live, replace this sentence and add: <a class="btn main" href="APP STORE LINK">App Store</a> -->
+    <p class="state" lang="en">In preparation for the App Store. Not available to download yet.</p>
+<p class="state" lang="zh-Hans">正在准备上架 App Store，目前还不能下载。</p>
     <div class="acts">
-      <a class="btn main" href="../primateflow.txt"><span lang="en">Read the guide</span><span lang="zh-Hans">阅读使用说明</span></a>
+      <a class="btn main" href="#use"><span lang="en">See how to use it</span><span lang="zh-Hans">看怎么用</span></a>
+      <a class="btn" href="#rules"><span lang="en">Read the rules</span><span lang="zh-Hans">看规则</span></a>
       <a class="btn" href="support.html"><span lang="en">Get support</span><span lang="zh-Hans">获取支持</span></a>
     </div>
   </div>
@@ -92,23 +94,132 @@
 <tr><th scope="row"><span lang="en">Face: 68 points, open mouth, yawn</span><span lang="zh-Hans">面部：68 个点、张嘴、哈欠</span></th><td class="y"><span lang="en">Yes</span><span lang="zh-Hans">有</span></td><td class="n"><span lang="en">No</span><span lang="zh-Hans">没有</span></td></tr>
 <tr><th scope="row"><span lang="en">Unsupervised behaviour map</span><span lang="zh-Hans">无监督行为地图</span></th><td class="y"><span lang="en">Yes</span><span lang="zh-Hans">有</span></td><td class="n"><span lang="en">No</span><span lang="zh-Hans">没有</span></td></tr>
     </tbody></table></div>
+  <p class="more"><a href="guide.html#rules"><span lang="en">What each behaviour label means →</span><span lang="zh-Hans">每个行为标签的含义 →</span></a></p>
 </div></section>
 
-<section class="alt"><div class="wrap">
-  <h2><span lang="en">From video to a table</span><span lang="zh-Hans">从视频到表格</span></h2>
-  <ol class="steps">
-    <li><h3><span lang="en">Add</span><span lang="zh-Hans">添加</span></h3><p lang="en">Choose the species and drop in videos, pictures or a whole folder.</p>
-<p lang="zh-Hans">选好物种，拖进视频、图片或整个文件夹。</p></li>
-    <li><h3><span lang="en">Analyse</span><span lang="zh-Hans">分析</span></h3><p lang="en">Everything runs on your Mac. No account, no upload.</p>
-<p lang="zh-Hans">全部在你的 Mac 上运行。不用账号，不上传。</p></li>
-    <li><h3><span lang="en">Check</span><span lang="zh-Hans">核对</span></h3><p lang="en">Play it back, correct identities, and look at every behaviour marked “?”.</p>
-<p lang="zh-Hans">回放，改正身份，并查看每个带“?”的行为。</p></li>
-    <li><h3><span lang="en">Export</span><span lang="zh-Hans">导出</span></h3><p lang="en">CSV tables with English column names, plus group comparisons with the animal as the unit.</p>
-<p lang="zh-Hans">导出英文列名的 CSV 表格，并以动物为单位做组间比较。</p></li>
+<section id="use" class="alt"><div class="wrap">
+  <h2><span lang="en">From video to a table in three steps</span><span lang="zh-Hans">三步，从视频到表格</span></h2>
+  <p class="lead" lang="en">Everything runs on your own device. No account, no upload.</p>
+<p class="lead" lang="zh-Hans">全部在你自己的设备上运行。不用账号，不上传。</p>
+  <div class="seg" role="group" aria-label="Device"><button type="button" data-d="mac">Mac</button><button type="button" data-d="ios"><span lang="en">iPhone and iPad</span><span lang="zh-Hans">iPhone 和 iPad</span></button></div>
+  <div data-for="mac">
+  <h3 class="sub devname">Mac</h3>
+  <ol class="how">
+    <li><svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><rect x="6" y="16" width="36" height="24" rx="5"/><path d="M24 4v19M17 17l7 7 7-7"/></svg>
+      <h3><span lang="en">Choose and drag</span><span lang="zh-Hans">选好，拖进来</span></h3>
+      <p lang="en">Choose the species and a task in the left column. Then drag in a video, a picture or a whole folder.</p>
+<p lang="zh-Hans">在左边一栏选好物种和任务，再拖进视频、图片或整个文件夹。</p></li>
+    <li><svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="18"/><path class="f" d="M20 15.5l13 8.5-13 8.5z"/></svg>
+      <h3><span lang="en">Start the analysis</span><span lang="zh-Hans">开始分析</span></h3>
+      <p lang="en">Fill in what you know: how many animals, how far the camera is tilted down, the focal length. Then click “Start analysis”.</p>
+<p lang="zh-Hans">填上你知道的信息：有几只、相机向下倾斜多少度、焦距。然后点“开始分析”。</p></li>
+    <li><svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><path d="M6 14h12M24 14h18M6 24h20M32 24h10M6 34h8M20 34h22"/><path d="M28 6v36"/></svg>
+      <h3><span lang="en">Check, then export</span><span lang="zh-Hans">核对，再导出</span></h3>
+      <p lang="en">Play it back, click the time line to jump, correct identities under “Who is who”, and look at every behaviour marked “?”. Export CSV tables with English column names, and compare groups with the animal as the unit.</p>
+<p lang="zh-Hans">回放，点时间轴跳到那一刻，在“身份核对”里改正身份，并查看每个带“?”的行为。导出英文列名的 CSV 表格，并以动物为单位做组间比较。</p></li>
   </ol>
+  </div>
+  <div data-for="ios">
+  <h3 class="sub devname"><span lang="en">iPhone and iPad</span><span lang="zh-Hans">iPhone 和 iPad</span></h3>
+  <ol class="how">
+    <li><svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="18"/><path d="M24 15v18M15 24h18"/></svg>
+      <h3><span lang="en">Tap “New analysis”</span><span lang="zh-Hans">点“新建分析”</span></h3>
+      <p lang="en">Choose the species and what you want to know. Then pick a video from Photos or Files.</p>
+<p lang="zh-Hans">选猴种和想看什么，再从相册或“文件”里选视频。</p></li>
+    <li><svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><path d="M7 24h34"/><circle class="f" cx="7" cy="24" r="4.2"/><circle class="f" cx="18.3" cy="24" r="4.2"/><circle class="f" cx="29.7" cy="24" r="4.2"/><circle class="f" cx="41" cy="24" r="4.2"/></svg>
+      <h3><span lang="en">Follow the four steps</span><span lang="zh-Hans">跟着四步走</span></h3>
+      <ol class="flow"><li><span lang="en">Info</span><span lang="zh-Hans">信息</span></li><li><span lang="en">Settings</span><span lang="zh-Hans">设置</span></li><li><span lang="en">Analysis</span><span lang="zh-Hans">分析</span></li><li><span lang="en">Result</span><span lang="zh-Hans">结果</span></li></ol>
+      <p lang="en" style="margin-top:.6rem">Keep the app open while it analyses. It pauses in the background and goes on when you come back.</p>
+<p lang="zh-Hans" style="margin-top:.6rem">分析时让 App 开着。切到后台会暂停，回来后接着做。</p></li>
+    <li><svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><path d="M6 15a4 4 0 0 1 4-4h9l4 5h15a4 4 0 0 1 4 4v14a4 4 0 0 1-4 4H10a4 4 0 0 1-4-4z"/></svg>
+      <h3><span lang="en">Find your exports in Files</span><span lang="zh-Hans">在“文件”里找到导出的内容</span></h3>
+      <p lang="en">Files › On My iPhone (or iPad) › PrimateFlow. Every export is a folder named after the video, the date and the time.</p>
+<p lang="zh-Hans">“文件”App ›“我的 iPhone（或 iPad）”› PrimateFlow。每次导出是一个文件夹，名字是视频名加日期和时间。</p></li>
+  </ol>
+  </div>
+  <p class="more"><a href="guide.html#film"><span lang="en">Every step, how to film, and the result screen explained →</span><span lang="zh-Hans">完整步骤、怎么拍，以及结果界面的图解 →</span></a></p>
 </div></section>
 
-<section><div class="wrap">
+<section id="rules"><div class="wrap">
+  <h2><span lang="en">Six rules to know before you read the numbers</span><span lang="zh-Hans">读数之前要知道的六条规则</span></h2>
+  <p class="lead" lang="en">PrimateFlow names behaviours with rules. These six decide how its tables should be counted.</p>
+<p class="lead" lang="zh-Hans">PrimateFlow 用规则给行为起名。下面六条决定了它的表格该怎么统计。</p>
+  <div class="cards three">
+    <div class="card">
+      <h3><span class="no">1</span><span lang="en">One posture at a time</span><span lang="zh-Hans">姿势同一时刻只有一个</span></h3>
+      <p lang="en">Hand to mouth, hands busy, open mouth and yawn lie on top of a posture. Leave them out of a time budget, or the shares pass 100 %.</p>
+<p lang="zh-Hans">手到嘴、手在忙、张嘴和哈欠叠在姿势之上。算时间分配时不要加进去，否则占比会超过 100 %。</p>
+      <svg class="dg" viewBox="0 0 260 96" role="img" aria-label="Two rows of a time line. The posture row is filled without gaps or overlap. The extras row has separate bars that overlap the postures."><title>Postures fill the time once; extras overlap them</title>
+        <text x="4" y="14" lang="en">Postures = 100 %</text><text x="4" y="14" lang="zh-Hans">姿势 = 100 %</text>
+        <rect x="4" y="22" width="52" height="16" rx="4" fill="#257ee2"/><rect x="58" y="22" width="84" height="16" rx="4" fill="#ed80ab"/><rect x="144" y="22" width="56" height="16" rx="4" fill="#f37130"/><rect x="202" y="22" width="54" height="16" rx="4" fill="#00b795"/>
+        <text x="4" y="64" lang="en">Extras: do not add</text><text x="4" y="64" lang="zh-Hans">附加标签：不要相加</text>
+        <rect x="40" y="72" width="44" height="16" rx="4" fill="#808080"/><rect x="160" y="72" width="62" height="16" rx="4" fill="#808080"/>
+      </svg>
+    </div>
+    <div class="card">
+      <h3><span class="no">2</span><span lang="en">Who does it to whom</span><span lang="zh-Hans">谁对谁</span></h3>
+      <p lang="en">In social rows <code>monkey</code> is the one that acts and <code>partner</code> is the other. Only contact is mutual, and it is listed once.</p>
+<p lang="zh-Hans">社交表里 <code>monkey</code> 是发出动作的那只，<code>partner</code> 是另一只。只有接触是相互的，只列一次。</p>
+      <svg class="dg" viewBox="0 0 260 96" role="img" aria-label="Monkey 1 grooms monkey 2: an arrow from monkey to partner."><title>monkey acts on partner</title>
+        <circle class="fr" cx="34" cy="40" r="15"/><circle class="fl" cx="226" cy="40" r="15"/>
+        <path class="s" d="M56 40h142M188 32l10 8-10 8"/>
+        <text x="127" y="30" text-anchor="middle">groom</text>
+        <text x="34" y="76" text-anchor="middle">monkey</text><text x="226" y="76" text-anchor="middle">partner</text>
+      </svg>
+    </div>
+    <div class="card">
+      <h3><span class="no">3</span><span lang="en">“?” means: look at the video</span><span lang="zh-Hans">“?”的意思是：去看视频</span></h3>
+      <p lang="en">Behaviours shown with “?” are often wrong. Click the bar in the time line and confirm it in the video before you use it.</p>
+<p lang="zh-Hans">带“?”的行为经常是错的。点时间轴上的色块，先在视频里确认，再用它。</p>
+      <svg class="dg" viewBox="0 0 260 96" role="img" aria-label="A bar in the time line marked with a question mark, and an arrow to the video."><title>A bar marked “?” leads to the video</title>
+        <rect class="fs" x="4" y="34" width="150" height="20" rx="5"/><rect x="38" y="34" width="62" height="20" rx="5" fill="#667a63"/>
+        <text x="106" y="26">?</text>
+        <path class="s" d="M164 44h26M182 37l8 7-8 7"/>
+        <rect class="s" x="200" y="24" width="54" height="40" rx="6"/><path class="fi" d="M220 34l16 10-16 10z"/>
+      </svg>
+    </div>
+    <div class="card">
+      <h3><span class="no">4</span><span lang="en">“Unclear” is not “nothing happened”</span><span lang="zh-Hans">“无法判断”不等于“什么都没发生”</span></h3>
+      <p lang="en"><code>unclear</code> means the app could not judge that time. Take it out of the denominator when you work out a share.</p>
+<p lang="zh-Hans"><code>unclear</code> 表示这段时间 App 判断不了。算占比时把它从分母里去掉。</p>
+      <svg class="dg" viewBox="0 0 260 84" role="img" aria-label="A time line with a grooming bar and a hatched block marked unclear. The share is grooming time divided by the time that is not unclear."><title>Leave unclear time out of the denominator</title>
+        <defs><pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0v7" stroke="#8a9484" stroke-width="2.4"/></pattern></defs>
+        <rect class="fs" x="4" y="8" width="252" height="20" rx="5"/>
+        <rect x="26" y="8" width="46" height="20" rx="5" fill="#667a63"/>
+        <rect x="150" y="8" width="74" height="20" rx="5" fill="url(#hatch)"/>
+        <text class="t2" x="187" y="44" text-anchor="middle">unclear</text><text class="t2" x="49" y="44" text-anchor="middle">groom</text>
+        <text x="4" y="72" lang="en">share = groom ÷ (all − unclear)</text><text x="4" y="72" lang="zh-Hans">占比 = 理毛 ÷（全部 − 无法判断）</text>
+      </svg>
+    </div>
+    <div class="card">
+      <h3><span class="no">5</span><span lang="en">Tracked, not recognised</span><span lang="zh-Hans">是跟踪，不是认出来</span></h3>
+      <p lang="en">Each animal keeps a number and a colour, and a person checks who is who. Identities are least sure where animals touch. Correct them before any social or group measure.</p>
+<p lang="zh-Hans">每只动物有自己的编号和颜色，谁是谁由人来核对。动物挨在一起时身份最拿不准。做社交或组间统计之前，先把身份改对。</p>
+      <svg class="dg" viewBox="0 0 260 96" role="img" aria-label="Two tracks, blue and orange, come together and separate again. The place where they touch is marked with a question mark."><title>Identity is uncertain where two animals touch</title>
+        <path class="s R" d="M8 22C70 22 96 44 130 46S196 24 252 22"/><path class="s L" d="M8 76C70 76 96 52 130 50S196 74 252 76"/>
+        <rect class="m dash" x="104" y="30" width="52" height="36" rx="8"/>
+        <text x="130" y="88" text-anchor="middle">?</text>
+        <text x="8" y="14">#1</text><text x="8" y="92">#2</text>
+      </svg>
+    </div>
+    <div class="card">
+      <h3><span class="no">6</span><span lang="en">One dot is one animal</span><span lang="zh-Hans">一个点就是一只动物</span></h3>
+      <p lang="en">The same animal name in several videos counts as one animal; its files are averaged first. Frames and bouts are not independent samples.</p>
+<p lang="zh-Hans">同一个动物名出现在几段视频里，算作一只动物，先把它的几个文件取平均。帧和行为片段不是独立样本。</p>
+      <svg class="dg" viewBox="0 0 260 104" role="img" aria-label="Three video files of one animal are averaged into one dot. Two groups are compared with one dot per animal."><title>Files of one animal are averaged into one dot</title>
+        <rect class="s" x="6" y="10" width="26" height="18" rx="3"/><rect class="s" x="6" y="42" width="26" height="18" rx="3"/><rect class="s" x="6" y="74" width="26" height="18" rx="3"/>
+        <path class="m" d="M34 19L86 50M34 51h52M34 83l52-31"/><circle class="fi" cx="92" cy="51" r="6"/>
+        <path class="m" d="M132 94h120"/>
+        <circle class="fr" cx="158" cy="62" r="6"/><circle class="fr" cx="170" cy="48" r="6"/><circle class="fr" cx="152" cy="40" r="6"/><circle class="fr" cx="166" cy="72" r="6"/>
+        <circle class="fl" cx="218" cy="30" r="6"/><circle class="fl" cx="230" cy="44" r="6"/><circle class="fl" cx="212" cy="50" r="6"/><circle class="fl" cx="226" cy="18" r="6"/>
+        <path class="s" d="M144 55h36M204 36h36"/>
+      </svg>
+    </div>
+  </div>
+  <p class="more"><a href="guide.html#rules"><span lang="en">All ten rules, every label, and how often each one is right →</span><span lang="zh-Hans">全部十条规则、每个标签，以及各自对的比例 →</span></a></p>
+</div></section>
+
+<section id="accuracy" class="alt"><div class="wrap">
   <h2><span lang="en">How accurate it is, and where</span><span lang="zh-Hans">准确率，以及在哪里测的</span></h2>
   <p class="lead" lang="en">These figures are for the large models. A new enclosure, camera angle or lighting lowers accuracy, so score a sample of your own videos by hand before you use the numbers.</p>
 <p class="lead" lang="zh-Hans">以下是大模型的结果。换了笼舍、机位或光线，准确率会下降，所以使用数据之前，请先人工评一部分你自己的视频。</p>
@@ -120,11 +231,11 @@
 <tr><th scope="row"><span lang="en">Macaque head direction</span><span lang="zh-Hans">猕猴头朝向</span></th><td class="num">13°</td><td><span lang="en">Median error in one 15 s recording of 4 animals, with 8 cameras as the reference.</span><span lang="zh-Hans">中位误差，来自一段 15 秒、4 只猴的录像，以 8 台相机为参照。</span></td></tr>
 <tr><th scope="row"><span lang="en">Grooming bouts reported that are right</span><span lang="zh-Hans">报告的理毛中正确的</span></th><td class="num">76 %</td><td><span lang="en">BigMaQ clips. Only 32 % of real grooming bouts are found, so grooming is undercounted.</span><span lang="zh-Hans">BigMaQ 片段。真实的理毛只找到 32 %，所以理毛会被少算。</span></td></tr>
     </tbody></table></div>
-  <p class="small muted" lang="en">Marmoset behaviour rules have not been scored on real recordings in their current version. Check every climb and jump. All results and known weak points are in the <a href="../primateflow.txt">guide</a>.</p>
-<p class="small muted" lang="zh-Hans">狨猴行为规则的当前版本还没有在真实录像上评过分，请核对每一次攀爬和跳跃。全部结果和已知弱点见<a href="../primateflow.txt">使用说明</a>。</p>
+  <p class="small muted" lang="en">Marmoset behaviour rules have not been scored on real recordings in their current version. Check every climb and jump. How often each behaviour label is right is in the <a href="guide.html#trust">guide</a>; every test and known weak point is in the <a href="../primateflow.txt">plain-text reference</a>.</p>
+<p class="small muted" lang="zh-Hans">狨猴行为规则的当前版本还没有在真实录像上评过分，请核对每一次攀爬和跳跃。每个行为标签对的比例见<a href="guide.html#trust">使用与规则</a>；每一项测试和已知弱点见<a href="../primateflow.txt">纯文本说明</a>（英文）。</p>
 </div></section>
 
-<section class="alt"><div class="wrap two">
+<section><div class="wrap two">
   <div>
     <h2><span lang="en">What it does not do</span><span lang="zh-Hans">它不能做什么</span></h2>
     <ul>
@@ -137,18 +248,19 @@
   </div>
   <div>
     <h2><span lang="en">Requirements and training data</span><span lang="zh-Hans">系统要求与训练数据</span></h2>
-    <p lang="en">macOS 15 or later. Apple silicon is recommended. The interface is in English, Chinese, Japanese and Spanish.</p>
-<p lang="zh-Hans">需要 macOS 15 或更新版本，建议使用苹果芯片。界面有英文、中文、日文和西班牙文。</p>
-    <p lang="en">The models learned from published datasets, including BigMaQ, macaque3Dpose, OpenMonkeyStudio, marmo3Dpose and PrimateFace. Some of them limit commercial use. The app contains no training images. <a href="../primateflow.txt">Sources and licences</a> are in sections 8 and 9 of the guide.</p>
-<p lang="zh-Hans">模型用已发表的数据集训练，包括 BigMaQ、macaque3Dpose、OpenMonkeyStudio、marmo3Dpose 和 PrimateFace，其中一些限制商业使用。App 里不包含训练图片。<a href="../primateflow.txt">来源和许可</a>见使用说明第 8、9 节。</p>
+    <p lang="en">Mac: macOS 15 or later; Apple silicon is recommended. Also for iPhone and iPad. The interface is in English, Chinese, Japanese and Spanish.</p>
+<p lang="zh-Hans">Mac 版需要 macOS 15 或更新版本，建议使用苹果芯片。另有 iPhone 和 iPad 版。界面有英文、中文、日文和西班牙文。</p>
+    <p lang="en">The models learned from published datasets, including BigMaQ, macaque3Dpose, OpenMonkeyStudio, marmo3Dpose and PrimateFace. Some of them limit commercial use. The app contains no training images. <a href="../primateflow.txt">Sources and licences</a> are in sections 8 and 9 of the plain-text reference.</p>
+<p lang="zh-Hans">模型用已发表的数据集训练，包括 BigMaQ、macaque3Dpose、OpenMonkeyStudio、marmo3Dpose 和 PrimateFace，其中一些限制商业使用。App 里不包含训练图片。<a href="../primateflow.txt">来源和许可</a>见纯文本说明（英文）第 8、9 节。</p>
   </div>
 </div></section>
 </main>
 <footer><div class="wrap">
   <span>© 2026 Ziqing Shi</span>
+  <a href="guide.html"><span lang="en">Guide and rules</span><span lang="zh-Hans">使用与规则</span></a>
   <a href="support.html"><span lang="en">Support</span><span lang="zh-Hans">技术支持</span></a>
   <a href="privacy.html"><span lang="en">Privacy policy</span><span lang="zh-Hans">隐私政策</span></a>
-  <a href="../primateflow.txt"><span lang="en">Full guide (plain text)</span><span lang="zh-Hans">完整说明（纯文本，英文）</span></a>
+  <a href="../primateflow.txt"><span lang="en">Plain-text reference</span><span lang="zh-Hans">纯文本说明（英文）</span></a>
   <a href="../"><span lang="en">More apps</span><span lang="zh-Hans">更多 App</span></a>
 </div></footer>
 <script src="stride.js"></script>
