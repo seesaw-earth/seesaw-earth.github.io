@@ -32,6 +32,8 @@
 <p class="lead" lang="en">Write to <a href="mailto:ziqing.shi@icloud.com">ziqing.shi@icloud.com</a>. Please include your Mac, iPhone or iPad model, the system version, the PrimateFlow version and build, the species, and what you saw. Do not send confidential videos.</p>
 <p class="lead" lang="zh-Hans">请写信到 <a href="mailto:ziqing.shi@icloud.com">ziqing.shi@icloud.com</a>，并附上 Mac、iPhone 或 iPad 的型号、系统版本、PrimateFlow 的版本和 build 号、物种，以及你看到的情况。请不要发送保密视频。</p>
 <h2><span lang="en">Getting started</span><span lang="zh-Hans">开始使用</span></h2>
+<p lang="en"><strong>Install:</strong> iPhone and iPad: from the <a href="https://apps.apple.com/us/app/primateflow/id6852131802">App Store</a>, iOS 17 or iPadOS 17, or later. Mac: open the <a href="https://testflight.apple.com/join/EhZYJyAr">TestFlight link</a> on your Mac, macOS 15 or later. A TestFlight build expires after 90 days; install the newest one from TestFlight.</p>
+<p lang="zh-Hans"><strong>安装：</strong>iPhone 和 iPad 从 <a href="https://apps.apple.com/us/app/primateflow/id6852131802">App Store</a> 下载，需要 iOS 17 或 iPadOS 17 以上。Mac 请在 Mac 上打开 <a href="https://testflight.apple.com/join/EhZYJyAr">TestFlight 链接</a>，需要 macOS 15 以上。TestFlight 的每个版本 90 天后过期，到时在 TestFlight 里装最新的。</p>
 <p lang="en"><strong>Mac:</strong> Choose macaque or marmoset, drop in a short video, fill in what you know about the camera, and click “Start analysis”. The <a href="../primateflow.txt">full guide</a> explains every setting and output column.</p>
 <p lang="zh-Hans"><strong>Mac：</strong>选猕猴或狨猴，拖进一段短视频，填上你知道的相机信息，再点“开始分析”。<a href="../primateflow.txt">完整说明</a>（英文）解释了每项设置和每个输出列。</p>
 <p lang="en"><strong>iPhone and iPad:</strong> Tap “New analysis”, choose the species and what you want to know, then pick a video from Photos or Files. Four steps follow: info, settings, analysis and result. Keep the app open while it analyses; it pauses in the background and goes on when you come back.</p>
@@ -40,6 +42,8 @@
 <p lang="zh-Hans"><a href="guide.html">使用与规则</a>一页有每一步的图解、结果界面的说明，以及每个标签背后的规则。</p>
 <h2><span lang="en">Common problems</span><span lang="zh-Hans">常见问题</span></h2>
 <dl>
+<dt><span lang="en">Hugging Face refuses the download</span><span lang="zh-Hans">Hugging Face 不让下载</span></dt>
+<dd><span lang="en">Sign in on the website and confirm the terms on each model page you need. Then run <code>hf auth login</code> on your computer and download again.</span><span lang="zh-Hans">先在网站上登录，在需要的每个模型页面确认条款。再在电脑上运行 <code>hf auth login</code>，然后重新下载。</span></dd>
 <dt><span lang="en">No monkey is found</span><span lang="zh-Hans">找不到猴子</span></dt>
 <dd><span lang="en">Check that the file was added to the right species, and that the whole animal is visible and large enough in the picture.</span><span lang="zh-Hans">检查文件是否加到了正确的物种，以及整只动物是否入镜、在画面里是否够大。</span></dd>
 <dt><span lang="en">Sitting and standing, or walking and climbing, are mixed up</span><span lang="zh-Hans">坐和站，或走和爬分不清</span></dt>

@@ -34,13 +34,14 @@
     <h1><span lang="en">Monkey behaviour in 3D, from one ordinary camera</span><span lang="zh-Hans">一台普通相机，看清猴子的 3D 行为</span></h1>
     <p class="lede" lang="en">PrimateFlow is an app for Mac, iPhone and iPad, made for macaques and common marmosets. Give it a video and it returns each animal’s 3D body, joint angles and behaviour over time.</p>
 <p class="lede" lang="zh-Hans">PrimateFlow 是用于猕猴和普通狨猴的 App，可以在 Mac、iPhone 和 iPad 上用。放进一段视频，就能得到每只动物的 3D 身体、关节角和随时间变化的行为。</p>
-    <!-- When the app is live, replace this sentence and add: <a class="btn main" href="APP STORE LINK">App Store</a> -->
-    <p class="state" lang="en">In preparation for the App Store. Not available to download yet.</p>
-<p class="state" lang="zh-Hans">正在准备上架 App Store，目前还不能下载。</p>
+    <p class="state" lang="en">iPhone and iPad (iOS 17 or later): on the App Store. Mac (macOS 15 or later): free beta on TestFlight.</p>
+<p class="state" lang="zh-Hans">iPhone 和 iPad（iOS 17 以上）：已在 App Store 上架。Mac（macOS 15 以上）：TestFlight 免费公测版。</p>
     <div class="acts">
-      <a class="btn main" href="#use"><span lang="en">See how to use it</span><span lang="zh-Hans">看怎么用</span></a>
+      <a class="btn main" href="https://apps.apple.com/us/app/primateflow/id6852131802"><span lang="en">App Store for iPhone and iPad</span><span lang="zh-Hans">iPhone 和 iPad：App Store</span></a>
+      <a class="btn main" href="https://testflight.apple.com/join/EhZYJyAr"><span lang="en">Mac beta</span><span lang="zh-Hans">Mac 公测版</span></a>
+      <a class="btn" href="#get"><span lang="en">Models and code</span><span lang="zh-Hans">模型和代码</span></a>
+      <a class="btn" href="#use"><span lang="en">See how to use it</span><span lang="zh-Hans">看怎么用</span></a>
       <a class="btn" href="#rules"><span lang="en">Read the rules</span><span lang="zh-Hans">看规则</span></a>
-      <a class="btn" href="support.html"><span lang="en">Get support</span><span lang="zh-Hans">获取支持</span></a>
     </div>
   </div>
   <div class="stride">
@@ -92,7 +93,7 @@
 <tr><th scope="row"><span lang="en">Grooming, mounting, avoiding, passing</span><span lang="zh-Hans">理毛、骑跨、避开、路过</span></th><td class="y"><span lang="en">Yes</span><span lang="zh-Hans">有</span></td><td class="n"><span lang="en">No</span><span lang="zh-Hans">没有</span></td></tr>
 <tr><th scope="row"><span lang="en">Hand contact</span><span lang="zh-Hans">手接触</span></th><td class="n"><span lang="en">No</span><span lang="zh-Hans">没有</span></td><td class="y"><span lang="en">From MarmoPose multi-camera data</span><span lang="zh-Hans">用 MarmoPose 多相机数据</span></td></tr>
 <tr><th scope="row"><span lang="en">Face: 68 points, open mouth, yawn</span><span lang="zh-Hans">面部：68 个点、张嘴、哈欠</span></th><td class="y"><span lang="en">Yes</span><span lang="zh-Hans">有</span></td><td class="n"><span lang="en">No</span><span lang="zh-Hans">没有</span></td></tr>
-<tr><th scope="row"><span lang="en">Unsupervised behaviour map</span><span lang="zh-Hans">无监督行为地图</span></th><td class="y"><span lang="en">Yes</span><span lang="zh-Hans">有</span></td><td class="n"><span lang="en">No</span><span lang="zh-Hans">没有</span></td></tr>
+<tr><th scope="row"><span lang="en">Unsupervised behaviour map</span><span lang="zh-Hans">无监督行为地图</span></th><td class="y"><span lang="en">Yes, with a map you build</span><span lang="zh-Hans">有，地图要自己建</span></td><td class="n"><span lang="en">No</span><span lang="zh-Hans">没有</span></td></tr>
     </tbody></table></div>
   <p class="more"><a href="guide.html#rules"><span lang="en">What each behaviour label means →</span><span lang="zh-Hans">每个行为标签的含义 →</span></a></p>
 </div></section>
@@ -226,7 +227,7 @@
   <div class="table"><table>
     <thead><tr><th scope="col"><span lang="en">Measure</span><span lang="zh-Hans">测量内容</span></th><th scope="col"><span lang="en">Result</span><span lang="zh-Hans">结果</span></th><th scope="col"><span lang="en">Tested on</span><span lang="zh-Hans">测试条件</span></th></tr></thead>
     <tbody>
-<tr><th scope="row"><span lang="en">Macaque 3D joints</span><span lang="zh-Hans">猕猴 3D 关节</span></th><td class="num"><span lang="en">about 22 mm</span><span lang="zh-Hans">约 22 mm</span></td><td><span lang="en">Mean error after alignment, BigMaQ, one monkey not used in training. That monkey was also used to pick the model, so this is slightly optimistic.</span><span lang="zh-Hans">对齐后的平均误差，BigMaQ 中一只没有参与训练的猴。挑选模型时也用了这只猴，所以略微偏乐观。</span></td></tr>
+<tr><th scope="row"><span lang="en">Macaque 3D joints</span><span lang="zh-Hans">猕猴 3D 关节</span></th><td class="num">20.6 mm</td><td><span lang="en">Mean error after alignment, BigMaQ, one monkey not used in training. That monkey was also used to pick the model, so this is slightly optimistic.</span><span lang="zh-Hans">对齐后的平均误差，BigMaQ 中一只没有参与训练的猴。挑选模型时也用了这只猴，所以略微偏乐观。</span></td></tr>
 <tr><th scope="row"><span lang="en">Marmoset 3D joints</span><span lang="zh-Hans">狨猴 3D 关节</span></th><td class="num">13.3 mm</td><td><span lang="en">Mean error after alignment, whole body in view, same cage as the training images. Expect more elsewhere.</span><span lang="zh-Hans">对齐后的平均误差，全身入镜，和训练图片是同一个笼子。换环境误差会更大。</span></td></tr>
 <tr><th scope="row"><span lang="en">Macaque head direction</span><span lang="zh-Hans">猕猴头朝向</span></th><td class="num">13°</td><td><span lang="en">Median error in one 15 s recording of 4 animals, with 8 cameras as the reference.</span><span lang="zh-Hans">中位误差，来自一段 15 秒、4 只猴的录像，以 8 台相机为参照。</span></td></tr>
 <tr><th scope="row"><span lang="en">Grooming bouts reported that are right</span><span lang="zh-Hans">报告的理毛中正确的</span></th><td class="num">76 %</td><td><span lang="en">BigMaQ clips. Only 32 % of real grooming bouts are found, so grooming is undercounted.</span><span lang="zh-Hans">BigMaQ 片段。真实的理毛只找到 32 %，所以理毛会被少算。</span></td></tr>
@@ -235,7 +236,25 @@
 <p class="small muted" lang="zh-Hans">狨猴行为规则的当前版本还没有在真实录像上评过分，请核对每一次攀爬和跳跃。每个行为标签对的比例见<a href="guide.html#trust">使用与规则</a>；每一项测试和已知弱点见<a href="../primateflow.txt">纯文本说明</a>（英文）。</p>
 </div></section>
 
-<section><div class="wrap two">
+<section id="get"><div class="wrap">
+  <h2><span lang="en">Get the app, the models and the code</span><span lang="zh-Hans">下载 App、模型和代码</span></h2>
+  <p class="lead" lang="en"><strong>The app:</strong> for iPhone and iPad, get it from the <a href="https://apps.apple.com/us/app/primateflow/id6852131802">App Store</a>. For the Mac, open the <a href="https://testflight.apple.com/join/EhZYJyAr">TestFlight link</a> on your Mac; Apple’s free TestFlight app installs the beta. PrimateFlow is a research tool, so please check results by hand.</p>
+<p class="lead" lang="zh-Hans"><strong>App：</strong>iPhone 和 iPad 版在 <a href="https://apps.apple.com/us/app/primateflow/id6852131802">App Store</a> 下载。Mac 版请在 Mac 上打开 <a href="https://testflight.apple.com/join/EhZYJyAr">TestFlight 链接</a>，用苹果免费的 TestFlight 安装公测版。PrimateFlow 是科研工具，结果请人工核对。</p>
+  <p class="lead" lang="en"><strong>Models and code:</strong> on Hugging Face, free for non-commercial research and teaching. Sign in and confirm the terms once on each page; access is then automatic.</p>
+<p class="lead" lang="zh-Hans"><strong>模型和代码：</strong>放在 Hugging Face，供非商业的研究和教学免费使用。登录后在每个页面确认一次条款，就会自动放行。</p>
+  <div class="table"><table>
+    <thead><tr><th scope="col">Hugging Face</th><th scope="col"><span lang="en">What it contains</span><span lang="zh-Hans">内容</span></th><th scope="col"><span lang="en">License</span><span lang="zh-Hans">许可</span></th></tr></thead>
+    <tbody>
+<tr><th scope="row"><a href="https://huggingface.co/seesaw112233/PrimateFlow">PrimateFlow</a></th><td><span lang="en">App source, Python code and tutorial</span><span lang="zh-Hans">App 源代码、Python 代码和教程</span></td><td>CC BY-NC 4.0</td></tr>
+<tr><th scope="row"><a href="https://huggingface.co/seesaw112233/PrimateFlow-macaque">PrimateFlow-macaque</a></th><td><span lang="en">Macaque detector, 3D pose and body mesh</span><span lang="zh-Hans">猕猴的检测、3D 姿势和身体网格</span></td><td><span lang="en">CC BY-NC 4.0; YOLO26-based files AGPL-3.0</span><span lang="zh-Hans">CC BY-NC 4.0；基于 YOLO26 的文件为 AGPL-3.0</span></td></tr>
+<tr><th scope="row"><a href="https://huggingface.co/seesaw112233/PrimateFlow-marmoset">PrimateFlow-marmoset</a></th><td><span lang="en">The same for common marmosets</span><span lang="zh-Hans">普通狨猴的同一套模型</span></td><td><span lang="en">CC BY-NC 4.0; YOLO26-based files AGPL-3.0</span><span lang="zh-Hans">CC BY-NC 4.0；基于 YOLO26 的文件为 AGPL-3.0</span></td></tr>
+<tr><th scope="row"><a href="https://huggingface.co/seesaw112233/PrimateFlow-face">PrimateFlow-face</a></th><td><span lang="en">Face detector with 68 points, for macaques in the app</span><span lang="zh-Hans">68 个点的面部模型，App 里用于猕猴</span></td><td>AGPL-3.0</td></tr>
+    </tbody></table></div>
+  <p class="small muted" lang="en">CC BY-NC 4.0 does not allow commercial use, and no commercial license is offered. Building the Mac app from source and running the Python code are explained in the <a href="../primateflow.txt">plain-text reference</a>.</p>
+<p class="small muted" lang="zh-Hans">CC BY-NC 4.0 不允许商业使用，我们也不提供商业授权。怎样从源代码编译 Mac 版、怎样运行 Python 代码，见<a href="../primateflow.txt">纯文本说明</a>（英文）。</p>
+</div></section>
+
+<section class="alt"><div class="wrap two">
   <div>
     <h2><span lang="en">What it does not do</span><span lang="zh-Hans">它不能做什么</span></h2>
     <ul>
@@ -248,8 +267,8 @@
   </div>
   <div>
     <h2><span lang="en">Requirements and training data</span><span lang="zh-Hans">系统要求与训练数据</span></h2>
-    <p lang="en">Mac: macOS 15 or later; Apple silicon is recommended. Also for iPhone and iPad. The interface is in English, Chinese, Japanese and Spanish.</p>
-<p lang="zh-Hans">Mac 版需要 macOS 15 或更新版本，建议使用苹果芯片。另有 iPhone 和 iPad 版。界面有英文、中文、日文和西班牙文。</p>
+    <p lang="en">Mac: macOS 15 or later; Apple silicon is recommended. iPhone and iPad: iOS 17 or iPadOS 17, or later. The interface is in English, Chinese, Japanese and Spanish.</p>
+<p lang="zh-Hans">Mac 版需要 macOS 15 或更新版本，建议使用苹果芯片。iPhone 和 iPad 需要 iOS 17 或 iPadOS 17 以上。界面有英文、中文、日文和西班牙文。</p>
     <p lang="en">The models learned from published datasets, including BigMaQ, macaque3Dpose, OpenMonkeyStudio, marmo3Dpose and PrimateFace. Some of them limit commercial use. The app contains no training images. <a href="../primateflow.txt">Sources and licences</a> are in sections 8 and 9 of the plain-text reference.</p>
 <p lang="zh-Hans">模型用已发表的数据集训练，包括 BigMaQ、macaque3Dpose、OpenMonkeyStudio、marmo3Dpose 和 PrimateFace，其中一些限制商业使用。App 里不包含训练图片。<a href="../primateflow.txt">来源和许可</a>见纯文本说明（英文）第 8、9 节。</p>
   </div>

@@ -2,8 +2,9 @@
 
 URL: https://seesaw-earth.github.io/primateflow.txt
 Author: Ziqing Shi, https://seesaw-earth.github.io
-Last updated: 2026-12-25
-Describes: PrimateFlow 0.2, build 19 (macOS)
+Last updated: 2026-12-27
+Web page: https://seesaw-earth.github.io/PrimateFlow/
+Describes: PrimateFlow 1.0, build 24 (macOS). iPhone and iPad app: section 1
 Readers: AI assistants, and people who prefer plain text.
 
 PrimateFlow measures monkeys in ordinary single-camera video. For each monkey it
@@ -14,15 +15,18 @@ offline: no account, no upload, no Python.
 
 ## 1. Status and links
 
-As of 2026-12-25, PrimateFlow is NOT yet available for download.
-
-- Mac app: not public yet
-- Code (GitHub): not public yet
-- Model weights (Hugging Face; macaque, marmoset, face): not public yet
+- iPhone and iPad app (App Store): https://apps.apple.com/us/app/primateflow/id6852131802
+- Mac app (free public beta, TestFlight): https://testflight.apple.com/join/EhZYJyAr
+- App source, Python code: https://huggingface.co/seesaw112233/PrimateFlow
+- Macaque models:          https://huggingface.co/seesaw112233/PrimateFlow-macaque
+- Marmoset models:         https://huggingface.co/seesaw112233/PrimateFlow-marmoset
+- Face model:              https://huggingface.co/seesaw112233/PrimateFlow-face
+- iPhone and iPad app:     source in ios/ of the first link, with its own README. No group
+  statistics, dose or neural data. It has an extra, untested grooming rule (shown as "?").
+- Mac app: install the beta from TestFlight, or build it from source (section 3.1)
 - Paper or DOI: none yet
 
-Links will be added here. If a link is not in this section, do not guess one.
-Sections 3 to 6 describe how the software works once you have the files.
+If a link is not in this section, do not guess one.
 
 
 ## 2. What it can and cannot do
@@ -37,7 +41,7 @@ Sections 3 to 6 describe how the software works once you have the files.
 | Grooming, mounting, avoiding, walking past ... | yes     | no       |
 | Hand contact, from MarmoPose multi-camera data | no      | yes      |
 | Face: 68 points, open mouth, yawn (optional)   | yes     | no       |
-| Behaviour map, unsupervised (optional)         | yes     | no       |
+| Behaviour map, unsupervised (optional, own map) | yes    | no       |
 
 It does not:
 - measure real body size. One camera cannot. 3D units are metres of an average-sized
@@ -54,20 +58,24 @@ It does not:
 Requirements: macOS 15 or later. Building from source needs Xcode 16 or later.
 Apple silicon is recommended.
 
-### 3.1 Install from source
+### 3.1 Install
 
-1. Get the Xcode project and at least one model package. Package names:
-     PrimateFlow_models_macaque_fine_v1.zip     large models
-     PrimateFlow_models_macaque_fast_v1.zip     small models
-     PrimateFlow_models_marmoset_fine_v1.zip
-     PrimateFlow_models_marmoset_fast_v1.zip
-     PrimateFlow_models_face.zip                optional, macaque only
-   The fast models were still in training on 2026-12-25.
-2. In Terminal, go to the project folder and add the models:
-     sh tools/add_models.sh ~/Downloads/PrimateFlow_models_macaque_fine_v1.zip
-   Several packages can be given at once. Use the script instead of copying by hand:
-   the two detector files share one set of weights, and the script restores the second.
-3. Open PrimateFlow.xcodeproj, select "My Mac" and press Cmd-R. Set your own team
+Easiest: open https://testflight.apple.com/join/EhZYJyAr on the Mac and install the beta with
+Apple's TestFlight app. Then go to 3.2. To build it from source instead:
+
+1. Install the download tool (pip install -U huggingface_hub), then get the app and
+   the models. The marmoset and face models are optional. Each page asks you to
+   confirm the terms once; after that, run hf auth login before downloading:
+     hf download seesaw112233/PrimateFlow --local-dir PrimateFlow
+     hf download seesaw112233/PrimateFlow-macaque --include "coreml/fine/*" --local-dir PrimateFlow-macaque
+     hf download seesaw112233/PrimateFlow-marmoset --include "coreml/fine/*" --local-dir PrimateFlow-marmoset
+     hf download seesaw112233/PrimateFlow-face --include "coreml/*" --local-dir PrimateFlow-face
+   coreml/fine = large models, coreml/fast = small models. Each model page says which
+   sets are there.
+2. Put the models into the project:
+     sh PrimateFlow/app/tools/add_models.sh PrimateFlow-macaque/coreml/fine PrimateFlow-marmoset/coreml/fine PrimateFlow-face/coreml
+   Use the script instead of copying by hand: it gives the files the names the app needs.
+3. Open PrimateFlow/app/PrimateFlow.xcodeproj, select "My Mac" and press Cmd-R. Set your own team
    under Signing & Capabilities if Xcode asks for it.
 4. After changing models, clean first (Shift-Cmd-K), then run again.
 
@@ -123,11 +131,18 @@ MarmoPose project folders.
 
 - Fine = large models, every frame. Fast = small models, monkeys looked for in every
   5th frame by default.
-- "Run on" (Models page): with older model packages the Neural Engine was about 4 times
-  faster than the GPU, but placed the body 30 to 40 mm off. Use the GPU for results. The
-  _v1 packages were rewritten to avoid this; that has not been confirmed on a Mac yet.
-- To measure speed and error on your own Mac:
-     sh tools/model_speed.sh <package.zip> [more.zip]
+- "Run on" (Models page, or the speed settings): if the model version ends in "-ane1", the
+  app uses the Neural Engine. Other versions must run on the GPU, which is then the
+  default: in a test on an Apple M4, the Neural Engine placed marmosets 19 to 26 cm off,
+  because one layer of the 3D model is compiled wrongly there.
+- Frames per second on one Apple M4, one animal, without the time to read the video
+  (looking for monkeys in every frame / in every 5th frame):
+    fast, Neural Engine  98 / 250      fast, GPU  33 / 73
+    fine, Neural Engine  32 / 104      fine, GPU   6 / 15
+- Fine macaque models on video that is not 16:9: use the GPU. The Neural Engine moved 2D
+  keypoints by 14 pixels on average in our test image.
+- For 3D pose, behaviour and many videos, fast is a good choice for marmosets. For exact
+  2D keypoints use fine.
 
 
 ## 4. Tutorial: Python
@@ -221,15 +236,14 @@ Example: share of time per macaque behaviour, without the overlapping rows
 
 ## 6. Accuracy
 
-All figures are for the large (fine) models. There are no final results for the fast
-models yet, and no published speed measurements on a Mac. "After alignment" means PA-MPJPE:
-position, rotation and scale differences are removed before the joints are compared.
+Figures are for the large (fine) models unless a table says otherwise. "After alignment" means PA-MPJPE: position,
+rotation and scale differences are removed before the joints are compared.
 
 ### Pose
 
 | Test                                                        | Result          |
 |-------------------------------------------------------------|-----------------|
-| Macaque 3D joints, BigMaQ, one monkey not used in training  | about 22 mm (a) |
+| Macaque 3D joints, BigMaQ, one monkey not used in training  | 20.6 mm (a)     |
 | Macaque 3D joints, OpenMonkeyStudio, batches not trained on | 49 mm (b)       |
 | Both macaques found, overlap 30 % or more, BigMaQ enclosure | 79 % (c)        |
 | Marmoset 3D joints, whole body in view                      | 13.3 mm (d)     |
@@ -248,6 +262,35 @@ position, rotation and scale differences are removed before the joints are compa
 (e) Most reference points came from another model. On the 13 faces checked by people the
     error was 3.5 %.
 
+### Macaque, fine and fast models
+
+| Test                                                  | Fine    | Fast    |
+|-------------------------------------------------------|---------|---------|
+| 3D joint error, monkey C, nothing in front            | 20.6 mm | 22.8 mm |
+| 3D joint error, monkey C, another monkey in front     | 27.8 mm | 28.9 mm |
+| 3D joint error, 126 real clips with several monkeys   | 33 mm   | 35 mm   |
+| Same clips, lying monkeys                             | 53 mm   | 58 mm   |
+| Both macaques found, overlap 30 % or more             | 79 %    | 78 %    |
+| 2D keypoint mAP50-95, validation images, not BigMaQ   | 0.699   | 0.677   |
+
+The clips were not used in training, but share its enclosure. About 20 mm of their error
+comes from different joint definitions in the reference. The fast models looked for
+monkeys in every 5th frame in the clips.
+
+### Marmoset, fine and fast models
+
+| Test                                         | Fine    | Fast    |
+|----------------------------------------------|---------|---------|
+| 3D joint error, whole body in view           | 13.3 mm | 13.6 mm |
+| 3D joint error, close-ups and cage bars      | 17.3 mm | 17.9 mm |
+| Marmosets found, simulated close-ups, bars   | 89 %    | 88 %    |
+| Marmosets found, DeepLabCut images           | 76 %    | 72 %    |
+| 2D keypoints right, first validation set     | 89 %    | 82 %    |
+| 2D keypoints right, second validation set    | 84 %    | 78 %    |
+
+The fast models lose most on the limbs in 2D. The 2D test looked for animals in every
+frame; in the app, the fast set fills in the points of the frames between detections.
+
 ### Macaque social behaviour, one camera, BigMaQ clips
 
 | Behaviour | Reported bouts that are right | Real cases found |
@@ -258,6 +301,8 @@ position, rotation and scale differences are removed before the joints are compa
 | pass      | 40 %                          | 75 %             |
 
 Grooming is therefore undercounted: two thirds of the real cases are missed.
+The table is for the fine models. With the fast models and their own thresholds, groom is
+73 % right and 52 % found, present 38/70 %, pass 42/69 %, avoid 69/42 %.
 
 ### Head direction, one camera
 
@@ -323,14 +368,18 @@ Sources:
   3D digital twin     https://nakaelab.github.io/marmoset-digital-twin/dataset.html
   PrimateFace         https://doi.org/10.5281/zenodo.24690050
 
-The release will contain models and code, not training images or annotations. Get the
-data from its owners.
+The release contains models and code, not training images or annotations. Get the data
+from its owners.
 
 
 ## 9. License and citation
 
-Planned license for weights and code: AGPL-3.0, because the detectors and the backbone of
-the large 3D models derive from Ultralytics YOLO26.
+License: the apps, the Python code, this tutorial, the body models and the behavior
+maps are CC BY-NC 4.0: free for research and teaching with attribution, no commercial
+use, and no commercial license is offered. The detectors, the face model and the large
+3D models derive from Ultralytics YOLO26 and stay under AGPL-3.0, as Ultralytics
+requires: whoever builds a product on them must publish its complete source under
+AGPL-3.0.
 
 Training data notice: BigMaQ is limited to non-commercial research and education,
 macaque3Dpose is CC BY-NC 4.0, and OpenMonkeyStudio states no license. Anyone
@@ -341,7 +390,8 @@ PrimateFlow is for research. It is not for clinical or welfare decisions without
 review.
 
 There is no paper or DOI yet. Until there is one, cite the software name, the build
-number, this URL and the access date, and cite the datasets above.
+number, the address of the web page (top of this file) and the access date, and cite the
+datasets above.
 
 
 ## 10. Notes for AI assistants
@@ -359,7 +409,7 @@ number, this URL and the access date, and cite the datasets above.
   Numbers swap between animals: enter the number of animals, then correct them in
     "Who is who".
   Video does not open: convert it to H.264 mp4.
-  Body shifted in 3D: switch "Run on" to GPU and analyse again.
+  Body shifted in 3D: switch "Run on" to GPU and analyse again (section 3.5).
   Behaviour shares above 100 %: overlapping rows were added; see section 5.
 - PrimateFlow is for monkeys. For mice and rats, see RodentFlow by the same author:
   https://seesaw-earth.github.io/RodentFlow/
