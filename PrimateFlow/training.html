@@ -1,0 +1,945 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PrimateFlow: the data and how the models were trained</title>
+<meta name="title-en" content="PrimateFlow: the data and how the models were trained">
+<meta name="title-zh" content="PrimateFlow：数据来源和训练过程">
+<meta name="description" content="The 11 datasets behind PrimateFlow, with thanks to their authors, and the full training record: data amounts, settings, results and what did not work.">
+<link rel="canonical" href="https://seesaw-earth.github.io/PrimateFlow/training.html">
+<meta property="og:title" content="PrimateFlow: the data and how the models were trained">
+<meta property="og:description" content="The 11 datasets behind PrimateFlow, with thanks to their authors, and the full training record: data amounts, settings, results and what did not work.">
+<meta property="og:url" content="https://seesaw-earth.github.io/PrimateFlow/training.html">
+<meta property="og:image" content="https://seesaw-earth.github.io/PrimateFlow/icon.png">
+<link rel="icon" href="icon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="stylesheet" href="style.css">
+<script src="lang.js"></script>
+</head>
+<body>
+<header class="top"><div class="wrap bar">
+  <a class="brand" href="./"><img src="icon.png" alt="" width="34" height="34">PrimateFlow</a>
+  <nav aria-label="PrimateFlow">
+    <a href="guide.html"><span lang="en">Guide</span><span lang="zh-Hans">使用与规则</span></a>
+    <a href="training.html" aria-current="page"><span lang="en">Data and training</span><span lang="zh-Hans">数据与训练</span></a>
+    <a href="support.html"><span lang="en">Support</span><span lang="zh-Hans">技术支持</span></a>
+    <a href="privacy.html"><span lang="en">Privacy</span><span lang="zh-Hans">隐私</span></a>
+    <span class="lang" role="group" aria-label="Language"><button type="button" data-l="en">EN</button><button type="button" data-l="zh">中文</button></span>
+  </nav>
+</div></header>
+<main class="wrap record"><section>
+<h1><span lang="en">The data, and how the models were trained</span><span lang="zh-Hans">数据来源，以及模型是怎么练出来的</span></h1>
+<h2 id="thanks"><span lang="en">Thank you to the teams behind the data</span><span lang="zh-Hans">感谢提供数据的团队</span></h2>
+<p class="lead" lang="en">PrimateFlow exists because these teams filmed, labeled and shared their animals’ data. Thank you. If you use PrimateFlow in a study, please cite the datasets behind the models you use as well.</p>
+<p class="lead" lang="zh-Hans">没有这些团队拍摄、标注并公开的数据，就没有 PrimateFlow。谢谢你们。在研究里使用 PrimateFlow 时，也请引用你所用模型背后的数据库。</p>
+<div class="table"><table class="thanks">
+    <thead><tr><th scope="col"><span lang="en">Dataset</span><span lang="zh-Hans">数据库</span></th><th scope="col"><span lang="en">Authors and paper</span><span lang="zh-Hans">作者和论文</span></th><th scope="col"><span lang="en">What PrimateFlow learned from it</span><span lang="zh-Hans">PrimateFlow 用它学了什么</span></th><th scope="col"><span lang="en">Terms</span><span lang="zh-Hans">条款</span></th></tr></thead>
+    <tbody>
+<tr class="grp"><th scope="colgroup" colspan="4"><span lang="en">Macaque</span><span lang="zh-Hans">猕猴</span></th></tr>
+<tr><th scope="row"><a href="https://github.com/martinivis/BigMaQ"><strong>BigMaQ</strong></a></th><td>Martini, Lappe, Bognár, Vogels & Giese<br><a href="https://doi.org/10.48550/arxiv.2602.19874">ICLR 2026</a></td><td><span lang="en">Main source of the 3D training: 16-camera videos, and the mesh and joint tree of the macaque body</span><span lang="zh-Hans">3D 训练的主要来源：16 台相机的录像，以及猕猴身体的网格和关节树</span></td><td><span lang="en">Research and education only; no redistribution. Mesh: MIT</span><span lang="zh-Hans">只限研究和教育，不得再分发；网格为 MIT</span></td></tr>
+<tr><th scope="row"><a href="https://zenodo.org/records/15195510"><strong>macaque3Dpose</strong></a></th><td>Matsumoto, Kaneko et al.<br><a href="https://doi.org/10.1126/sciadv.adn1355">Science Advances 2025</a></td><td><span lang="en">Detector and 2D training of the 3D model</span><span lang="zh-Hans">检测模型，以及 3D 模型的 2D 训练</span></td><td>CC BY-NC 4.0</td></tr>
+<tr><th scope="row"><a href="https://www.pri.kyoto-u.ac.jp/datasets/macaquepose/"><strong>MacaquePose</strong></a></th><td>Labuguen et al.<br><a href="https://doi.org/10.3389/fnbeh.2020.581154">Frontiers in Behavioral Neuroscience 2021</a></td><td><span lang="en">Detector (12,500 images) and 2D training of the 3D model</span><span lang="zh-Hans">检测模型（12,500 张图），以及 3D 模型的 2D 训练</span></td><td><span lang="en">Annotations CC BY 4.0; images CC BY 2.0</span><span lang="zh-Hans">标注 CC BY 4.0；图片 CC BY 2.0</span></td></tr>
+<tr><th scope="row"><a href="https://github.com/AlexTheBad/AP-10K"><strong>AP-10K</strong></a></th><td>Yu, Xu, Zhang, Zhao, Guan & Tao<br><a href="https://doi.org/10.48550/arxiv.2108.12617">NeurIPS Datasets and Benchmarks 2021</a></td><td><span lang="en">Its primate images, for the detector and 2D training</span><span lang="zh-Hans">其中的灵长类图片，用于检测模型和 2D 训练</span></td><td>CC BY 4.0</td></tr>
+<tr><th scope="row"><a href="https://github.com/OpenMonkeyStudio/OMS_Data"><strong>OpenMonkeyStudio</strong></a></th><td>Bala et al.<br><a href="https://doi.org/10.1038/s41467-020-18441-5">Nature Communications 2020</a></td><td><span lang="en">3D training in a second enclosure</span><span lang="zh-Hans">第二个笼舍的 3D 训练</span></td><td><span lang="en">No license stated</span><span lang="zh-Hans">没有写明许可</span></td></tr>
+<tr class="grp"><th scope="colgroup" colspan="4"><span lang="en">Marmoset</span><span lang="zh-Hans">狨猴</span></th></tr>
+<tr><th scope="row"><a href="https://zenodo.org/records/19814822"><strong>marmo3Dpose</strong></a></th><td>Kaneko, Matsumoto et al.<br><a href="https://doi.org/10.1016/j.cub.2024.05.033">Current Biology 2024</a></td><td><span lang="en">Detector and 2D training of the 3D model</span><span lang="zh-Hans">检测模型，以及 3D 模型的 2D 训练</span></td><td>CC BY 4.0</td></tr>
+<tr><th scope="row"><a href="https://zenodo.org/records/14672425"><strong>Marmoset3K</strong></a></th><td>Chaoqun Cheng<br><a href="https://doi.org/10.5281/zenodo.14672425">Zenodo 2025</a></td><td><span lang="en">Detector and 2D training of the 3D model</span><span lang="zh-Hans">检测模型，以及 3D 模型的 2D 训练</span></td><td>CC BY 4.0</td></tr>
+<tr><th scope="row"><a href="https://zenodo.org/records/5849371"><strong>DeepLabCut marmoset benchmark</strong></a></th><td>Lauer et al.<br><a href="https://doi.org/10.1038/s41592-022-01443-0">Nature Methods 2022</a></td><td><span lang="en">Detector</span><span lang="zh-Hans">检测模型</span></td><td>CC BY 4.0</td></tr>
+<tr><th scope="row"><a href="https://huggingface.co/datasets/makuda/MC-Marmo"><strong>MC-Marmo</strong></a></th><td>Faculty of Medicine, Chulalongkorn University, and Mahidol University<br>Hugging Face 2026</td><td><span lang="en">Detector, boxes only</span><span lang="zh-Hans">检测模型，只用了框</span></td><td>CC BY 4.0</td></tr>
+<tr><th scope="row"><a href="https://nakaelab.github.io/marmoset-digital-twin/dataset.html"><strong>3D digital twin marmoset</strong></a></th><td>Iwata, Kaneko, …, Nakae<br><a href="https://doi.org/10.64898/2026.06.07.730757">bioRxiv 2026</a></td><td><span lang="en">All real images for the marmoset 3D model, and its body mesh</span><span lang="zh-Hans">狨猴 3D 模型的全部真实图片，以及它的身体网格</span></td><td>CC BY 4.0</td></tr>
+<tr class="grp"><th scope="colgroup" colspan="4"><span lang="en">Face</span><span lang="zh-Hans">面部</span></th></tr>
+<tr><th scope="row"><a href="https://doi.org/10.5281/zenodo.24690050"><strong>PrimateFace</strong></a></th><td>Parodi et al.<br><a href="https://doi.org/10.1101/2025.08.12.669927">bioRxiv 2025, data on Zenodo 2026</a></td><td><span lang="en">Face model, 34,623 openly licensed images</span><span lang="zh-Hans">面部模型，34,623 张开放许可的图片</span></td><td><span lang="en">Annotations CC BY 4.0; each image keeps its own license</span><span lang="zh-Hans">标注 CC BY 4.0；每张图片保留自己的许可</span></td></tr>
+    </tbody></table></div>
+<p class="small muted" lang="en">The marmoset models started from the macaque models, so they build on the macaque datasets too. PrimateFlow contains no training images or annotations; please get the data from its owners. This thanks does not mean that the dataset authors endorse PrimateFlow.</p>
+<p class="small muted" lang="zh-Hans">狨猴模型是从猕猴模型接着练的，所以也建立在猕猴数据之上。PrimateFlow 不包含任何训练图片或标注，请向数据的作者获取。这里的鸣谢不代表数据库作者为 PrimateFlow 背书。</p>
+<p class="small muted" lang="en">We also thank the authors of <a href="https://github.com/ultralytics/ultralytics">Ultralytics YOLO26</a>, <a href="https://huggingface.co/timm/hgnetv2_b4.ssld_stage2_ft_in1k">HGNetV2 in timm</a> and <a href="https://github.com/facebookresearch/sam2">SAM 2.1</a>, which the training uses.</p>
+<p class="small muted" lang="zh-Hans">同样感谢训练中用到的 <a href="https://github.com/ultralytics/ultralytics">Ultralytics YOLO26</a>、<a href="https://huggingface.co/timm/hgnetv2_b4.ssld_stage2_ft_in1k">timm 里的 HGNetV2</a> 和 <a href="https://github.com/facebookresearch/sam2">SAM 2.1</a> 的作者。</p>
+<h2 id="short"><span lang="en">The training in six steps</span><span lang="zh-Hans">六步看懂训练过程</span></h2>
+<ol class="how train">
+    <li><h3><span lang="en">Find the monkey</span><span lang="zh-Hans">找到猴子</span></h3>
+      <p lang="en">Started from the official YOLO26x model for human pose. It learned from about 15,500 images of MacaquePose, macaque3Dpose and AP-10K, then from 12,000 composites in which one monkey hides part of another.</p>
+<p lang="zh-Hans">从官方的人体姿态模型 YOLO26x 开始，先学 MacaquePose、macaque3Dpose 和 AP-10K 的约 15,500 张图，再学 12,000 张一只猴挡住另一只的合成图。</p></li>
+    <li><h3><span lang="en">Compute the 3D answers</span><span lang="zh-Hans">算出 3D 答案</span></h3>
+      <p lang="en">Nobody marked these by hand. The detector found the joints in each of BigMaQ’s 16 cameras, we triangulated them, and fitted a body model to them.</p>
+<p lang="zh-Hans">这些答案不是人工标的。检测模型在 BigMaQ 的 16 台相机里分别找出关节，再三角定位成 3D 点，最后套上身体模型。</p></li>
+    <li><h3><span lang="en">Learn 3D from one camera</span><span lang="zh-Hans">学会用一台相机看 3D</span></h3>
+      <p lang="en">The macaque 3D model was trained in four rounds: three BigMaQ monkeys and rendered images, four more monkeys, OpenMonkeyStudio, and overlapping monkeys. One monkey was never trained on; it was used to choose the model and to test it.</p>
+<p lang="zh-Hans">猕猴 3D 模型练了四轮：三只 BigMaQ 的猴加渲染图，再加四只猴，再加 OpenMonkeyStudio，最后加互相遮挡的猴。有一只猴从不参与训练，只用来挑选模型和测试。</p></li>
+    <li><h3><span lang="en">Move to marmosets</span><span lang="zh-Hans">迁移到狨猴</span></h3>
+      <p lang="en">The marmoset models continued from the macaque models, with the four marmoset detector sets, and for 3D with 30,222 real images of two digital twin animals and 40,000 rendered ones.</p>
+<p lang="zh-Hans">狨猴模型从猕猴模型接着练：检测用四套狨猴数据，3D 用数字孪生数据里两只狨猴的 30,222 张真实图片和 40,000 张渲染图。</p></li>
+    <li><h3><span lang="en">Teach small, fast models</span><span lang="zh-Hans">教出又小又快的模型</span></h3>
+      <p lang="en">The fast models learned from the same data and from the outputs of the large models. They run in the iPhone and iPad app.</p>
+<p lang="zh-Hans">快速版用同样的数据，同时跟着大模型的输出学。iPhone 和 iPad App 用的就是它们。</p></li>
+    <li><h3><span lang="en">Learn faces</span><span lang="zh-Hans">学会看脸</span></h3>
+      <p lang="en">A separate model started from YOLO26m and trained for 100 epochs on the openly licensed images of PrimateFace.</p>
+<p lang="zh-Hans">另一个模型从 YOLO26m 开始，用 PrimateFace 里开放许可的图片练了 100 轮。</p></li>
+  </ol>
+<h2 id="record"><span lang="en">The full record</span><span lang="zh-Hans">完整记录</span></h2>
+<div lang="en">
+<p>This page explains how each released model was made: what it started from, the data, the settings, how the released checkpoint was chosen, and what did not work. Training images and annotations are not included. Get each dataset from its owner first; the model pages list sources and terms.</p>
+<h2>1. Overview</h2>
+<p>There are nine networks. Each species has a detector and a 3D model, both in a fine and a fast version, and there is one face model.</p>
+<p>Each line is one chain of training, from left to right.</p>
+<ol>
+<li><strong>Macaque detector:</strong> official YOLO26x-pose → step 1 → <strong>fine</strong> (adds overlapping monkeys)</li>
+<li><strong>Macaque 3D:</strong> macaque detector, step 1, as backbone → v1 → v2 → v3 → <strong>fine</strong> (adds overlapping monkeys)</li>
+<li><strong>Marmoset detector:</strong> macaque detector → v1 → <strong>fine</strong> (v2)</li>
+<li><strong>Marmoset 3D:</strong> macaque 3D → v1 → <strong>fine</strong> (v2)</li>
+<li><strong>Fast versions:</strong> official YOLO26s-pose and ImageNet HGNetV2-B4, taught by the fine models</li>
+<li><strong>Face:</strong> official YOLO26m-pose → face model</li>
+</ol>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Released model</th>
+<th>Starts from</th>
+<th>Hardware</th>
+<th>Length</th>
+<th>Image size</th>
+<th>Batch</th>
+<th>Learning rate</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Macaque detector, step 1</td>
+<td>official YOLO26x-pose</td>
+<td>4 × B200</td>
+<td>80 epochs, about 0.6 h</td>
+<td>640</td>
+<td>128</td>
+<td>Ultralytics automatic</td>
+</tr>
+<tr>
+<td><strong>Macaque detector, fine</strong></td>
+<td>step 1</td>
+<td>4 × B200</td>
+<td>12 epochs</td>
+<td>960</td>
+<td>96</td>
+<td>1e-4, AdamW</td>
+</tr>
+<tr>
+<td>Macaque 3D v1, v2</td>
+<td>macaque detector as backbone</td>
+<td>4 × B200</td>
+<td>30,000 steps</td>
+<td>288</td>
+<td>256 per GPU</td>
+<td>6e-4</td>
+</tr>
+<tr>
+<td>Macaque 3D v3</td>
+<td>v2</td>
+<td>4 × B200</td>
+<td>12,000 steps, 1 h 21 min</td>
+<td>288</td>
+<td>256 per GPU</td>
+<td>3e-4</td>
+</tr>
+<tr>
+<td><strong>Macaque 3D, fine</strong></td>
+<td>v3</td>
+<td>4 × B200</td>
+<td>4,000 steps</td>
+<td>288</td>
+<td>256 per GPU</td>
+<td>2e-4</td>
+</tr>
+<tr>
+<td>Marmoset detector v1</td>
+<td>macaque detector</td>
+<td>1 × B200</td>
+<td>40 epochs</td>
+<td>960</td>
+<td>32</td>
+<td>Ultralytics automatic</td>
+</tr>
+<tr>
+<td><strong>Marmoset detector, fine (v2)</strong></td>
+<td>v1</td>
+<td>1 × B200</td>
+<td>20 epochs</td>
+<td>960</td>
+<td>32</td>
+<td>Ultralytics automatic</td>
+</tr>
+<tr>
+<td>Marmoset 3D v1</td>
+<td>macaque 3D</td>
+<td>1 × B200</td>
+<td>12,000 steps</td>
+<td>288</td>
+<td>256</td>
+<td>3e-4</td>
+</tr>
+<tr>
+<td><strong>Marmoset 3D, fine (v2)</strong></td>
+<td>v1</td>
+<td>1 × B200</td>
+<td>8,000 steps</td>
+<td>288</td>
+<td>256</td>
+<td>1.5e-4</td>
+</tr>
+<tr>
+<td><strong>Macaque detector, fast</strong></td>
+<td>official YOLO26s-pose</td>
+<td>2 × B200</td>
+<td>about 3 million images seen</td>
+<td>960</td>
+<td>128</td>
+<td>Ultralytics automatic</td>
+</tr>
+<tr>
+<td><strong>Macaque 3D, fast</strong></td>
+<td>ImageNet HGNetV2-B4, decoder from the fine model</td>
+<td>4 × B200</td>
+<td>40,000 steps</td>
+<td>288</td>
+<td>256 per GPU</td>
+<td>6e-4</td>
+</tr>
+<tr>
+<td><strong>Marmoset detector, fast</strong></td>
+<td>official YOLO26s-pose</td>
+<td>1 × B200</td>
+<td>about 1.5 million images seen</td>
+<td>960</td>
+<td>64</td>
+<td>Ultralytics automatic</td>
+</tr>
+<tr>
+<td><strong>Marmoset 3D, fast</strong></td>
+<td>ImageNet HGNetV2-B4, decoder from the fine model</td>
+<td>1 × B200</td>
+<td>24,000 steps</td>
+<td>288</td>
+<td>256</td>
+<td>6e-4</td>
+</tr>
+<tr>
+<td><strong>Face</strong></td>
+<td>official YOLO26m-pose</td>
+<td>1 GPU</td>
+<td>100 epochs</td>
+<td>640</td>
+<td>64</td>
+<td>Ultralytics automatic</td>
+</tr>
+</tbody>
+</table></div>
+<p>Bold rows are released. Epochs, batch sizes and learning rates are the values set in the scripts of this repository; the scripts are the reference if you find a difference. Batch sizes for detectors are totals over all GPUs.</p>
+<h2>2. Detectors</h2>
+<p><strong>One list of points for all datasets.</strong> Datasets mark different points. Everything is converted to one list of 27 points (<code>primate/schema.py</code>). The first 17 follow the COCO order. A point that a dataset does not mark is left out of the loss for its images. Without this, the standard loss would teach the network that unmarked points are "not visible". Only the first 17 points are trained well enough to use, plus the tail tip for marmosets.</p>
+<p><strong>Start from human pose.</strong> The whole keypoint branch of the official model is copied into the 27-point model, so the first 17 points begin as good as in the human model (<code>transplant</code> in <code>primate/train_yolo26.py</code>).</p>
+<p><strong>Macaque, step 1.</strong> 12,500 images from MacaquePose, 2,228 from macaque3Dpose and 756 primate images from AP-10K. Each dataset's share follows the square root of its size, and small sets are repeated at most 4 times. Augmentation: rotation up to 30°, scale 0.5, mosaic 0.7, a few upside-down images, because monkeys hang.</p>
+<p><strong>Macaque, step 2: overlapping monkeys.</strong> Step 1 often found only one of two overlapping monkeys. We cut monkeys out of single-monkey BigMaQ frames with SAM 2.1 and placed them into other frames of the same fixed camera, at a matching distance and size, so that one hides part of the other (12,000 composites). Real clips with several monkeys were kept for testing only.</p>
+<p><strong>Marmoset v1.</strong> marmo3Dpose, Marmoset3K and MC-Marmo (boxes only).</p>
+<p><strong>Marmoset v2.</strong> Adds 14,000 close-up and half-body crops, 60% of them with drawn cage bars; the DeepLabCut marmoset images, with boxes filled in by v1; and 8,000 macaque images.</p>
+<h2>3. 3D models</h2>
+<p><strong>Network.</strong> The input is a square crop, 1.2 times the longer side of the box. A backbone gives image features at 1/16 and 1/32 scale. A 4-layer transformer decoder with one body query and 27 point queries predicts joint rotations, bone lengths, body size, distance to the camera and 2D points. A body model turns these into a skeleton and a mesh (<code>primate/primate_hmr.py</code>, <code>primate/macaque_body.py</code>). The layout follows the idea of InstantHMR.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th></th>
+<th>Fine</th>
+<th>Fast</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Backbone</td>
+<td>the trained macaque YOLO26x, 52.6M parameters</td>
+<td>HGNetV2-B4, 13.6M</td>
+</tr>
+<tr>
+<td>Whole 3D model</td>
+<td>70.7M parameters, 39.3 GFLOPs</td>
+<td>32.5M, 12.1 GFLOPs</td>
+</tr>
+<tr>
+<td>Detector</td>
+<td>58.5M parameters, 263.5 GFLOPs</td>
+<td>11.1M, 34.7 GFLOPs</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Each batch.</strong> Half of the samples have 3D answers and half have only 2D points (macaque3Dpose and MacaquePose for macaques; marmo3Dpose and Marmoset3K for marmosets). Within each half, shares follow the square root of dataset size. Augmentation covers color casts, infrared-like gray, bars, blocks that hide body parts, low resolution, blur, noise and JPEG artifacts.</p>
+<p><strong>Loss.</strong> 2D points (classification along x and y, plus distance), points projected back into the image, 3D joints, mesh vertices, joint rotations, body orientation, bone lengths and size, and a weak prior toward normal poses. 3D errors are measured in the monkey's own coordinates. When we measured them in camera coordinates, the network twisted the limbs to make up for a wrong body orientation, and the loss stopped falling.</p>
+<p><strong>Optimizer.</strong> AdamW, weight decay 0.05, one-cycle schedule with 5% warm-up, gradient clipping at 1.0, bfloat16. A pretrained backbone gets 0.3 times the learning rate. The released weights are a moving average (0.9998).</p>
+<h3>Where the macaque 3D answers come from</h3>
+<ol>
+<li><strong>Joints.</strong> BigMaQ does not mark left and right hips, and its elbow and wrist points are not at the joint centers. So our detector found 17 joints in each of the 16 cameras, and we triangulated them. <strong>These 3D answers are computed, not marked by people.</strong></li>
+<li><strong>Skeleton.</strong> Bone lengths were measured from these joints and averaged over four monkeys. The mesh and joint tree come from the BigMaQ repository (MIT).</li>
+<li><strong>Full pose.</strong> The body model was fitted to the triangulated joints. Poor fits were dropped.</li>
+<li><strong>Rendered images.</strong> The mesh was rendered with real poses, camera directions, coat colors and empty enclosures (80% real poses, 20% random).</li>
+</ol>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Version</th>
+<th>3D training data</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>v1</td>
+<td>BigMaQ monkeys H, J, L and rendered images</td>
+<td>Stopped improving after 6,000 to 10,000 steps</td>
+</tr>
+<tr>
+<td>v2</td>
+<td>Adds monkeys N, O, G, T: 132,000 real and 80,000 rendered images</td>
+<td>Better on the held-out monkey; error doubles in a new enclosure</td>
+</tr>
+<tr>
+<td>v3</td>
+<td>Adds OpenMonkeyStudio batches 9, 9a, 9b, 11, processed the same way</td>
+<td>Better in a new enclosure</td>
+</tr>
+<tr>
+<td><strong>Released</strong></td>
+<td>Adds 40,000 composites with one monkey hiding another, and 12,000 rendered social scenes</td>
+<td>Better when monkeys overlap</td>
+</tr>
+</tbody>
+</table></div>
+<p>Monkey C and OpenMonkeyStudio batches 7 and 10 were never used for training.</p>
+<h3>Marmoset 3D</h3>
+<ul>
+<li><strong>Real images:</strong> 30,222 images of two animals (cj425 and cj611) from the 8-camera recordings of the 3D digital twin marmoset (Iwata et al. 2026). The 3D points were computed by the authors of that dataset, not marked by people. We fitted our marmoset body to them and dropped poor fits.</li>
+<li><strong>Rendered images:</strong> 40,000.</li>
+<li><strong>Body:</strong> the mesh of Iwata et al., re-rigged to the joint tree of the macaque model. A marmoset is 0.34 times the size of a macaque, so 3D losses are scaled up by that factor.</li>
+<li><strong>v2:</strong> half of the training samples are turned into close-ups with bars and black edges.</li>
+<li><strong>Known flaw:</strong> five recordings, about 310 images or 1%, have cameras that are 3 to 12 frames out of step. We did not retrain for this.</li>
+</ul>
+<h2>4. Fast versions</h2>
+<p>The small models learn from the same data as the large ones, and also from the large models.</p>
+<ul>
+<li><strong>Detector:</strong> the usual loss, plus matching the features of the large detector (built into Ultralytics 8.4.254).</li>
+<li><strong>3D:</strong> decoder and output layers start from the large model, and only the backbone and its projection start fresh. The large model sees the clean image; the small one sees the same image with noise, blur and blocks. The small model copies features, 2D points, 3D joints, mesh, rotations, size and distance.</li>
+<li><strong>When not to trust the teacher:</strong> the teacher's pose is projected into the image and compared with the marked points. Up to 6% of half the crop size it counts fully; from 20% on it is ignored. Images with real 3D answers follow those first.</li>
+</ul>
+<p>This gives images without 3D answers, mostly from other places, a 3D target as well.</p>
+<h2>5. Face model</h2>
+<p>PrimateFace v1.0.0, only the 34,623 openly licensed images. Faces without landmarks train the box only. The default tolerance for 68 points (1/68) was so strict that training got no signal at the start, so we set it to 0.04. Open mouth and yawn in the app are fixed thresholds on the points, not a trained classifier.</p>
+<h2>6. Choosing the released checkpoint</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Model</th>
+<th>Chosen by</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Detectors, face</td>
+<td>Best validation score during training (Ultralytics)</td>
+</tr>
+<tr>
+<td>Macaque 3D, fine</td>
+<td>Lowest 3D error on monkey C, without and with another monkey in front; step 2,000 of 4,000</td>
+</tr>
+<tr>
+<td>Macaque 3D v3</td>
+<td>Step 1,000 of 12,000. Later steps were no better in the new enclosure</td>
+</tr>
+<tr>
+<td>Marmoset 3D, fine</td>
+<td>Lowest 3D error on four held-out recordings; step 6,000 of 8,000</td>
+</tr>
+<tr>
+<td>Fast 3D models</td>
+<td>Lowest 3D error on the same validation images as their teachers</td>
+</tr>
+</tbody>
+</table></div>
+<p>Monkey C was therefore used both to choose and to report. Its scores are slightly optimistic.</p>
+<h2>7. Results</h2>
+<p>3D errors are mean joint errors after position, rotation and size are aligned (PA-MPJPE).</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Macaque</th>
+<th>Fine</th>
+<th>Fast</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Monkey C, nothing in front</td>
+<td>20.6 mm</td>
+<td>22.8 mm</td>
+</tr>
+<tr>
+<td>Monkey C, another monkey pasted in front</td>
+<td>27.8 mm</td>
+<td>28.9 mm</td>
+</tr>
+<tr>
+<td>Real clips with several monkeys, 126 actions</td>
+<td>33 mm</td>
+<td>35 mm</td>
+</tr>
+<tr>
+<td>Same clips, lying monkeys</td>
+<td>53 mm</td>
+<td>58 mm</td>
+</tr>
+<tr>
+<td>Both monkeys found when they overlap by 30% or more</td>
+<td>79%</td>
+<td>78%</td>
+</tr>
+<tr>
+<td>Keypoint mAP50-95 on the 2D validation set, not BigMaQ</td>
+<td>0.699</td>
+<td>0.677</td>
+</tr>
+</tbody>
+</table></div>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Marmoset</th>
+<th>Fine</th>
+<th>Fast</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>3D, whole body in view</td>
+<td>13.3 mm</td>
+<td>13.6 mm</td>
+</tr>
+<tr>
+<td>3D, close-up</td>
+<td>17.3 mm</td>
+<td>17.9 mm</td>
+</tr>
+<tr>
+<td>Found, DeepLabCut images</td>
+<td>76%</td>
+<td>72%</td>
+</tr>
+<tr>
+<td>2D keypoints correct, marmo3Dpose / Marmoset3K</td>
+<td>89 / 84%</td>
+<td>82 / 78%</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>Almost all of these tests share an enclosure with the training data.</strong> For macaque 3D v3 the error was about 21 mm in the familiar enclosure and about 41 mm in a new one. The released models have not been scored in a new enclosure.</li>
+<li>The real macaque clips were not used for training. Their reference poses come from the 16-camera fits supplied with BigMaQ, whose joints are defined differently; about 20 mm of the error is this difference.</li>
+<li>The marmoset 3D test has manually marked 3D points: 674 images of cj425 (480) and cj357 (194). cj425 is also in the training data, in other recordings. cj357 is not in the 3D training data; its error is 13.9 mm (fine) and 14.0 mm (fast).</li>
+</ul>
+<h2>8. What we learned</h2>
+<ol>
+<li><strong>New places matter more than more monkeys.</strong> Going from three to seven monkeys helped only in the same enclosure.</li>
+<li><strong>More steps on the same data did not help.</strong> The best checkpoint often came early.</li>
+<li><strong>Compare joints only when they are defined the same way.</strong> OpenMonkeyStudio's own labels differ from our joint centers by 46 to 52 mm.</li>
+<li><strong>Pasting monkeys over each other works.</strong> Finding both of two strongly overlapping monkeys rose from 52% to 79%.</li>
+<li><strong>Close-ups must be in the training data.</strong> For marmosets this raised detection in close-ups from 52% to 89%.</li>
+</ol>
+<h2>9. Core ML</h2>
+<p><code>primate/export_release.py build --format coreml</code> and <code>face/face_export.py</code>, with coremltools 9.0 and PyTorch 2.7.0. Weights are compressed to 8 bits, output layers to 16 bits. Attention is rewritten in a form that Apple's GPU compiler accepts.</p>
+<p>On an M4 Mac, the Neural Engine computed one decoder layer wrongly and placed bodies 11 to 30 cm off. Cutting the 3D model in two before the decoder fixes this without retraining. Versions ending in <code>-ane1</code> have this fix.</p>
+<h2>10. Reproduce</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Model</th>
+<th>Scripts</th>
+<th>Job script</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Macaque detector, step 1</td>
+<td><code>primate/prep_hip_data.py</code>, <code>primate/train_yolo26.py</code></td>
+<td><code>job_prep_hip.sh</code>, <code>job_train_hip.sh</code></td>
+</tr>
+<tr>
+<td>Macaque detector, fine</td>
+<td><code>primate/social_find.py</code></td>
+<td><code>job_find.sh</code></td>
+</tr>
+<tr>
+<td>Macaque 3D v1 to v3</td>
+<td><code>primate/bigmaq_pose.py</code>, <code>primate/export_bigmaq3d.py</code>, <code>primate/oms_train.py</code>, <code>primate/synth.py</code>, <code>primate/pack.py</code>, <code>primate/train_hmr.py</code></td>
+<td><code>job_hmr_train.sh</code>, <code>job_hmr_v3.sh</code></td>
+</tr>
+<tr>
+<td>Macaque 3D, fine</td>
+<td><code>primate/social_mix.py</code>, <code>primate/social_moves.py</code>, <code>primate/train_hmr.py</code></td>
+<td><code>job_social.sh</code></td>
+</tr>
+<tr>
+<td>Marmoset detector v1, v2</td>
+<td><code>primate/marmoset_sets.py</code>, <code>primate/marmoset_close.py</code>, <code>primate/train_yolo26.py</code></td>
+<td><code>job_marmoset_data.sh</code>, <code>job_marmoset_v2.sh</code></td>
+</tr>
+<tr>
+<td>Marmoset 3D v1, v2</td>
+<td><code>primate/marmoset_real.py</code>, <code>primate/synth.py</code>, <code>primate/train_hmr.py</code></td>
+<td><code>job_marmoset_hmr.sh</code>, <code>job_marmoset_v2.sh</code></td>
+</tr>
+<tr>
+<td>Fast versions</td>
+<td><code>primate/fast_find.py</code>, <code>primate/fast_hmr.py</code>, <code>primate/fast_exam.py</code></td>
+<td><code>job_fast.sh</code></td>
+</tr>
+<tr>
+<td>Face</td>
+<td><code>face/face_yolo.py</code></td>
+<td><code>face/slurm/job_face_yolo.sh</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>The marmoset behavior map is made without training: <code>behavior/embedding.py fit --twin</code>. The same script makes a map from your own exported skeletons (<code>--csv</code>).</p>
+<p><strong>Not included</strong>, because they contain or point to restricted data: the BigMaQ download script; the macaque behavior map, which stores values calculated from BigMaQ; the pose samples for the scripted behavior tests in <code>social_moves.py</code> (<code>social_base.npz</code>); and the face images used to check the face conversion. Without them the pipeline cannot be rerun with one command.</p>
+</div>
+<div lang="zh-Hans">
+<p>这一页说明每个公开的模型是怎么来的：从什么权重开始、用了哪些数据、怎么设置、怎么挑出公开的那一步，以及哪些做法没有用。这里不包含训练图片和标注，要先向各数据库的作者获取，来源和条款见各模型的说明页。</p>
+<h2>1. 总览</h2>
+<p>一共九个网络。猕猴和狨猴各有一个检测模型和一个 3D 模型，都分精细版和快速版，另有一个猴脸模型。</p>
+<p>每一行都从左边的权重接着练，粗体的“精细版”是公开的版本。</p>
+<ol>
+<li><strong>猕猴检测：</strong> 官方 YOLO26x-pose → 第一步 → <strong>精细版</strong>（加两猴重叠）</li>
+<li><strong>猕猴 3D：</strong> 用第一步的猕猴检测模型作主干 → 第一版 → 第二版 → 第三版 → <strong>精细版</strong>（加两猴重叠）</li>
+<li><strong>狨猴检测：</strong> 猕猴检测 → 第一版 → <strong>精细版</strong>（第二版）</li>
+<li><strong>狨猴 3D：</strong> 猕猴 3D → 第一版 → <strong>精细版</strong>（第二版）</li>
+<li><strong>快速版：</strong> 官方 YOLO26s-pose 和 ImageNet 的 HGNetV2-B4，由精细版当老师</li>
+<li><strong>猴脸：</strong> 官方 YOLO26m-pose → 猴脸模型</li>
+</ol>
+<div class="table"><table>
+<thead>
+<tr>
+<th>模型</th>
+<th>起点</th>
+<th>显卡</th>
+<th>练多久</th>
+<th>图片大小</th>
+<th>批量</th>
+<th>学习率</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>猕猴检测，第一步</td>
+<td>官方 YOLO26x-pose</td>
+<td>4 张 B200</td>
+<td>80 轮，约 0.6 小时</td>
+<td>640</td>
+<td>128</td>
+<td>Ultralytics 自动</td>
+</tr>
+<tr>
+<td><strong>猕猴检测，精细版</strong></td>
+<td>第一步</td>
+<td>4 张 B200</td>
+<td>12 轮</td>
+<td>960</td>
+<td>96</td>
+<td>1e-4，AdamW</td>
+</tr>
+<tr>
+<td>猕猴 3D 第一、二版</td>
+<td>猕猴检测模型作主干</td>
+<td>4 张 B200</td>
+<td>30,000 步</td>
+<td>288</td>
+<td>每卡 256</td>
+<td>6e-4</td>
+</tr>
+<tr>
+<td>猕猴 3D 第三版</td>
+<td>第二版</td>
+<td>4 张 B200</td>
+<td>12,000 步，1 小时 21 分</td>
+<td>288</td>
+<td>每卡 256</td>
+<td>3e-4</td>
+</tr>
+<tr>
+<td><strong>猕猴 3D，精细版</strong></td>
+<td>第三版</td>
+<td>4 张 B200</td>
+<td>4,000 步</td>
+<td>288</td>
+<td>每卡 256</td>
+<td>2e-4</td>
+</tr>
+<tr>
+<td>狨猴检测第一版</td>
+<td>猕猴检测</td>
+<td>1 张 B200</td>
+<td>40 轮</td>
+<td>960</td>
+<td>32</td>
+<td>Ultralytics 自动</td>
+</tr>
+<tr>
+<td><strong>狨猴检测，精细版（第二版）</strong></td>
+<td>第一版</td>
+<td>1 张 B200</td>
+<td>20 轮</td>
+<td>960</td>
+<td>32</td>
+<td>Ultralytics 自动</td>
+</tr>
+<tr>
+<td>狨猴 3D 第一版</td>
+<td>猕猴 3D</td>
+<td>1 张 B200</td>
+<td>12,000 步</td>
+<td>288</td>
+<td>256</td>
+<td>3e-4</td>
+</tr>
+<tr>
+<td><strong>狨猴 3D，精细版（第二版）</strong></td>
+<td>第一版</td>
+<td>1 张 B200</td>
+<td>8,000 步</td>
+<td>288</td>
+<td>256</td>
+<td>1.5e-4</td>
+</tr>
+<tr>
+<td><strong>猕猴检测，快速版</strong></td>
+<td>官方 YOLO26s-pose</td>
+<td>2 张 B200</td>
+<td>共看约 300 万张图</td>
+<td>960</td>
+<td>128</td>
+<td>Ultralytics 自动</td>
+</tr>
+<tr>
+<td><strong>猕猴 3D，快速版</strong></td>
+<td>ImageNet 的 HGNetV2-B4，解码器来自精细版</td>
+<td>4 张 B200</td>
+<td>40,000 步</td>
+<td>288</td>
+<td>每卡 256</td>
+<td>6e-4</td>
+</tr>
+<tr>
+<td><strong>狨猴检测，快速版</strong></td>
+<td>官方 YOLO26s-pose</td>
+<td>1 张 B200</td>
+<td>共看约 150 万张图</td>
+<td>960</td>
+<td>64</td>
+<td>Ultralytics 自动</td>
+</tr>
+<tr>
+<td><strong>狨猴 3D，快速版</strong></td>
+<td>ImageNet 的 HGNetV2-B4，解码器来自精细版</td>
+<td>1 张 B200</td>
+<td>24,000 步</td>
+<td>288</td>
+<td>256</td>
+<td>6e-4</td>
+</tr>
+<tr>
+<td><strong>猴脸</strong></td>
+<td>官方 YOLO26m-pose</td>
+<td>1 张</td>
+<td>100 轮</td>
+<td>640</td>
+<td>64</td>
+<td>Ultralytics 自动</td>
+</tr>
+</tbody>
+</table></div>
+<p>粗体的是公开的模型。轮数、批量和学习率是这个仓库里脚本设定的值，有出入时以脚本为准。检测模型的批量是所有显卡合计。</p>
+<h2>2. 检测模型</h2>
+<p><strong>所有数据用同一张点表。</strong> 各数据库标的点不一样，都先换成同一张 27 点的表（<code>primate/schema.py</code>），前 17 个是 COCO 顺序。某个数据库没标的点，在它的图上不算误差；否则官方的算法会把没标的点教成“看不见”。只有前 17 个点练得够好，狨猴再加尾尖。</p>
+<p><strong>从人体姿态起步。</strong> 把官方模型的整个关键点分支搬进 27 点的模型，所以前 17 个点一开始就和人体模型一样好（<code>primate/train_yolo26.py</code> 里的 <code>transplant</code>）。</p>
+<p><strong>猕猴第一步。</strong> MacaquePose 12,500 张、macaque3Dpose 2,228 张、AP-10K 的灵长类 756 张。各库的份额按图片数的平方根分，小库最多重复 4 次。增强：旋转最多 30°、缩放 0.5、拼图 0.7，还有少量上下翻转，因为猴子会倒挂。</p>
+<p><strong>猕猴第二步：两猴重叠。</strong> 第一步的模型在两只猴重叠时常常只找到一只。我们用 SAM 2.1 从 BigMaQ 的单猴画面里抠出猴子，按合适的远近和大小贴进同一台固定相机的另一张画面，让一只挡住另一只的一部分，共合成 12,000 张。真实的多猴片段只用来考试。</p>
+<p><strong>狨猴第一版。</strong> marmo3Dpose、Marmoset3K 和 MC-Marmo（只有框）。</p>
+<p><strong>狨猴第二版。</strong> 加了 14,000 张近拍和半身的裁剪图，其中六成画上笼栏；DeepLabCut 狨猴图，缺的框由第一版补上；还有 8,000 张猕猴图。</p>
+<h2>3. 3D 模型</h2>
+<p><strong>结构。</strong> 输入是按框长边 1.2 倍裁出的正方形。主干给出 1/16 和 1/32 两层图像特征，4 层 Transformer 解码器用 1 个身体查询和 27 个关键点查询，算出关节转角、骨长、体型、离镜头的距离和 2D 点，再由身体模型变成骨架和网格（<code>primate/primate_hmr.py</code>、<code>primate/macaque_body.py</code>）。结构参考了 InstantHMR 的思路。</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th></th>
+<th>精细版</th>
+<th>快速版</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>主干</td>
+<td>练好的猕猴 YOLO26x，52.6M 参数</td>
+<td>HGNetV2-B4，13.6M</td>
+</tr>
+<tr>
+<td>整个 3D 模型</td>
+<td>70.7M 参数，39.3 GFLOPs</td>
+<td>32.5M，12.1 GFLOPs</td>
+</tr>
+<tr>
+<td>检测模型</td>
+<td>58.5M 参数，263.5 GFLOPs</td>
+<td>11.1M，34.7 GFLOPs</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>每一批数据。</strong> 一半样本有 3D 答案，一半只有 2D 点（猕猴用 macaque3Dpose 和 MacaquePose，狨猴用 marmo3Dpose 和 Marmoset3K）。两半内部各库的份额都按大小的平方根分。增强包括偏色、类似红外的灰度画面、笼栏、遮挡块、低分辨率、模糊、噪声和 JPEG 压缩痕迹。</p>
+<p><strong>误差。</strong> 2D 点（横竖方向各做分类，再加距离）、投回画面的点、3D 关节、网格顶点、关节转角、身体朝向、骨长和体型，再加一个让姿势别太离谱的弱约束。3D 误差在猴子自己的坐标系里算。在相机坐标系里算时，网络会靠扭曲四肢去弥补朝向的错误，误差降不下去。</p>
+<p><strong>优化。</strong> AdamW，权重衰减 0.05，one-cycle 学习率、前 5% 预热，梯度裁剪 1.0，bfloat16。预训练的主干用 0.3 倍学习率。公开的权重是滑动平均（0.9998）。</p>
+<h3>猕猴的 3D 答案从哪里来</h3>
+<ol>
+<li><strong>关节。</strong> BigMaQ 没有标左右髋，它的肘点和腕点也不在关节中心。所以用我们的检测模型在 16 台相机里各找 17 个关节，再三角化。<strong>这些 3D 答案是算出来的，不是人工标注。</strong></li>
+<li><strong>骨架。</strong> 用这些关节量骨长，取四只猴的平均。网格和关节树来自 BigMaQ 的仓库（MIT）。</li>
+<li><strong>全身姿态。</strong> 把身体模型拟合到三角化的关节上，拟合不好的不要。</li>
+<li><strong>渲染图。</strong> 用真实的姿势、机位、毛色和空笼子渲染网格（八成真实姿势，两成随机）。</li>
+</ol>
+<div class="table"><table>
+<thead>
+<tr>
+<th>版本</th>
+<th>3D 训练数据</th>
+<th>结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>第一版</td>
+<td>BigMaQ 的 H、J、L 三只猴，加渲染图</td>
+<td>6,000 到 10,000 步后不再进步</td>
+</tr>
+<tr>
+<td>第二版</td>
+<td>加 N、O、G、T 四只，共 13.2 万张真实图和 8 万张渲染图</td>
+<td>没见过的猴更准；换笼子误差翻倍</td>
+</tr>
+<tr>
+<td>第三版</td>
+<td>加 OpenMonkeyStudio 批次 9、9a、9b、11，用同样的方法处理</td>
+<td>换笼子更准</td>
+</tr>
+<tr>
+<td><strong>公开的版本</strong></td>
+<td>加 4 万张一只挡住另一只的合成图，和 1.2 万张渲染的社交动作</td>
+<td>两猴重叠时更准</td>
+</tr>
+</tbody>
+</table></div>
+<p>猴子 C 和 OpenMonkeyStudio 批次 7、10 从来没有进过训练。</p>
+<h3>狨猴 3D</h3>
+<ul>
+<li><strong>真实图：</strong> 30,222 张，来自狨猴 3D 数字孪生（Iwata 等 2026）的 8 相机录像，只有 cj425 和 cj611 两只猴。3D 点由数据作者自动算出，不是人工标注。我们把狨猴的身体模型拟合上去，拟合不好的不要。</li>
+<li><strong>渲染图：</strong> 40,000 张。</li>
+<li><strong>身体：</strong> Iwata 等人的网格，重新绑定到猕猴模型的关节树上。狨猴的大小是猕猴的 0.34 倍，所以 3D 误差按这个倍数放大。</li>
+<li><strong>第二版：</strong> 一半的训练样本改成近拍，加笼栏和黑边。</li>
+<li><strong>已知的问题：</strong> 有 5 份录像的相机错开了 3 到 12 帧，约 310 张，占 1%。没有为此重练。</li>
+</ul>
+<h2>4. 快速版</h2>
+<p>小模型用的数据和大模型一样，另外还向大模型学。</p>
+<ul>
+<li><strong>检测：</strong> 除了平常的误差，中间特征也要像大模型（Ultralytics 8.4.254 自带的功能）。</li>
+<li><strong>3D：</strong> 解码器和输出层从大模型的权重起步，只有主干和它后面的投影层从头适应。大模型看干净的图，小模型看加了噪声、模糊和遮挡的同一张图。小模型要学的有特征、2D 点、3D 关节、网格、转角、体型和距离。</li>
+<li><strong>什么时候不听老师：</strong> 把老师的姿势投回画面，和标注的点比。相差在裁剪图半边长的 6% 以内时全听，到 20% 就完全不听。有真实 3D 答案的图，以答案为主。</li>
+</ul>
+<p>这样，没有 3D 答案的图（大多来自别的地方）也有了 3D 目标。</p>
+<h2>5. 猴脸模型</h2>
+<p>PrimateFace v1.0.0，只用开放许可的 34,623 张图。没有标点的脸只训练脸框。官方对 68 个点的默认容差（1/68）太严，一开始得不到训练信号，所以改成 0.04。App 里的张嘴和哈欠是用这些点按固定门槛判断的，不是训练出来的分类器。</p>
+<h2>6. 公开的是哪一步</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>模型</th>
+<th>怎么挑的</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>检测模型、猴脸</td>
+<td>训练中验证成绩最好的一步（Ultralytics）</td>
+</tr>
+<tr>
+<td>猕猴 3D，精细版</td>
+<td>猴子 C 上 3D 误差最小，没遮挡和被另一只挡住都算；4,000 步里的第 2,000 步</td>
+</tr>
+<tr>
+<td>猕猴 3D 第三版</td>
+<td>12,000 步里的第 1,000 步。后面的步数在新笼子里没有更好</td>
+</tr>
+<tr>
+<td>狨猴 3D，精细版</td>
+<td>四段留出的录像上 3D 误差最小；8,000 步里的第 6,000 步</td>
+</tr>
+<tr>
+<td>快速版 3D</td>
+<td>和老师用同样的验证图，3D 误差最小</td>
+</tr>
+</tbody>
+</table></div>
+<p>所以猴子 C 既用来挑选，也用来报成绩，它的成绩略偏乐观。</p>
+<h2>7. 成绩</h2>
+<p>3D 误差是把位置、朝向和大小对齐以后，关节的平均误差（PA-MPJPE）。</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>猕猴</th>
+<th>精细版</th>
+<th>快速版</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>猴子 C，没有遮挡</td>
+<td>20.6 mm</td>
+<td>22.8 mm</td>
+</tr>
+<tr>
+<td>猴子 C，前面贴了另一只猴</td>
+<td>27.8 mm</td>
+<td>28.9 mm</td>
+</tr>
+<tr>
+<td>真实多猴片段，126 段动作</td>
+<td>33 mm</td>
+<td>35 mm</td>
+</tr>
+<tr>
+<td>同样的片段，趴着或躺着的猴</td>
+<td>53 mm</td>
+<td>58 mm</td>
+</tr>
+<tr>
+<td>两只猴重叠三成以上时都找到</td>
+<td>79%</td>
+<td>78%</td>
+</tr>
+<tr>
+<td>2D 验证集的关键点 mAP50-95（不是 BigMaQ）</td>
+<td>0.699</td>
+<td>0.677</td>
+</tr>
+</tbody>
+</table></div>
+<div class="table"><table>
+<thead>
+<tr>
+<th>狨猴</th>
+<th>精细版</th>
+<th>快速版</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>3D，整只入镜</td>
+<td>13.3 mm</td>
+<td>13.6 mm</td>
+</tr>
+<tr>
+<td>3D，近拍</td>
+<td>17.3 mm</td>
+<td>17.9 mm</td>
+</tr>
+<tr>
+<td>找到的比例，DeepLabCut 图</td>
+<td>76%</td>
+<td>72%</td>
+</tr>
+<tr>
+<td>2D 关键点正确，marmo3Dpose / Marmoset3K</td>
+<td>89 / 84%</td>
+<td>82 / 78%</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>这些考试几乎都和训练数据在同一种笼子里。</strong> 猕猴 3D 第三版在熟悉的笼子里误差约 21 mm，换笼子约 41 mm。公开的版本没有在新笼子里考过。</li>
+<li>真实的猕猴片段没有进过训练。参考姿态来自 BigMaQ 自带的 16 相机拟合，它的关节定义不同，误差里约有 20 mm 是定义造成的。</li>
+<li>狨猴的 3D 考试用人工标注的 3D 点，共 674 张：cj425 有 480 张，cj357 有 194 张。cj425 的其他录像进过训练；cj357 没有进过 3D 训练，误差是 13.9 mm（精细版）和 14.0 mm（快速版）。</li>
+</ul>
+<h2>8. 学到的事</h2>
+<ol>
+<li><strong>换地方比加猴子重要。</strong> 从三只猴加到七只，只在同一种笼子里有用。</li>
+<li><strong>同样的数据多练没有用。</strong> 最好的一步常常很早就出现。</li>
+<li><strong>关节定义相同才能比。</strong> OpenMonkeyStudio 自带的标注和我们的关节中心相差 46 到 52 mm。</li>
+<li><strong>把猴子互相贴着合成是有效的。</strong> 重叠很多时两只都找到的比例，从 52% 升到 79%。</li>
+<li><strong>近拍要放进训练。</strong> 狨猴近拍时找到的比例，从 52% 升到 89%。</li>
+</ol>
+<h2>9. Core ML</h2>
+<p>用 <code>primate/export_release.py build --format coreml</code> 和 <code>face/face_export.py</code> 转换，环境是 coremltools 9.0 和 PyTorch 2.7.0。权重压缩到 8 位，输出层 16 位。注意力改写成苹果 GPU 编译器能接受的写法。</p>
+<p>在一台 M4 Mac 上，神经引擎把解码器的一层算错，身体偏了 11 到 30 厘米。在进解码器之前把 3D 模型切成两段就能算对，不用重新训练。版本号带 <code>-ane1</code> 的模型已经这样处理。</p>
+<h2>10. 怎么重做</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>模型</th>
+<th>脚本</th>
+<th>作业脚本</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>猕猴检测，第一步</td>
+<td><code>primate/prep_hip_data.py</code>、<code>primate/train_yolo26.py</code></td>
+<td><code>job_prep_hip.sh</code>、<code>job_train_hip.sh</code></td>
+</tr>
+<tr>
+<td>猕猴检测，精细版</td>
+<td><code>primate/social_find.py</code></td>
+<td><code>job_find.sh</code></td>
+</tr>
+<tr>
+<td>猕猴 3D 第一到三版</td>
+<td><code>primate/bigmaq_pose.py</code>、<code>primate/export_bigmaq3d.py</code>、<code>primate/oms_train.py</code>、<code>primate/synth.py</code>、<code>primate/pack.py</code>、<code>primate/train_hmr.py</code></td>
+<td><code>job_hmr_train.sh</code>、<code>job_hmr_v3.sh</code></td>
+</tr>
+<tr>
+<td>猕猴 3D，精细版</td>
+<td><code>primate/social_mix.py</code>、<code>primate/social_moves.py</code>、<code>primate/train_hmr.py</code></td>
+<td><code>job_social.sh</code></td>
+</tr>
+<tr>
+<td>狨猴检测第一、二版</td>
+<td><code>primate/marmoset_sets.py</code>、<code>primate/marmoset_close.py</code>、<code>primate/train_yolo26.py</code></td>
+<td><code>job_marmoset_data.sh</code>、<code>job_marmoset_v2.sh</code></td>
+</tr>
+<tr>
+<td>狨猴 3D 第一、二版</td>
+<td><code>primate/marmoset_real.py</code>、<code>primate/synth.py</code>、<code>primate/train_hmr.py</code></td>
+<td><code>job_marmoset_hmr.sh</code>、<code>job_marmoset_v2.sh</code></td>
+</tr>
+<tr>
+<td>快速版</td>
+<td><code>primate/fast_find.py</code>、<code>primate/fast_hmr.py</code>、<code>primate/fast_exam.py</code></td>
+<td><code>job_fast.sh</code></td>
+</tr>
+<tr>
+<td>猴脸</td>
+<td><code>face/face_yolo.py</code></td>
+<td><code>face/slurm/job_face_yolo.sh</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>狨猴行为地图不用训练：<code>behavior/embedding.py fit --twin</code>。同一个脚本也能用你自己导出的骨架做地图（<code>--csv</code>）。</p>
+<p><strong>没有放进来的</strong>，因为它们含有或指向受限的数据：BigMaQ 的下载脚本；猕猴行为地图，里面存着从 BigMaQ 算出的数值；<code>social_moves.py</code> 里动作测试用的姿势样本（<code>social_base.npz</code>）；核对猴脸转换用的脸部图片。所以不能一条命令从头重做。</p>
+</div>
+</section></main>
+<footer><div class="wrap">
+  <span>© 2026 Ziqing Shi</span>
+  <a href="guide.html"><span lang="en">Guide and rules</span><span lang="zh-Hans">使用与规则</span></a>
+  <a href="training.html"><span lang="en">Data and training</span><span lang="zh-Hans">数据与训练</span></a>
+  <a href="support.html"><span lang="en">Support</span><span lang="zh-Hans">技术支持</span></a>
+  <a href="privacy.html"><span lang="en">Privacy policy</span><span lang="zh-Hans">隐私政策</span></a>
+  <a href="../primateflow.txt"><span lang="en">Plain-text reference</span><span lang="zh-Hans">纯文本说明（英文）</span></a>
+  <a href="../"><span lang="en">More apps</span><span lang="zh-Hans">更多 App</span></a>
+</div></footer>
+</body>
+</html>

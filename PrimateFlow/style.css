@@ -226,6 +226,31 @@ html.js .devname{display:none}
   .rel td:empty{display:none}
   .rel .b::before{width:calc(var(--v)*.6%)}
 }
+/* Thanks to the datasets, and the training record */
+.open .built{margin-top:1rem;font-size:1rem}
+.open .built a{color:var(--left)}
+.thanks .grp th{font:700 1.02rem/1.3 var(--display);padding-top:1.3rem;border-bottom-color:var(--moss)}
+.thanks tbody th{min-width:8.5rem;overflow-wrap:anywhere}
+.record{max-width:1000px}
+.record h1{font-size:clamp(1.9rem,4vw,2.5rem);line-height:1.1}
+.record h2{margin-top:2.6rem}
+.record h3{margin-top:1.6rem}
+.record p,.record li{max-width:46em}
+.record ul,.record ol{padding-left:1.3rem}
+.record li+li{margin-top:.35rem}
+.record table{font-size:.93rem}
+.record .how{padding-left:0}
+.how.train+p{margin-top:1.2rem}
+.record .how li{margin-top:0}
+.record .how h3{margin-top:0}
+@media (max-width:640px){
+  .thanks,.thanks tbody{display:block}
+  .thanks thead{display:none}
+  .thanks tr{display:block;padding:.75rem 0;border-bottom:1px solid var(--line)}
+  .thanks th,.thanks td{display:block;border:0;padding:0 0 .2rem;min-width:0;font-size:.96rem}
+  .thanks td:last-child{color:var(--muted)}
+  .thanks .grp{padding-bottom:0;border-bottom:0}
+}
 /* With JavaScript one language is shown; without it both stay visible. */
 html.js[data-lang="en"] [lang="zh-Hans"]:not(html),
 html.js[data-lang="zh"] [lang="en"]:not(html){display:none!important}

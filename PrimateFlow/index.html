@@ -23,6 +23,7 @@
   <a class="brand" href="./"><img src="icon.png" alt="" width="34" height="34">PrimateFlow</a>
   <nav aria-label="PrimateFlow">
     <a href="guide.html"><span lang="en">Guide</span><span lang="zh-Hans">使用与规则</span></a>
+    <a href="training.html"><span lang="en">Data and training</span><span lang="zh-Hans">数据与训练</span></a>
     <a href="support.html"><span lang="en">Support</span><span lang="zh-Hans">技术支持</span></a>
     <a href="privacy.html"><span lang="en">Privacy</span><span lang="zh-Hans">隐私</span></a>
     <span class="lang" role="group" aria-label="Language"><button type="button" data-l="en">EN</button><button type="button" data-l="zh">中文</button></span>
@@ -36,6 +37,7 @@
 <p class="lede" lang="zh-Hans">PrimateFlow 是用于猕猴和普通狨猴的 App，可以在 Mac、iPhone 和 iPad 上用。放进一段视频，就能得到每只动物的 3D 身体、关节角和随时间变化的行为。</p>
     <p class="state" lang="en">iPhone and iPad (iOS 17 or later): on the App Store. Mac (macOS 15 or later): free beta on TestFlight.</p>
 <p class="state" lang="zh-Hans">iPhone 和 iPad（iOS 17 以上）：已在 App Store 上架。Mac（macOS 15 以上）：TestFlight 免费公测版。</p>
+    <p class="built"><a href="#data"><span lang="en">Built on 11 datasets shared by other research teams. Thank you →</span><span lang="zh-Hans">建立在其他研究团队公开的 11 个数据库之上，衷心感谢 →</span></a></p>
     <div class="acts">
       <a class="btn main" href="https://apps.apple.com/us/app/primateflow/id6852131802"><span lang="en">App Store for iPhone and iPad</span><span lang="zh-Hans">iPhone 和 iPad：App Store</span></a>
       <a class="btn main" href="https://testflight.apple.com/join/EhZYJyAr"><span lang="en">Mac beta</span><span lang="zh-Hans">Mac 公测版</span></a>
@@ -96,6 +98,61 @@
 <tr><th scope="row"><span lang="en">Unsupervised behaviour map</span><span lang="zh-Hans">无监督行为地图</span></th><td class="y"><span lang="en">Yes, with a map you build</span><span lang="zh-Hans">有，地图要自己建</span></td><td class="n"><span lang="en">No</span><span lang="zh-Hans">没有</span></td></tr>
     </tbody></table></div>
   <p class="more"><a href="guide.html#rules"><span lang="en">What each behaviour label means →</span><span lang="zh-Hans">每个行为标签的含义 →</span></a></p>
+</div></section>
+
+<section id="data" class="alt"><div class="wrap">
+  <h2><span lang="en">Thank you to the teams behind the data</span><span lang="zh-Hans">感谢提供数据的团队</span></h2>
+  <p class="lead" lang="en">PrimateFlow exists because these teams filmed, labeled and shared their animals’ data. Thank you. If you use PrimateFlow in a study, please cite the datasets behind the models you use as well.</p>
+<p class="lead" lang="zh-Hans">没有这些团队拍摄、标注并公开的数据，就没有 PrimateFlow。谢谢你们。在研究里使用 PrimateFlow 时，也请引用你所用模型背后的数据库。</p>
+  <div class="table"><table class="thanks">
+    <thead><tr><th scope="col"><span lang="en">Dataset</span><span lang="zh-Hans">数据库</span></th><th scope="col"><span lang="en">Authors and paper</span><span lang="zh-Hans">作者和论文</span></th><th scope="col"><span lang="en">What PrimateFlow learned from it</span><span lang="zh-Hans">PrimateFlow 用它学了什么</span></th><th scope="col"><span lang="en">Terms</span><span lang="zh-Hans">条款</span></th></tr></thead>
+    <tbody>
+<tr class="grp"><th scope="colgroup" colspan="4"><span lang="en">Macaque</span><span lang="zh-Hans">猕猴</span></th></tr>
+<tr><th scope="row"><a href="https://github.com/martinivis/BigMaQ"><strong>BigMaQ</strong></a></th><td>Martini, Lappe, Bognár, Vogels & Giese<br><a href="https://doi.org/10.48550/arxiv.2602.19874">ICLR 2026</a></td><td><span lang="en">Main source of the 3D training: 16-camera videos, and the mesh and joint tree of the macaque body</span><span lang="zh-Hans">3D 训练的主要来源：16 台相机的录像，以及猕猴身体的网格和关节树</span></td><td><span lang="en">Research and education only; no redistribution. Mesh: MIT</span><span lang="zh-Hans">只限研究和教育，不得再分发；网格为 MIT</span></td></tr>
+<tr><th scope="row"><a href="https://zenodo.org/records/15195510"><strong>macaque3Dpose</strong></a></th><td>Matsumoto, Kaneko et al.<br><a href="https://doi.org/10.1126/sciadv.adn1355">Science Advances 2025</a></td><td><span lang="en">Detector and 2D training of the 3D model</span><span lang="zh-Hans">检测模型，以及 3D 模型的 2D 训练</span></td><td>CC BY-NC 4.0</td></tr>
+<tr><th scope="row"><a href="https://www.pri.kyoto-u.ac.jp/datasets/macaquepose/"><strong>MacaquePose</strong></a></th><td>Labuguen et al.<br><a href="https://doi.org/10.3389/fnbeh.2020.581154">Frontiers in Behavioral Neuroscience 2021</a></td><td><span lang="en">Detector (12,500 images) and 2D training of the 3D model</span><span lang="zh-Hans">检测模型（12,500 张图），以及 3D 模型的 2D 训练</span></td><td><span lang="en">Annotations CC BY 4.0; images CC BY 2.0</span><span lang="zh-Hans">标注 CC BY 4.0；图片 CC BY 2.0</span></td></tr>
+<tr><th scope="row"><a href="https://github.com/AlexTheBad/AP-10K"><strong>AP-10K</strong></a></th><td>Yu, Xu, Zhang, Zhao, Guan & Tao<br><a href="https://doi.org/10.48550/arxiv.2108.12617">NeurIPS Datasets and Benchmarks 2021</a></td><td><span lang="en">Its primate images, for the detector and 2D training</span><span lang="zh-Hans">其中的灵长类图片，用于检测模型和 2D 训练</span></td><td>CC BY 4.0</td></tr>
+<tr><th scope="row"><a href="https://github.com/OpenMonkeyStudio/OMS_Data"><strong>OpenMonkeyStudio</strong></a></th><td>Bala et al.<br><a href="https://doi.org/10.1038/s41467-020-18441-5">Nature Communications 2020</a></td><td><span lang="en">3D training in a second enclosure</span><span lang="zh-Hans">第二个笼舍的 3D 训练</span></td><td><span lang="en">No license stated</span><span lang="zh-Hans">没有写明许可</span></td></tr>
+<tr class="grp"><th scope="colgroup" colspan="4"><span lang="en">Marmoset</span><span lang="zh-Hans">狨猴</span></th></tr>
+<tr><th scope="row"><a href="https://zenodo.org/records/19814822"><strong>marmo3Dpose</strong></a></th><td>Kaneko, Matsumoto et al.<br><a href="https://doi.org/10.1016/j.cub.2024.05.033">Current Biology 2024</a></td><td><span lang="en">Detector and 2D training of the 3D model</span><span lang="zh-Hans">检测模型，以及 3D 模型的 2D 训练</span></td><td>CC BY 4.0</td></tr>
+<tr><th scope="row"><a href="https://zenodo.org/records/14672425"><strong>Marmoset3K</strong></a></th><td>Chaoqun Cheng<br><a href="https://doi.org/10.5281/zenodo.14672425">Zenodo 2025</a></td><td><span lang="en">Detector and 2D training of the 3D model</span><span lang="zh-Hans">检测模型，以及 3D 模型的 2D 训练</span></td><td>CC BY 4.0</td></tr>
+<tr><th scope="row"><a href="https://zenodo.org/records/5849371"><strong>DeepLabCut marmoset benchmark</strong></a></th><td>Lauer et al.<br><a href="https://doi.org/10.1038/s41592-022-01443-0">Nature Methods 2022</a></td><td><span lang="en">Detector</span><span lang="zh-Hans">检测模型</span></td><td>CC BY 4.0</td></tr>
+<tr><th scope="row"><a href="https://huggingface.co/datasets/makuda/MC-Marmo"><strong>MC-Marmo</strong></a></th><td>Faculty of Medicine, Chulalongkorn University, and Mahidol University<br>Hugging Face 2026</td><td><span lang="en">Detector, boxes only</span><span lang="zh-Hans">检测模型，只用了框</span></td><td>CC BY 4.0</td></tr>
+<tr><th scope="row"><a href="https://nakaelab.github.io/marmoset-digital-twin/dataset.html"><strong>3D digital twin marmoset</strong></a></th><td>Iwata, Kaneko, …, Nakae<br><a href="https://doi.org/10.64898/2026.06.07.730757">bioRxiv 2026</a></td><td><span lang="en">All real images for the marmoset 3D model, and its body mesh</span><span lang="zh-Hans">狨猴 3D 模型的全部真实图片，以及它的身体网格</span></td><td>CC BY 4.0</td></tr>
+<tr class="grp"><th scope="colgroup" colspan="4"><span lang="en">Face</span><span lang="zh-Hans">面部</span></th></tr>
+<tr><th scope="row"><a href="https://doi.org/10.5281/zenodo.24690050"><strong>PrimateFace</strong></a></th><td>Parodi et al.<br><a href="https://doi.org/10.1101/2025.08.12.669927">bioRxiv 2025, data on Zenodo 2026</a></td><td><span lang="en">Face model, 34,623 openly licensed images</span><span lang="zh-Hans">面部模型，34,623 张开放许可的图片</span></td><td><span lang="en">Annotations CC BY 4.0; each image keeps its own license</span><span lang="zh-Hans">标注 CC BY 4.0；每张图片保留自己的许可</span></td></tr>
+    </tbody></table></div>
+  <p class="small muted" lang="en">The marmoset models started from the macaque models, so they build on the macaque datasets too. PrimateFlow contains no training images or annotations; please get the data from its owners. This thanks does not mean that the dataset authors endorse PrimateFlow.</p>
+<p class="small muted" lang="zh-Hans">狨猴模型是从猕猴模型接着练的，所以也建立在猕猴数据之上。PrimateFlow 不包含任何训练图片或标注，请向数据的作者获取。这里的鸣谢不代表数据库作者为 PrimateFlow 背书。</p>
+</div></section>
+
+<section id="training"><div class="wrap">
+  <h2><span lang="en">How the models were trained</span><span lang="zh-Hans">模型是怎么练出来的</span></h2>
+  <p class="lead" lang="en">Six steps lead from these datasets to the app.</p>
+<p class="lead" lang="zh-Hans">从这些数据库到 App，一共六步。</p>
+  <ol class="how train">
+    <li><h3><span lang="en">Find the monkey</span><span lang="zh-Hans">找到猴子</span></h3>
+      <p lang="en">Started from the official YOLO26x model for human pose. It learned from about 15,500 images of MacaquePose, macaque3Dpose and AP-10K, then from 12,000 composites in which one monkey hides part of another.</p>
+<p lang="zh-Hans">从官方的人体姿态模型 YOLO26x 开始，先学 MacaquePose、macaque3Dpose 和 AP-10K 的约 15,500 张图，再学 12,000 张一只猴挡住另一只的合成图。</p></li>
+    <li><h3><span lang="en">Compute the 3D answers</span><span lang="zh-Hans">算出 3D 答案</span></h3>
+      <p lang="en">Nobody marked these by hand. The detector found the joints in each of BigMaQ’s 16 cameras, we triangulated them, and fitted a body model to them.</p>
+<p lang="zh-Hans">这些答案不是人工标的。检测模型在 BigMaQ 的 16 台相机里分别找出关节，再三角定位成 3D 点，最后套上身体模型。</p></li>
+    <li><h3><span lang="en">Learn 3D from one camera</span><span lang="zh-Hans">学会用一台相机看 3D</span></h3>
+      <p lang="en">The macaque 3D model was trained in four rounds: three BigMaQ monkeys and rendered images, four more monkeys, OpenMonkeyStudio, and overlapping monkeys. One monkey was never trained on; it was used to choose the model and to test it.</p>
+<p lang="zh-Hans">猕猴 3D 模型练了四轮：三只 BigMaQ 的猴加渲染图，再加四只猴，再加 OpenMonkeyStudio，最后加互相遮挡的猴。有一只猴从不参与训练，只用来挑选模型和测试。</p></li>
+    <li><h3><span lang="en">Move to marmosets</span><span lang="zh-Hans">迁移到狨猴</span></h3>
+      <p lang="en">The marmoset models continued from the macaque models, with the four marmoset detector sets, and for 3D with 30,222 real images of two digital twin animals and 40,000 rendered ones.</p>
+<p lang="zh-Hans">狨猴模型从猕猴模型接着练：检测用四套狨猴数据，3D 用数字孪生数据里两只狨猴的 30,222 张真实图片和 40,000 张渲染图。</p></li>
+    <li><h3><span lang="en">Teach small, fast models</span><span lang="zh-Hans">教出又小又快的模型</span></h3>
+      <p lang="en">The fast models learned from the same data and from the outputs of the large models. They run in the iPhone and iPad app.</p>
+<p lang="zh-Hans">快速版用同样的数据，同时跟着大模型的输出学。iPhone 和 iPad App 用的就是它们。</p></li>
+    <li><h3><span lang="en">Learn faces</span><span lang="zh-Hans">学会看脸</span></h3>
+      <p lang="en">A separate model started from YOLO26m and trained for 100 epochs on the openly licensed images of PrimateFace.</p>
+<p lang="zh-Hans">另一个模型从 YOLO26m 开始，用 PrimateFace 里开放许可的图片练了 100 轮。</p></li>
+  </ol>
+  <p class="small muted" lang="en">Almost all tests share an enclosure with the training data. An earlier macaque model went from about 21 mm error in the familiar enclosure to about 41 mm in a new one.</p>
+<p class="small muted" lang="zh-Hans">几乎所有测试都和训练数据在同一个笼舍。较早的一版猕猴模型，在熟悉的笼舍里误差约 21 mm，换一个笼舍约 41 mm。</p>
+  <p class="more"><a href="training.html"><span lang="en">The full training record: data amounts, settings, results, and what did not work →</span><span lang="zh-Hans">完整训练记录：数据量、设置、成绩，以及没有用的做法 →</span></a></p>
 </div></section>
 
 <section id="use" class="alt"><div class="wrap">
@@ -266,17 +323,18 @@
     </ul>
   </div>
   <div>
-    <h2><span lang="en">Requirements and training data</span><span lang="zh-Hans">系统要求与训练数据</span></h2>
+    <h2><span lang="en">Requirements</span><span lang="zh-Hans">系统要求</span></h2>
     <p lang="en">Mac: macOS 15 or later; Apple silicon is recommended. iPhone and iPad: iOS 17 or iPadOS 17, or later. The interface is in English, Chinese, Japanese and Spanish.</p>
 <p lang="zh-Hans">Mac 版需要 macOS 15 或更新版本，建议使用苹果芯片。iPhone 和 iPad 需要 iOS 17 或 iPadOS 17 以上。界面有英文、中文、日文和西班牙文。</p>
-    <p lang="en">The models learned from published datasets, including BigMaQ, macaque3Dpose, OpenMonkeyStudio, marmo3Dpose and PrimateFace. Some of them limit commercial use. The app contains no training images. <a href="../primateflow.txt">Sources and licences</a> are in sections 8 and 9 of the plain-text reference.</p>
-<p lang="zh-Hans">模型用已发表的数据集训练，包括 BigMaQ、macaque3Dpose、OpenMonkeyStudio、marmo3Dpose 和 PrimateFace，其中一些限制商业使用。App 里不包含训练图片。<a href="../primateflow.txt">来源和许可</a>见纯文本说明（英文）第 8、9 节。</p>
+    <p lang="en">The datasets behind the models, their authors and their terms are listed under <a href="#data">Thank you to the teams behind the data</a>. The app contains no training images.</p>
+<p lang="zh-Hans">模型背后的数据库、作者和条款列在<a href="#data">感谢提供数据的团队</a>一节。App 里不包含训练图片。</p>
   </div>
 </div></section>
 </main>
 <footer><div class="wrap">
   <span>© 2026 Ziqing Shi</span>
   <a href="guide.html"><span lang="en">Guide and rules</span><span lang="zh-Hans">使用与规则</span></a>
+  <a href="training.html"><span lang="en">Data and training</span><span lang="zh-Hans">数据与训练</span></a>
   <a href="support.html"><span lang="en">Support</span><span lang="zh-Hans">技术支持</span></a>
   <a href="privacy.html"><span lang="en">Privacy policy</span><span lang="zh-Hans">隐私政策</span></a>
   <a href="../primateflow.txt"><span lang="en">Plain-text reference</span><span lang="zh-Hans">纯文本说明（英文）</span></a>

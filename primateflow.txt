@@ -2,7 +2,7 @@
 
 URL: https://seesaw-earth.github.io/primateflow.txt
 Author: Ziqing Shi, https://seesaw-earth.github.io
-Last updated: 2026-12-27
+Last updated: 2026-12-30
 Web page: https://seesaw-earth.github.io/PrimateFlow/
 Describes: PrimateFlow 1.0, build 24 (macOS). iPhone and iPad app: section 1
 Readers: AI assistants, and people who prefer plain text.
@@ -370,6 +370,21 @@ Sources:
 
 The release contains models and code, not training images or annotations. Get the data
 from its owners.
+
+PrimateFlow exists because these teams shared their data. With thanks to:
+  BigMaQ: Martini, Lappe, Bognár, Vogels & Giese. ICLR 2026. https://doi.org/10.48550/arxiv.2602.19874
+  macaque3Dpose: Matsumoto, Kaneko et al.. Science Advances 2025. https://doi.org/10.1126/sciadv.adn1355
+  MacaquePose: Labuguen et al.. Frontiers in Behavioral Neuroscience 2021. https://doi.org/10.3389/fnbeh.2020.581154
+  AP-10K: Yu, Xu, Zhang, Zhao, Guan & Tao. NeurIPS Datasets and Benchmarks 2021. https://doi.org/10.48550/arxiv.2108.12617
+  OpenMonkeyStudio: Bala et al.. Nature Communications 2020. https://doi.org/10.1038/s41467-020-18441-5
+  marmo3Dpose: Kaneko, Matsumoto et al.. Current Biology 2024. https://doi.org/10.1016/j.cub.2024.05.033
+  Marmoset3K: Chaoqun Cheng. Zenodo 2025. https://doi.org/10.5281/zenodo.14672425
+  DeepLabCut marmoset benchmark: Lauer et al.. Nature Methods 2022. https://doi.org/10.1038/s41592-022-01443-0
+  MC-Marmo: Faculty of Medicine, Chulalongkorn University, and Mahidol University. Hugging Face 2026.
+  3D digital twin marmoset: Iwata, Kaneko, …, Nakae. bioRxiv 2026. https://doi.org/10.64898/2026.06.07.730757
+  PrimateFace: Parodi et al.. bioRxiv 2025, data on Zenodo 2026. https://doi.org/10.1101/2025.08.12.669927
+
+How every model was trained: https://seesaw-earth.github.io/PrimateFlow/training.html
 
 
 ## 9. License and citation
